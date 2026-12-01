@@ -1,8 +1,8 @@
 {
   "app": "universal-pdf",
-  "appVersion": "1.0.9",
-  "generated": "2026-10-10",
-  "noticesCount": 48,
+  "appVersion": "1.0.19",
+  "generated": "2026-12-01",
+  "noticesCount": 61,
   "ships": [
     {
       "name": "@capacitor/*",
@@ -16,6 +16,33 @@
       "source": "overlay"
     },
     {
+      "name": "@fontsource/caveat",
+      "title": "Caveat",
+      "version": "5.3.0",
+      "licence": "OFL-1.1",
+      "repo": "https://github.com/googlefonts/caveat",
+      "homepage": "https://fontsource.org/fonts/caveat",
+      "description": "the handwriting font for typed signatures",
+      "authors": [
+        "Pablo Impallari",
+        "Eugene Spizhovy"
+      ],
+      "source": "node_modules"
+    },
+    {
+      "name": "@fontsource/source-serif-4",
+      "title": "Source Serif 4",
+      "version": "5.3.1",
+      "licence": "OFL-1.1",
+      "repo": "https://github.com/adobe-fonts/source-serif",
+      "homepage": "https://fontsource.org/fonts/source-serif-4",
+      "description": "the serif type in the phone app",
+      "authors": [
+        "Adobe"
+      ],
+      "source": "node_modules"
+    },
+    {
       "name": "@pdf-lib/fontkit",
       "version": "1.1.1",
       "licence": "MIT",
@@ -26,6 +53,15 @@
         "Devon Govett"
       ],
       "source": "node_modules"
+    },
+    {
+      "name": "@tesseract.js-data/*",
+      "title": "Tesseract trained data",
+      "licence": "Apache-2.0",
+      "repo": "https://github.com/naptha/tessdata",
+      "description": "the OCR language models the phone app carries, so reading scans works offline",
+      "authors": [],
+      "source": "overlay"
     },
     {
       "name": "heic-to",
