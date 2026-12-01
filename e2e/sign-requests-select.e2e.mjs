@@ -11,9 +11,11 @@
 //
 // What is pinned:
 //   • a tick box on each request that can still be revoked; the completed one
-//     has none (its certificate is the record); Select all, nothing ticked;
-//   • ticking shows the count, Delete selected (the danger rank: each request
-//     goes for good — links dead, stored copy deleted) and Clear;
+//     has none (its certificate is the record); with nothing ticked the bar is
+//     an empty strip — no Select all (SDK 0.256.0: Select all only once a row
+//     is ticked, James's 2026-11-30 global rule);
+//   • ticking shows Select all, the count, Delete selected (the danger rank:
+//     each request goes for good — links dead, stored copy deleted) and Clear;
 //   • Select all ticks the two waiting ones only;
 //   • Delete selected asks first, in the app's words ("…links stop
 //     working…"); Cancel deletes nothing; OK sends one DELETE per ticked
@@ -167,6 +169,9 @@ const read = () =>
         box: li.querySelector('input[type=checkbox]') ? li.querySelector('input[type=checkbox]').checked : null,
       })),
       bar: bar?.textContent ?? null,
+      idle: !!bar?.classList.contains('u-sel-bar--idle'),
+      selectAll: !!bar?.querySelector('.u-sel-all'),
+      count: bar?.querySelector('.u-sel-count')?.textContent ?? null,
       buttons: bar ? [...bar.querySelectorAll('button')].map((b) => b.textContent.trim()) : [],
       danger: !!bar?.querySelector('.u-btn--danger'),
     }
@@ -176,18 +181,18 @@ console.log('\nthe list, before anything is ticked')
 let s = await read()
 check('three requests listed', s.rows.length === 3, json(s))
 check('a tick box on the two waiting ones, none on the completed one', json(s.rows.map((r) => r.box)) === json([false, false, null]), json(s.rows))
-check('the bar says only "Select all"', s.bar === 'Select all', json(s.bar))
+check('the bar is an empty strip: no Select all until a row is ticked', s.idle && s.bar === '' && !s.selectAll, json(s))
 check('negative control: no Delete selected yet', !s.danger)
 
 console.log('\nticking one')
 await page.click(`${LIST}[data-sign-request="r2"] input[type=checkbox]`)
 s = await read()
-check('"1 selected", Delete selected (danger rank) and Clear', s.bar?.startsWith('1 selected') && json(s.buttons) === json(['Delete selected', 'Clear']) && s.danger, json(s))
+check('Select all, "1 selected", Delete selected (danger rank) and Clear', !s.idle && s.selectAll && s.count === '1 selected' && json(s.buttons) === json(['Delete selected', 'Clear']) && s.danger, json(s))
 
 console.log('\nSelect all')
 await page.click('.u-sel-bar .u-sel-all input')
 s = await read()
-check('ticks the two waiting ones only', json(s.rows.map((r) => r.box)) === json([true, true, null]) && s.bar?.startsWith('2 selected'), json(s))
+check('ticks the two waiting ones only', json(s.rows.map((r) => r.box)) === json([true, true, null]) && s.count === '2 selected', json(s))
 
 console.log('\nDelete selected asks first')
 let asked = ''
