@@ -18,6 +18,7 @@
 import fs from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -113,6 +114,7 @@ const SENTENCE = 'Only the password holder should read this.'
 const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 let page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
 try {
@@ -128,10 +130,10 @@ console.log('\nAES-256 in a browser, not in Node')
 
 const crypto = await page.evaluate(async (sentence) => {
   const { PDFDocument, StandardFonts } = await import('/node_modules/pdf-lib/dist/pdf-lib.esm.js')
-  const { encryptPdf, decryptPdf } = await import('/src/lib/pdfEncrypt.ts')
+  const { encryptPdf, decryptPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfEncrypt.ts')
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
 
   const src = await PDFDocument.create()
   const font = await src.embedFont(StandardFonts.Helvetica)
@@ -259,7 +261,7 @@ const bytes = await (await import('node:fs/promises')).readFile(path)
 const verdict = await page.evaluate(async (arr) => {
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
   const data = new Uint8Array(arr)
   let refused = false
   try {
@@ -291,6 +293,7 @@ console.log('\nreopening a locked document')
 // receiving a locked PDF actually arrives.
 await page.close()
 page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await page.goto(BASE, { waitUntil: 'networkidle' })
 await page.setInputFiles('input[type=file]', {
@@ -323,6 +326,7 @@ const foreign = new Uint8Array(fs.readFileSync(join(HERE, '../scripts/fixtures/l
 
 await page.close()
 page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await page.goto(BASE, { waitUntil: 'networkidle' })
 await page.setInputFiles('input[type=file]', {
@@ -344,6 +348,7 @@ check('and it opens and renders', await visible(page.locator('[data-page-index="
 const oldScheme = new Uint8Array(fs.readFileSync(join(HERE, '../scripts/fixtures/libreoffice-rc4-128.pdf')))
 await page.close()
 page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await page.goto(BASE, { waitUntil: 'networkidle' })
 await page.setInputFiles('input[type=file]', {

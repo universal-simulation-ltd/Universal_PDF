@@ -29,6 +29,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -91,6 +92,7 @@ function check(label, condition, detail) {
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
 try {
@@ -136,9 +138,9 @@ for (const name of ['rich.docx', 'rich.odt']) {
       const read = name.endsWith('.odt') ? readOdt : readDocx
       const { blocks, title } = await read(new File([arr], name))
 
-      const { convertOfficeFile } = await import('/src/lib/officeToPdf.ts')
+      const { convertOfficeFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/officeToPdf.ts')
       const conversion = await convertOfficeFile(new File([arr], name))
-      const { loadPdf } = await import('/src/lib/pdfjs.ts')
+      const { loadPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
       const doc = await loadPdf(new Uint8Array(await conversion.file.arrayBuffer())).promise
 
       let text = ''
@@ -245,9 +247,9 @@ for (const name of ['orientation.docx', 'orientation-libre.docx', 'orientation.o
     const bin = atob(b64)
     const arr = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i)
-    const { convertOfficeFile } = await import('/src/lib/officeToPdf.ts')
+    const { convertOfficeFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/officeToPdf.ts')
     const conversion = await convertOfficeFile(new File([arr], name))
-    const { loadPdf } = await import('/src/lib/pdfjs.ts')
+    const { loadPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const doc = await loadPdf(new Uint8Array(await conversion.file.arrayBuffer())).promise
     const pages = []
     for (let p = 1; p <= doc.numPages; p++) {
@@ -292,9 +294,9 @@ const contradictory = await page.evaluate(async ({ b64 }) => {
   const bin = atob(b64)
   const arr = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i)
-  const { convertOfficeFile } = await import('/src/lib/officeToPdf.ts')
+  const { convertOfficeFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/officeToPdf.ts')
   const conversion = await convertOfficeFile(new File([arr], 'orientation-contradictory.docx'))
-  const { loadPdf } = await import('/src/lib/pdfjs.ts')
+  const { loadPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
   const doc = await loadPdf(new Uint8Array(await conversion.file.arrayBuffer())).promise
   const vp = (await doc.getPage(1)).getViewport({ scale: 1 })
   return { w: Math.round(vp.width), h: Math.round(vp.height) }
@@ -350,7 +352,7 @@ for (const name of sizingSupported ? ['image-size.docx', 'image-size.odt'] : [])
     const bin = atob(b64)
     const arr = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i)
-    const { convertOfficeFile } = await import('/src/lib/officeToPdf.ts')
+    const { convertOfficeFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/officeToPdf.ts')
     const conversion = await convertOfficeFile(new File([arr], name))
     const bytes = new Uint8Array(await conversion.file.arrayBuffer())
     const pdf = new TextDecoder('latin1').decode(bytes)
@@ -382,7 +384,7 @@ for (const name of sizingSupported ? ['image-size.docx', 'image-size.odt'] : [])
 const legacy = await page.evaluate(async () => {
   const bytes = new Uint8Array(520)
   bytes.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])
-  const { convertOfficeFile } = await import('/src/lib/officeToPdf.ts')
+  const { convertOfficeFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/officeToPdf.ts')
   try {
     await convertOfficeFile(new File([bytes], 'legacy.doc'))
     return '(no error)'

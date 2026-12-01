@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -69,6 +70,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => window.localStorage.setItem('universal:mock_session', 'james'))
@@ -85,7 +87,7 @@ await page.waitForTimeout(600)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -110,7 +112,7 @@ const pixel = async (x, y) => {
     return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
   }, png)
 }
-const PAPER = await page.evaluate(async () => (await import('/src/lib/textLayout.ts')).notePaper('#a855f7'))
+const PAPER = await page.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/textLayout.ts')).notePaper('#a855f7'))
 const paperRgb = [1, 3, 5].map((i) => parseInt(PAPER.slice(i, i + 2), 16))
 const near = (px, want, tol = 8) => px && want.every((c, i) => Math.abs(px[i] - c) <= tol)
 
@@ -230,8 +232,8 @@ console.log('\nexport')
 const exportPage1 = (annotations) =>
   page.evaluate(
     async ({ src, annotations }) => {
-      const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-      const { openPdf } = await import('/src/lib/pdfjs.ts')
+      const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+      const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
       const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
       const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
       const d = await openPdf(out.slice()).promise

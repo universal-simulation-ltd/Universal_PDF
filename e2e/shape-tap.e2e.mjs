@@ -35,6 +35,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -88,6 +89,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -321,10 +323,10 @@ check(
 
 console.log('\nand the tapped box burns in on export like a drawn one')
 const burnt = await page.evaluate(async () => {
-  const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
+  const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
   const st = window.__stores
   const anns = st.ann.getState().annotations
   const bytes = await buildAnnotatedPdfBytes(st.pdf.getState().sourceBytes.slice(0), anns, 1)

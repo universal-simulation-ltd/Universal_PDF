@@ -22,6 +22,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -104,6 +105,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, acceptDownloads: true })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => window.localStorage.setItem('universal:mock_session', 'james'))
@@ -115,7 +117,7 @@ try {
   process.exit(2)
 }
 await page.setInputFiles('input[type=file]', { name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf })
-await page.waitForFunction(async () => (await import('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
+await page.waitForFunction(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
 await page.waitForTimeout(500)
 const { readFileSync } = await import('node:fs')
 const dialog = page.getByRole('dialog', { name: 'Export to Word' })
@@ -168,7 +170,7 @@ check('(without a redaction, the supplier code is there)', texts.some((t) => t.i
 console.log('\nwith a redaction')
 // Redact "ZEBRA42" (the whole line, to be sure of it): 842 − baseline − ascent.
 await page.evaluate(async (top) => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   useAnnotationStore.getState().add({ id: 'r1', type: 'redact', pageIndex: 0, x: 60, y: top - 4, width: 400, height: 20, fill: 'black' })
 }, 842 - secretY - 11)
 

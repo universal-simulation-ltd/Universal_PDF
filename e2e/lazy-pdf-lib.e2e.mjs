@@ -18,6 +18,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -75,6 +76,7 @@ async function sigFieldPdf() {
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1300, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 const requests = []
@@ -102,7 +104,7 @@ let boxes = 0
 for (let i = 0; i < 40 && boxes === 0; i++) {
   await page.waitForTimeout(250)
   boxes = await page.evaluate(async () => {
-    const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+    const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
     return useAnnotationStore.getState().annotations.filter((a) => a.type === 'sigfield').length
   })
 }

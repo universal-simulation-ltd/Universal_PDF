@@ -19,6 +19,9 @@
 // e2e/app-reach.ts, which needs nothing in place before the page loads. It is
 // not only pdfStore — ANY app module a test imports has to come this way
 // (tabs.e2e.mjs failed 7 checks on a bare tabStore import until 2026-11-27).
+// Every browser spec imports app modules this way since 2026-12-01: editing
+// annotationStore.ts under a running server failed note-fold and sticky-note
+// on their bare imports.
 
 export async function keepAppModuleUrls(target) {
   await target.addInitScript(() => {

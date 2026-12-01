@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -72,6 +73,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => window.localStorage.setItem('universal:mock_session', 'james'))
@@ -83,20 +85,20 @@ try {
   process.exit(2)
 }
 await page.setInputFiles('input[type=file]', { name: 'three.pdf', mimeType: 'application/pdf', buffer: pdf })
-await page.waitForFunction(async () => (await import('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
+await page.waitForFunction(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
 await page.waitForSelector('[data-page-index="0"] canvas', { timeout: 30000 })
 await page.waitForTimeout(500)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
     { src: fn, arg },
   )
 const numbers = async () => (await store('return s.annotations')).filter((a) => a.pageNumber).sort((a, b) => a.pageIndex - b.pageIndex)
-const textW = (a) => page.evaluate(async (a) => (await import('/src/lib/textLayout.ts')).textBoxSize(a).width, a)
+const textW = (a) => page.evaluate(async (a) => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/textLayout.ts')).textBoxSize(a).width, a)
 
 console.log('\nthe dialog')
 await page.getByRole('button', { name: 'Actions' }).first().click()
@@ -129,8 +131,8 @@ await page.screenshot({ path: join(process.env.SHOTS ?? tmpdir(), 'page-numbers.
 console.log('\nexport')
 const out = await page.evaluate(
   async ({ src, annotations }) => {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
     const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
     const d = await openPdf(out.slice()).promise

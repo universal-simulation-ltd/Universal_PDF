@@ -15,6 +15,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const PLAYWRIGHT_CANDIDATES = [
@@ -60,6 +61,7 @@ const PDF = join(FIX, 'page-scroll-5.pdf')
 
 const b = await pw.chromium.launch()
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } })
+await keepAppModuleUrls(p)
 const errors = []
 p.on('pageerror', (e) => errors.push(e.message))
 
@@ -160,12 +162,12 @@ await p.evaluate(() => {
   const sc = document.querySelector('[data-page-index]')?.closest('.overflow-auto')
   sc.scrollLeft = 0
 })
-await p.evaluate(async () => (await import('/src/lib/links.ts')).scrollToPage(4))
+await p.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/links.ts')).scrollToPage(4))
 await p.waitForTimeout(1200)
 l = await layout()
 check(Math.abs(mid(l.pages[4]) - boxMid()) < 20, 'jumping to the last page centres it',
   `page 5 centre ${mid(l.pages[4])}, screen centre ${boxMid()}`)
-await p.evaluate(async () => (await import('/src/lib/links.ts')).scrollToPage(2))
+await p.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/links.ts')).scrollToPage(2))
 await p.waitForTimeout(1200)
 l = await layout()
 check(Math.abs(mid(l.pages[2]) - boxMid()) < 20, 'jumping to page 3 centres it',

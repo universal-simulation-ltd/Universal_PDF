@@ -147,10 +147,10 @@ try {
 console.log('\nthe export writes real signature fields, and reading them gives the boxes back')
 const mod = await page.evaluate(async () => {
   const { PDFDocument, StandardFonts, PDFName, PDFString, degrees } = await import('/node_modules/pdf-lib/dist/pdf-lib.esm.js')
-  const { buildAnnotatedPdfBytes, readEmbeddedSigFields } = await import('/src/lib/export.ts')
+  const { buildAnnotatedPdfBytes, readEmbeddedSigFields } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf, pdfjsLib } = await import('/src/lib/pdfjs.ts')
+  const { openPdf, pdfjsLib } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
 
   const src = await PDFDocument.create()
   const font = await src.embedFont(StandardFonts.Helvetica)
@@ -279,7 +279,7 @@ await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.8, { steps
 await page.mouse.up()
 await page.waitForTimeout(400)
 const placed = await page.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   return useAnnotationStore.getState().annotations.filter((x) => x.type === 'sigfield')
 })
 check('a box is on the page', placed.length === 1, JSON.stringify(placed))
@@ -323,7 +323,7 @@ let reopened = []
 for (let i = 0; i < 30 && reopened.length === 0; i++) {
   await rp.waitForTimeout(200)
   reopened = await rp.evaluate(async () => {
-    const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+    const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
     return useAnnotationStore.getState().annotations.filter((x) => x.type === 'sigfield')
   })
 }
@@ -347,12 +347,12 @@ await rp.mouse.up()
 await rp.getByRole('button', { name: 'Save', exact: true }).click()
 await rp.waitForTimeout(800)
 const signedNow = await rp.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   return useAnnotationStore.getState().annotations.filter((x) => x.type === 'sigfield' && x.signed).length
 })
 check('the box is signed', signedNow === 1)
 const finalBytes = Uint8Array.from(await rp.evaluate(async () => {
-  const { currentPdfBytes } = await import('/src/lib/hostedStore.ts')
+  const { currentPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/hostedStore.ts')
   return Array.from((await currentPdfBytes()).bytes)
 }))
 const finalFields = await sigFieldsIn(finalBytes)
@@ -411,7 +411,7 @@ await pp.evaluate(async () => {
   d.addPage([595, 842])
   const bytes = await d.save()
   await usePdfStore.getState().loadFile(new File([bytes], 'phone.pdf', { type: 'application/pdf' }))
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   useAnnotationStore.getState().add({ type: 'sigfield', id: 'p1', pageIndex: 0, x: 60, y: 600, width: 200, height: 60 })
 })
 // The page itself may sit behind the loading hold (the faked bridge answers

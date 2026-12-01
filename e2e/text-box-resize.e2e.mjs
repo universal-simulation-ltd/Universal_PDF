@@ -34,6 +34,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -87,6 +88,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+await keepAppModuleUrls(context)
 // Pages one under another, as this spec was written for. Side by side is the
 // default since 2026-10-12, and a row fits the page to the window's HEIGHT, so
 // the page is shorter and the points this spec measures at fall off its foot
@@ -272,10 +274,10 @@ if (corner2) {
 console.log('\nand a wrapped box bakes into the PDF as separate lines')
 const baked = await page.evaluate(async (sentence) => {
   const { PDFDocument } = await import('/node_modules/pdf-lib/dist/pdf-lib.esm.js')
-  const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
+  const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
 
   const src = await PDFDocument.create()
   src.addPage([595, 842])

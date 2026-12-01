@@ -29,6 +29,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -82,6 +83,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -110,7 +112,7 @@ const sy = (y) => Math.round(canvasBox.y + y * k)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -135,8 +137,8 @@ async function tap(x, y) {
 async function exportPixels(r) {
   return page.evaluate(
     async ({ src, r }) => {
-      const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-      const { openPdf } = await import('/src/lib/pdfjs.ts')
+      const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+      const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
       const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
       const out = await buildAnnotatedPdfBytes(bytes.buffer, [r], 1)
       const doc = await openPdf(out).promise

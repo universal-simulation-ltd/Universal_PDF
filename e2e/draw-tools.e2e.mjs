@@ -23,6 +23,7 @@
 import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -72,6 +73,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => {
@@ -92,7 +94,7 @@ await page.waitForTimeout(700)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -101,7 +103,7 @@ const store = (fn, arg) =>
 const prefs = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useToolPrefs } = await import('/src/stores/toolPrefsStore.ts')
+      const { useToolPrefs } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/toolPrefsStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('p', 'arg', src)(useToolPrefs.getState(), arg)
     },

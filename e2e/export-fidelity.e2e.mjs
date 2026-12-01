@@ -21,6 +21,7 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -100,17 +101,18 @@ const fixtures = {
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const page = await browser.newPage()
+await keepAppModuleUrls(page)
 await page.goto(BASE)
 
 const results = await page.evaluate(async (fx) => {
-  const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
+  const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
   // ⚠️ `openPdf`, not `pdfjsLib.getDocument`. The app hands every document its
   // shared worker explicitly and starts it on first use, so pdf.js's
   // GlobalWorkerOptions are empty until something has gone through `openPdf`:
   // the first two attempts below (rotated, cropped) used to fail with
   // `No "GlobalWorkerOptions.workerSrc" specified`, and only the later ones
   // passed because an export had started the worker by then (2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
   const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
   const buf = (s) => bytes(s).buffer
 

@@ -91,7 +91,7 @@ try {
  *  is not what is under test; what happens when you try to leave it is. */
 async function openExample() {
   await page.evaluate(async () => {
-    const { createExamplePdfFile } = await import('/src/lib/examplePdf.ts')
+    const { createExamplePdfFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/examplePdf.ts')
     const { usePdfStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')
     await usePdfStore.getState().loadFile(await createExamplePdfFile())
   })
@@ -101,7 +101,7 @@ async function openExample() {
 /** Draw on the document — a plain box, or a redaction when asked for one. */
 async function amend(type = 'rect') {
   await page.evaluate(async (kind) => {
-    const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+    const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
     const base = { id: 'e2e-' + kind + '-' + Math.random().toString(36).slice(2), pageIndex: 0 }
     useAnnotationStore.getState().add(
       kind === 'redact'
@@ -114,7 +114,7 @@ async function amend(type = 'rect') {
 /** The app's own answer, read out of the module the app itself is using. */
 function isDirty() {
   return page.evaluate(async () => {
-    const { hasUnsavedChanges } = await import('/src/lib/unsavedChanges.ts')
+    const { hasUnsavedChanges } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/unsavedChanges.ts')
     return hasUnsavedChanges()
   })
 }
@@ -240,7 +240,7 @@ await cancelButton.click()
 // ── 7. exporting is saving: the guard stops asking afterwards ──────────────
 console.log('\nAfter a real export')
 await page.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   useAnnotationStore.getState().clearAll()
 })
 await amend()
@@ -278,7 +278,7 @@ console.log('\nDraw then undo')
 await amend()
 check('dirty', (await isDirty()) === true)
 await page.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   useAnnotationStore.getState().undo()
 })
 check('clean again once the mark is gone', (await isDirty()) === false)
@@ -335,13 +335,13 @@ await nativeCtx.addInitScript(() => {
 const nativePage = await nativeCtx.newPage()
 await nativePage.goto(BASE, { waitUntil: 'networkidle' })
 await nativePage.evaluate(async () => {
-  const { createExamplePdfFile } = await import('/src/lib/examplePdf.ts')
+  const { createExamplePdfFile } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/examplePdf.ts')
   const { usePdfStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')
   await usePdfStore.getState().loadFile(await createExamplePdfFile())
 })
 await nativePage.waitForSelector('canvas', { timeout: 20000 })
 await nativePage.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   useAnnotationStore.getState().add({
     id: 'e2e-native-rect', pageIndex: 0,
     type: 'rect', x: 60, y: 60, width: 180, height: 90, color: '#dc2626',
@@ -350,7 +350,7 @@ await nativePage.evaluate(async () => {
 check(
   'dirty, so a browser would have asked',
   await nativePage.evaluate(async () => {
-    const { hasUnsavedChanges } = await import('/src/lib/unsavedChanges.ts')
+    const { hasUnsavedChanges } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/unsavedChanges.ts')
     return hasUnsavedChanges()
   }),
 )

@@ -14,6 +14,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const PLAYWRIGHT_CANDIDATES = [
@@ -65,6 +66,7 @@ async function open(layout) {
     screen: { width: 390, height: 844 },
     deviceScaleFactor: 2,
   })
+  await keepAppModuleUrls(context)
   await context.addInitScript((v) => {
     try { localStorage.setItem('unisim:default-view:pdf:page-scroll', v) } catch { /* no storage */ }
   }, layout)
@@ -143,7 +145,7 @@ console.log('\nUniversal PDF — swiping up and down a row of pages')
   check(s1.left > s0.left + 100, 'a sideways swipe still scrolls the row', `scrollLeft ${s0.left} → ${s1.left}`)
 
   // A drawing tool keeps the swipe for itself.
-  await page.evaluate(async () => (await import('/src/stores/annotationStore.ts')).useAnnotationStore.getState().setTool('draw'))
+  await page.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')).useAnnotationStore.getState().setTool('draw'))
   await page.waitForTimeout(300)
   s0 = await scroll()
   await swipe(m.x, m.y + 150, m.x, m.y - 150, { hold: 200 })
@@ -151,7 +153,7 @@ console.log('\nUniversal PDF — swiping up and down a row of pages')
   s1 = await scroll()
   check(Math.abs(s1.left - s0.left) < 2, 'with Draw on, a swipe up draws rather than walking the row',
     `scrollLeft ${s0.left} → ${s1.left}`)
-  await page.evaluate(async () => (await import('/src/stores/annotationStore.ts')).useAnnotationStore.getState().setTool('select'))
+  await page.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')).useAnnotationStore.getState().setTool('select'))
 
   // Zoomed in so the page is taller than the screen: the swipe scrolls down
   // the page first, and only once at the bottom does the next one walk on.

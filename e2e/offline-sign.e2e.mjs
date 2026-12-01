@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -84,6 +85,7 @@ const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 /** A context whose Edge Function is ours to switch on and off. */
 async function world() {
   const context = await browser.newContext({ viewport: { width: 1300, height: 900 } })
+  await keepAppModuleUrls(context)
   const state = { offline: false, submitAnswer: { ok: true, status: 'completed', completed: true, cert_id: 'cert-1' }, calls: [] }
   await context.route('**/functions/v1/pdf-sign-request', async (route) => {
     const body = JSON.parse(route.request().postData() || '{}')
@@ -160,7 +162,7 @@ check('the page lands on "Fully signed"', (await w.page.locator('text=Fully sign
 // Retention (platform 0262): a completed copy is kept 7 years, and the page says until when.
 check('and says how long the signed copy is kept', (await w.page.getByText(/certificate until .+ \(7 years\)/).count()) === 1)
 const leftover = await w.page.evaluate(async () => {
-  const { listQueued } = await import('/src/lib/signQueue.ts')
+  const { listQueued } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/signQueue.ts')
   return (await listQueued()).length
 })
 check('and the queue is empty again', leftover === 0, `${leftover}`)

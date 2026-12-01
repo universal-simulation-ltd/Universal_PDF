@@ -34,6 +34,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -126,6 +127,7 @@ const SENTENCE = 'Flattening removes this sentence from the text layer.'
 const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const page = await browser.newPage()
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 // A navigation the page refuses (an exit guard) shows up here, not as an error.
 page.on('dialog', (d) => {
@@ -173,10 +175,10 @@ console.log('\nFlatten pages to images — the bytes, not the checkbox')
 // specifiers would fail — see office-import.e2e.mjs for the same note.
 const out = await page.evaluate(async (sentence) => {
   const { PDFDocument, StandardFonts } = await import('/node_modules/pdf-lib/dist/pdf-lib.esm.js')
-  const { compressPdf } = await import('/src/lib/export.ts')
+  const { compressPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf, pdfjsLib } = await import('/src/lib/pdfjs.ts')
+  const { openPdf, pdfjsLib } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
 
   // A TEXT-ONLY PDF: no images at all, so rasterising it can only ever make it
   // bigger. This is exactly the document the old size gate refused to offer

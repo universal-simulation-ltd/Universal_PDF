@@ -22,6 +22,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -76,6 +77,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -132,7 +134,7 @@ await page.waitForTimeout(450)
 
 const after = await nodes()
 const redacted = await page.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   return useAnnotationStore.getState().annotations
 })
 const r = redacted.find((a) => a.type === 'redact')
@@ -148,8 +150,8 @@ check(
 console.log('\nthe exported page is black inside the circle only')
 const pixels = await page.evaluate(
   async ({ src, r }) => {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
     const out = await buildAnnotatedPdfBytes(bytes.buffer, [r], 1)
     const doc = await openPdf(out).promise
@@ -185,7 +187,7 @@ console.log('\nthe bucket turns it back into a filled circle')
 await page.locator('button[aria-label="Turn this redaction into a filled shape"]').first().click()
 await page.waitForTimeout(450)
 const back = await page.evaluate(async () => {
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
   return useAnnotationStore.getState().annotations
 })
 check(

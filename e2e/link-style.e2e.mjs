@@ -38,6 +38,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -87,6 +88,7 @@ function check(label, condition, detail) {
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+await keepAppModuleUrls(page)
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
 try {
@@ -149,11 +151,11 @@ for (const fontSize of [10, 18, 40]) {
     const k = zoom * PR // page point → raster pixel
     const kc = stage.toCanvas({ pixelRatio: PR })
 
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { layoutText } = await import('/src/lib/textLayout.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { layoutText } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/textLayout.ts')
     // The app's own openPdf, so the document gets the app's pdf.js worker and
     // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const st = window.__stores
     const anns = st.ann.getState().annotations
     const a = anns.find((x) => x.id === 'lnk')

@@ -126,6 +126,7 @@ const pdf = await testPdf()
 // the sideways re-centre. The row's own case is at the end of the pinches.
 async function openViewer(options, scroll = 'vertical', { example = false } = {}) {
   const context = await browser.newContext(options)
+  await keepAppModuleUrls(context)
   await context.addInitScript((v) => {
     try { localStorage.setItem('unisim:default-view:pdf:page-scroll', v) } catch { /* no storage */ }
   }, scroll)
@@ -143,7 +144,7 @@ async function openViewer(options, scroll = 'vertical', { example = false } = {}
   // the bare test PDF never does. Built in the page, from the dev server.
   const buffer = example
     ? Buffer.from(await page.evaluate(async () => {
-      const m = await import('/src/lib/examplePdf.ts')
+      const m = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/examplePdf.ts')
       return Array.from(await m.createExamplePdfBytes())
     }))
     : pdf

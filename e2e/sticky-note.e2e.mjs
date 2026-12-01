@@ -32,6 +32,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -53,7 +54,7 @@ async function loadPlaywright() {
       continue
     }
     try {
-      const probe = await mod.chromium.launch()
+      const probe = await mod[process.env.E2E_BROWSER || 'chromium'].launch()
       await probe.close()
       return mod
     } catch {
@@ -82,6 +83,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright[process.env.E2E_BROWSER || 'chromium'].launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => {
@@ -102,7 +104,7 @@ await page.waitForTimeout(700)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -200,8 +202,8 @@ console.log('\nexport')
 const ann = (await store('return s.annotations')).filter((a) => a.note && a.text)
 const out = await page.evaluate(
   async ({ src, annotations }) => {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
     const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
     const d = await openPdf(out.slice()).promise
@@ -297,7 +299,7 @@ const shotInk = async (r, png) => {
 // line moving is exactly what a centring disagreement looks like.
 const lineInk = async (png, note) => {
   const nl = await page.evaluate(async (a) => {
-    const n = (await import('/src/lib/textLayout.ts')).noteLayout(a)
+    const n = (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/textLayout.ts')).noteLayout(a)
     return { top: n.top, size: n.fontSize, count: n.lines.length }
   }, note)
   const out = []
@@ -391,7 +393,7 @@ check('all of it was typed', fn.text === 'Hi there, please check the totals on p
   check('…and no LINE moves sideways', typed.length > 1 && sideways(typed, drawn) < 1.5, json({ moved: sideways(typed, drawn), typed, drawn }))
 }
 await page.screenshot({ path: join(SHOTS, 'sticky-note-fit-long.png'), clip: { x: canvasBox.x, y: canvasBox.y, width: 420, height: 360 } })
-const fitted = await page.evaluate(async (a) => (await import('/src/lib/textLayout.ts')).noteLayout(a).fontSize, fn)
+const fitted = await page.evaluate(async (a) => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/textLayout.ts')).noteLayout(a).fontSize, fn)
 {
   // A note that STARTS with a space. The editor keeps it (pre-wrap) and centres
   // the line with it; the canvas used to drop it and centre the line without,
@@ -408,11 +410,11 @@ const fitted = await page.evaluate(async (a) => (await import('/src/lib/textLayo
   const drawn = await lineInk(await shot(), sp)
   check('a note that starts with a space keeps its place too', sp.text.startsWith('  spaced') && typed.length > 1 && sideways(typed, drawn) < 1.5, json({ text: sp.text, moved: sideways(typed, drawn), typed, drawn }))
 }
-const prefsNow = () => page.evaluate(async () => { const { useToolPrefs } = await import('/src/stores/toolPrefsStore.ts'); const p = useToolPrefs.getState(); return [p.noteTopLeft, p.noteSetSize] })
+const prefsNow = () => page.evaluate(async () => { const { useToolPrefs } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/toolPrefsStore.ts'); const p = useToolPrefs.getState(); return [p.noteTopLeft, p.noteSetSize] })
 check('the pill changes that note only, not how new notes start', json(await prefsNow()) === '[false,false]')
 
 console.log('\nTune this app sets how a new note starts')
-await page.evaluate(async () => { const { useToolPrefs } = await import('/src/stores/toolPrefsStore.ts'); const p = useToolPrefs.getState(); p.setNoteTopLeft(true); p.setNoteSetSize(true) })
+await page.evaluate(async () => { const { useToolPrefs } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/toolPrefsStore.ts'); const p = useToolPrefs.getState(); p.setNoteTopLeft(true); p.setNoteSetSize(true) })
 await store('s.resetDocument(); s.setTool("select")')
 await noteBtn.click()
 await page.mouse.click(sx(80), sy(120))
@@ -422,15 +424,15 @@ await commitEditor()
   const [plain] = await notes()
   check('with both switches on, a new note is neither centred nor fitted', plain && !plain.noteCentre && !plain.noteFit, json(plain))
 }
-await page.evaluate(async () => { const { useToolPrefs } = await import('/src/stores/toolPrefsStore.ts'); useToolPrefs.getState().reset() })
+await page.evaluate(async () => { const { useToolPrefs } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/toolPrefsStore.ts'); useToolPrefs.getState().reset() })
 check('Reset to defaults puts them back off', json(await prefsNow()) === '[false,false]')
 
 console.log('\nexport of a fitted, centred note')
 {
   const outFit = await page.evaluate(
     async ({ src, annotations }) => {
-      const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-      const { openPdf } = await import('/src/lib/pdfjs.ts')
+      const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+      const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
       const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
       const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
       const d = await openPdf(out.slice()).promise

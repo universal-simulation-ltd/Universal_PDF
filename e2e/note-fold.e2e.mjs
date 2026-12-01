@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -70,6 +71,7 @@ const pdf = Buffer.from(await doc.save())
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => {
@@ -90,7 +92,7 @@ await page.waitForTimeout(700)
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -165,8 +167,8 @@ check('a folded note has no text pill even when selected', (await minBtn.count()
 console.log('\nexport of a folded note')
 const out = await page.evaluate(
   async ({ src, annotations }) => {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
     const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
     const d = await openPdf(out.slice()).promise

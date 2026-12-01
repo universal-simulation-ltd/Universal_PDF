@@ -167,7 +167,7 @@ try {
     const bin = atob(b64)
     const bytes = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     // A throwaway (what export/compress open) is up; a second document starts
     // loading; the throwaway is destroyed before the second has finished.
     const throwaway = await openPdf(bytes.slice()).promise

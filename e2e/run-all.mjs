@@ -83,6 +83,9 @@ export const CORE = [
   'export-variants',
   'scrub-export',
   'word-export',
+  // a sticky note's words stay where the editor left them when it closes —
+  // the WebKit shift was 0.58pt in 2026-11 (the iPhone's engine)
+  'sticky-note',
   // redact
   'redact-shape',
   'redact-circle',

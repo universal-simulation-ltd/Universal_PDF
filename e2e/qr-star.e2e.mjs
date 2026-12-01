@@ -31,6 +31,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -131,6 +132,7 @@ const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 
 const context = await browser.newContext({ viewport: { width: 1400, height: 950 } })
+await keepAppModuleUrls(context)
 // The shelf only renders for a signed-in user; `universal:mock_session` is the
 // key mockAuth keeps its mode under, and 'james' is what its own sign-in writes.
 await context.addInitScript(() => {
@@ -309,7 +311,7 @@ await page.waitForTimeout(600)
 
 async function placedQr() {
   return page.evaluate(async () => {
-    const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+    const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
     const a = useAnnotationStore.getState().annotations.find((x) => x.type === 'image' && x.qr)
     if (!a) return null
     const img = new Image()

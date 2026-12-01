@@ -58,9 +58,9 @@ await page.goto(BASE)
 
 const results = await page.evaluate(async (plainB64) => {
   const { usePdfStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')
-  const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
-  const { listRecents, getRecentEdits } = await import('/src/lib/recents.ts')
-  const { encryptPdf } = await import('/src/lib/pdfEncrypt.ts')
+  const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
+  const { listRecents, getRecentEdits } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/recents.ts')
+  const { encryptPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfEncrypt.ts')
   const plain = Uint8Array.from(atob(plainB64), (c) => c.charCodeAt(0))
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
   const out = []

@@ -38,6 +38,7 @@
 import fs from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -111,6 +112,7 @@ const context = await browser.newContext({
   deviceScaleFactor: DPR,
   acceptDownloads: true,
 })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -222,7 +224,7 @@ const bytes = fs.readFileSync(path)
 const text = await page.evaluate(async (b64) => {
   // The app's own openPdf, so the document gets the app's pdf.js worker and
   // settings, not a second pdf.js copy with its own (export-fidelity, 2026-10-12).
-  const { openPdf } = await import('/src/lib/pdfjs.ts')
+  const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
   const bin = atob(b64)
   const data = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i)

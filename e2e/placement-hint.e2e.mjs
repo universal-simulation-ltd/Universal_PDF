@@ -44,6 +44,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -98,6 +99,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, hasTouch: true })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -293,7 +295,7 @@ const afterDrop = await bannerText()
 // Since 2026-10-22 the name, details and date land under the signature in the
 // same drop, so there is no "now place the name" turn left to announce.
 const placedNow = await page.evaluate(async () =>
-  (await import('/src/stores/annotationStore.ts')).useAnnotationStore.getState().annotations.map((a) => a.type))
+  (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')).useAnnotationStore.getState().annotations.map((a) => a.type))
 check(
   'a click through the banner still places the signature, with its lines under it',
   placedNow.filter((t) => t === 'image').length === 1 && placedNow.filter((t) => t === 'text').length === 3,
@@ -357,6 +359,7 @@ check(
 // feedback.
 console.log('\nwith a mouse the cursor ghost is the feedback, not a card')
 const mouseContext = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(mouseContext)
 const mousePage = await mouseContext.newPage()
 mousePage.on('pageerror', (e) => failures.push('page error (mouse): ' + e.message))
 await mousePage.goto(BASE, { waitUntil: 'load' })

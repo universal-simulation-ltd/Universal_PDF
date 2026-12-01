@@ -29,6 +29,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -92,6 +93,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -265,7 +267,7 @@ const srcB64 = (await testPdf()).toString('base64')
 
 const exported = await page.evaluate(async (b64) => {
   try {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
     const bin = atob(b64)
     const src = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) src[i] = bin.charCodeAt(i)
@@ -321,7 +323,7 @@ console.log('\na turned phone photo exports the right way up')
 // pass through untouched at 40×20.
 const turned = await page.evaluate(async (b64) => {
   try {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
     const bin = atob(b64)
     const src = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) src[i] = bin.charCodeAt(i)

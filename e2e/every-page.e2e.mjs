@@ -21,6 +21,7 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -76,6 +77,7 @@ const onePdf = Buffer.from(await one.save())
 const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 await context.addInitScript(() => window.localStorage.setItem('universal:mock_session', 'james'))
@@ -99,7 +101,7 @@ const STAMP = await page.evaluate(() => {
 const store = (fn, arg) =>
   page.evaluate(
     async ({ src, arg }) => {
-      const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+      const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
       // eslint-disable-next-line no-new-func
       return new Function('s', 'arg', src)(useAnnotationStore.getState(), arg)
     },
@@ -110,13 +112,13 @@ const btn = page.getByRole('button', { name: 'Put on every page' })
 
 console.log('\nthree pages, the middle one Letter')
 await page.setInputFiles('input[type=file]', { name: 'three.pdf', mimeType: 'application/pdf', buffer: pdf })
-await page.waitForFunction(async () => (await import('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
+await page.waitForFunction(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages === 3, null, { timeout: 30000 })
 await page.waitForSelector('[data-page-index="0"] canvas', { timeout: 30000 })
 await page.waitForTimeout(500)
 // Bottom right of page 1: 30 from the right, 50 from the bottom.
 await store('s.resetDocument(); s.add({ id: "st", type: "image", pageIndex: 0, x: 595 - 30 - 120, y: 842 - 50 - 40, width: 120, height: 40, src: arg }); s.setSelected("st")', STAMP)
 await page.waitForTimeout(300)
-check('a selected stamp has Put on every page', (await btn.count()) === 1, json({ imgs: (await images()).map((a) => [a.id, a.pageIndex]), sel: await store('return s.selectedId'), del: await page.getByRole('button', { name: 'Delete selected object' }).count(), pages: await page.evaluate(async () => (await import('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages) }))
+check('a selected stamp has Put on every page', (await btn.count()) === 1, json({ imgs: (await images()).map((a) => [a.id, a.pageIndex]), sel: await store('return s.selectedId'), del: await page.getByRole('button', { name: 'Delete selected object' }).count(), pages: await page.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/pdfStore.ts')).usePdfStore.getState().numPages) }))
 await btn.click()
 await page.waitForTimeout(500)
 let imgs = await images()
@@ -140,8 +142,8 @@ await page.waitForTimeout(200)
 console.log('\nexport')
 const out = await page.evaluate(
   async ({ src, annotations }) => {
-    const { buildAnnotatedPdfBytes } = await import('/src/lib/export.ts')
-    const { openPdf } = await import('/src/lib/pdfjs.ts')
+    const { buildAnnotatedPdfBytes } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/export.ts')
+    const { openPdf } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/lib/pdfjs.ts')
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0))
     const out = await buildAnnotatedPdfBytes(bytes.buffer, annotations, 1)
     const d = await openPdf(out.slice()).promise
@@ -187,7 +189,7 @@ console.log('\na one-page document')
   await p1.waitForSelector('[data-page-index="0"] canvas', { timeout: 30000 })
   await p1.waitForTimeout(500)
   await p1.evaluate(async (src) => {
-    const { useAnnotationStore } = await import('/src/stores/annotationStore.ts')
+    const { useAnnotationStore } = await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')
     const s = useAnnotationStore.getState()
     s.add({ id: 'st1', type: 'image', pageIndex: 0, x: 40, y: 30, width: 120, height: 40, src })
     s.setSelected('st1')

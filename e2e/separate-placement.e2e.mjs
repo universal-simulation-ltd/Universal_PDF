@@ -25,6 +25,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { keepAppModuleUrls } from './app-modules.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -79,6 +80,7 @@ const playwright = await loadPlaywright()
 const browser = await playwright.chromium.launch()
 const pdf = await testPdf()
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } })
+await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
 
@@ -165,7 +167,7 @@ const selectActive = async () =>
     'bg-cobalt'
   )
 const annots = () =>
-  page.evaluate(async () => (await import('/src/stores/annotationStore.ts')).useAnnotationStore.getState().annotations)
+  page.evaluate(async () => (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')).useAnnotationStore.getState().annotations)
 
 // Dropping the signature puts every line under it at once (James, 2026-10-22:
 // "automatically place it underneath the signature once the signature
@@ -206,7 +208,7 @@ check('nothing else moved', others.every((o) => { const b = all.find((x) => x.id
 
 console.log('\nundo')
 await page.evaluate(async () => {
-  const s = (await import('/src/stores/annotationStore.ts')).useAnnotationStore.getState()
+  const s = (await (globalThis.__appImport ?? ((p) => import(p)))('/src/stores/annotationStore.ts')).useAnnotationStore.getState()
   s.undo()
   s.undo()
 })
