@@ -38,7 +38,11 @@ export async function keepAppModuleUrls(target) {
           }
         })
         .pop()
-      return import(url ?? path)
+      // A bare path would resolve against the init script's own URL, which
+      // WebKit gives as web-inspector://bootstrap.js (flatten-export and
+      // lock-pdf import export.ts / pdfEncrypt.ts before the app has), so
+      // make it absolute against the page.
+      return import(url ?? new URL(path, location.href).href)
     }
   })
 }
