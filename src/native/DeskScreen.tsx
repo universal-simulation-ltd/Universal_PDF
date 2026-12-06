@@ -201,6 +201,15 @@ export default function DeskScreen() {
   useEffect(() => {
     if (selecting && shown.length === 0) leaveSelecting()
   }, [selecting, shown.length, leaveSelecting])
+  // Unticking the last one ticked leaves it too, the bar with it (James,
+  // 2026-12-06: "when the 0 is selected", suite-wide; SDK useHoldSelect
+  // 0.267.0). Only on the way down to none, so a way in with nothing ticked
+  // yet stays in.
+  const lastCount = useRef(0)
+  useEffect(() => {
+    if (selecting && sel.count === 0 && lastCount.current > 0) leaveSelecting()
+    lastCount.current = selecting ? sel.count : 0
+  }, [selecting, sel.count, leaveSelecting])
 
   function onScroll(e: React.UIEvent<HTMLDivElement>) {
     const el = e.currentTarget
