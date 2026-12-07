@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles } from '@unisim/sdk'
+import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles, installThemeColour } from '@unisim/sdk'
 import { I18nRoot } from './i18n'
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
@@ -118,6 +118,18 @@ installTabStyles()
 // (u-box u-box--orbit / --key / --frame): the sheet goes in once. Web and
 // desktop screens only; the phone screens (src/native) keep their own design.
 installBoxStyles()
+
+// The suite theme colour, chosen in the Hub (SDK 0.270.0,
+// Docs_UNI_SIM/theme-colour-plan.md): it takes the place of the phone
+// screens' cobalt (the desk, the fills, the blue text). Only the phone
+// screens use these tokens, so the website keeps its look.
+installThemeColour((c) => {
+  const s = c.scale
+  return `
+.np { --np-desk: ${s[800]}; --np-cobalt: ${c.fill}; --np-cobalt-deep: ${s[900]}; --np-cobalt-ink: ${c.ink}; }
+.dark .np { --np-desk: ${s[950]}; --np-cobalt: ${c.fill}; --np-cobalt-deep: ${s[200]}; --np-cobalt-ink: ${c.inkDark}; }
+.dark .np [data-paper] { --np-cobalt-ink: ${c.ink}; --np-cobalt-deep: ${s[900]}; }`
+})
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
