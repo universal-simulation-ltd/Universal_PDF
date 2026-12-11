@@ -52,12 +52,44 @@ const PAPER = '#f4f1ea'
 const COBALT_DEEP = '#173a94'
 
 /**
- * The icon as SVG on a 1024 grid.
- * @param {{ wide?: boolean, back?: boolean, page?: boolean }} o
- *   wide — the 108dp adaptive canvas (viewBox widened, see the header);
- *   back / page — which layers to draw (both by default).
+ * The suite's theme colours (SDK `THEME_COLOURS`, Tailwind v3 scales 50–950):
+ * the home-screen icon follows the colour picked in UNI·SIM Hub (James,
+ * 2026-12-11: "Extend colour theming to pdf app"; Jukebox and BlackBook did it
+ * first, Docs_UNI_SIM/theme-colour-plan.md Part 2). The page stays cream; the
+ * tile takes the colour's 500 → 900, the text lines its 900, the highlighter
+ * its 300 → 500. Each is `AppIcon-<id>`, an alternate icon iOS switches to
+ * (SDK `installThemeColour(…, { appIcon: true })`); PDF's own is the plain
+ * `AppIcon` (OWN).
  */
-function svg({ wide = false, back = true, page = true } = {}) {
+const SCALES = {
+  red: '#fef2f2 #fee2e2 #fecaca #fca5a5 #f87171 #ef4444 #dc2626 #b91c1c #991b1b #7f1d1d #450a0a',
+  orange: '#fff7ed #ffedd5 #fed7aa #fdba74 #fb923c #f97316 #ea580c #c2410c #9a3412 #7c2d12 #431407',
+  gold: '#fffbeb #fef3c7 #fde68a #fcd34d #fbbf24 #f59e0b #d97706 #b45309 #92400e #78350f #451a03',
+  green: '#ecfdf5 #d1fae5 #a7f3d0 #6ee7b7 #34d399 #10b981 #059669 #047857 #065f46 #064e3b #022c22',
+  teal: '#f0fdfa #ccfbf1 #99f6e4 #5eead4 #2dd4bf #14b8a6 #0d9488 #0f766e #115e59 #134e4a #042f2e',
+  blue: '#eff6ff #dbeafe #bfdbfe #93c5fd #60a5fa #3b82f6 #2563eb #1d4ed8 #1e40af #1e3a8a #172554',
+  purple: '#f5f3ff #ede9fe #ddd6fe #c4b5fd #a78bfa #8b5cf6 #7c3aed #6d28d9 #5b21b6 #4c1d95 #2e1065',
+  pink: '#fdf2f8 #fce7f3 #fbcfe8 #f9a8d4 #f472b6 #ec4899 #db2777 #be185d #9d174d #831843 #500724',
+}
+const STEP = { 50: 0, 100: 1, 200: 2, 300: 3, 400: 4, 500: 5, 600: 6, 700: 7, 800: 8, 900: 9, 950: 10 }
+const TONES = Object.fromEntries(
+  Object.entries(SCALES).map(([id, list]) => {
+    const v = list.split(' ')
+    const at = (n) => v[STEP[n]]
+    return [id, { ground: [at(500), at(900)], deep: at(900), band: [at(300), at(500)] }]
+  }),
+)
+/** PDF's own: the cobalt tile and lines, the UNI·SIM orange highlighter. */
+const OWN = { ground: ['#3b7cf0', COBALT_DEEP], deep: COBALT_DEEP, band: ['#fe8c01', '#e05504'] }
+
+/**
+ * The icon as SVG on a 1024 grid.
+ * @param {{ wide?: boolean, back?: boolean, page?: boolean, tone?: typeof OWN }} o
+ *   wide — the 108dp adaptive canvas (viewBox widened, see the header);
+ *   back / page — which layers to draw (both by default); tone — the colours
+ *   (OWN, or one of TONES).
+ */
+function svg({ wide = false, back = true, page = true, tone = OWN } = {}) {
   const box = wide ? '-318 -318 1660 1660' : '0 0 1024 1024'
   // The page runs to 1500 so its foot is never in view, even un-masked.
   const sheet = 'M150 130H680L900 350V1500H150Z'
@@ -69,13 +101,13 @@ function svg({ wide = false, back = true, page = true } = {}) {
     <path d="M680 130V350H900Z" fill="#c4b192"/>
     <path d="M680 350H900L872 378H708Z" fill="#000" fill-opacity="0.07"/>
     <rect x="216" y="620" width="660" height="100" rx="14" fill="url(#orange)" fill-opacity="0.92" transform="rotate(-1.4 540 670)"/>
-    ${lines.map(([y, w]) => `<rect x="240" y="${y - 26}" width="${w}" height="52" rx="26" fill="${COBALT_DEEP}" fill-opacity="${y === 670 ? 0.55 : 0.24}"/>`).join('\n    ')}
+    ${lines.map(([y, w]) => `<rect x="240" y="${y - 26}" width="${w}" height="52" rx="26" fill="${tone.deep}" fill-opacity="${y === 670 ? 0.55 : 0.24}"/>`).join('\n    ')}
   </g>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7cf0"/><stop offset="1" stop-color="${COBALT_DEEP}"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tone.ground[0]}"/><stop offset="1" stop-color="${tone.ground[1]}"/></linearGradient>
     <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset="1" stop-color="#d9cbb6"/></linearGradient>
-    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fe8c01"/><stop offset="1" stop-color="#e05504"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tone.band[0]}"/><stop offset="1" stop-color="${tone.band[1]}"/></linearGradient>
   </defs>
   ${back ? ground : ''}
   ${page ? paper : ''}
@@ -159,6 +191,15 @@ const HEADER = `<!-- Written by scripts/app-icon.mjs — edit the drawing there,
 const IOS = 'ios/App/App/Assets.xcassets'
 // Opaque, full bleed: iOS rounds the corners itself and refuses alpha.
 put(`${IOS}/AppIcon.appiconset/AppIcon-512@2x.png`, await png(1024, svg(), { ground: COBALT_DEEP }))
+// The theme colours' alternates (see `TONES`): 1024, opaque, one set each,
+// named in the pbxproj's ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES.
+for (const [id, tone] of Object.entries(TONES)) {
+  put(`${IOS}/AppIcon-${id}.appiconset/AppIcon-${id}.png`, await png(1024, svg({ tone }), { ground: tone.deep }))
+  put(
+    `${IOS}/AppIcon-${id}.appiconset/Contents.json`,
+    JSON.stringify({ images: [{ filename: `AppIcon-${id}.png`, idiom: 'universal', platform: 'ios', size: '1024x1024' }], info: { author: 'xcode', version: 1 } }, null, 2) + '\n',
+  )
+}
 // The splash: the icon, rounded, in the middle of the paper.
 const splash = await png(2732, svg(), { inset: 0.26, radius: '22.4%', ground: PAPER })
 for (const name of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) {

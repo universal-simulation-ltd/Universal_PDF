@@ -131,7 +131,9 @@ installThemeColour((c) => {
 .np { --np-desk: ${s[800]}; --np-cobalt: ${c.fill}; --np-cobalt-deep: ${s[900]}; --np-cobalt-ink: ${c.ink}; }
 .dark .np { --np-desk: ${s[950]}; --np-cobalt: ${c.fill}; --np-cobalt-deep: ${s[200]}; --np-cobalt-ink: ${c.inkDark}; }
 .dark .np [data-paper] { --np-cobalt-ink: ${c.ink}; --np-cobalt-deep: ${s[900]}; }`
-})
+  // The home-screen icon too (iOS, 2026-12-11): AppIcon-red … AppIcon-pink from
+  // scripts/app-icon.mjs; "each app's own" puts the cobalt icon back.
+}, { appIcon: true })
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
