@@ -13,8 +13,11 @@ import groovy.json.JsonSlurper
 // deleted draft. major*10000 + minor*100 + patch keeps it ordered and leaves
 // room for 99 minors and 99 patches. 0.5.0 -> 500.
 def pkg = new JsonSlurper().parseText(file('../../package.json').text)
-def appVersionName = pkg.version
-def (vMajor, vMinor, vPatch) = appVersionName.tokenize('.').collect { it.toInteger() }
+// Store versions are two-part since 2026-12-05 (James: "x.x, never x.x.x"):
+// package.json stays semver ("1.1.0", which electron-builder and npm want) and
+// the store name drops a ".0" patch ("1.1"). The code is unchanged: 1.1.0 -> 10100.
+def (vMajor, vMinor, vPatch) = (pkg.version.tokenize('.').collect { it.toInteger() } + [0, 0])[0..2]
+def appVersionName = vPatch == 0 ? "${vMajor}.${vMinor}".toString() : pkg.version
 def appVersionCode = vMajor * 10000 + vMinor * 100 + vPatch
 
 android {
