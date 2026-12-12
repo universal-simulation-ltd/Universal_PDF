@@ -11,7 +11,7 @@
      Two colours, one per app theme (Light / Dark / Match my device in Tune,
      2026-11-21). The light one is the app's default; @unisim/sdk's
      UnisimWindowTheme plugin switches to the dark one (the phone screens'
-     dark ground, `--np-paper` under `.dark` in src/native/native.css) when
+     dark ground, `np-paper` (a CSS custom property; no double hyphen in an XML comment) under `.dark` in src/native/native.css) when
      the app is Dark, through `setStatusBarOverDarkChrome` in
      src/lib/nativeOpen.ts. Same names as the SDK's own defaults
      (unisim_window_theme.xml); the app's win when resources are merged. -->
