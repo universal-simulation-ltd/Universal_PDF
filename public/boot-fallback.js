@@ -8,7 +8,10 @@
 // exists to replace.
 setTimeout(function () {
   var root = document.getElementById('root')
-  if (!root || root.firstChild) return
+  // The hosted page ships words for crawlers inside #root (web-intro.html,
+  // hidden while scripts run); React replaces them, so while they are still
+  // there the app never started.
+  if (!root || (root.firstChild && !root.querySelector('.web-intro'))) return
   root.innerHTML =
     '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f1f5f9">' +
     '<div style="background:#fff;border-radius:1rem;box-shadow:0 4px 24px #0001;padding:2.5rem;max-width:480px;width:100%;text-align:center">' +

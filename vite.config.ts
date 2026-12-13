@@ -258,6 +258,35 @@ function cspDev(): Plugin {
   }
 }
 
+// Real words in the hosted page for crawlers that don't run JavaScript (AI
+// fetchers, link previews, a search engine's first pass), which otherwise saw
+// an empty <div id="root">. Discoverability review, 2026-12-13.
+//   • The hosted build only: `desktop` (the phone and desktop builds), the
+//     extension (its own config) and dev never get it, so no store build
+//     carries website copy.
+//   • It goes INSIDE #root, so React replaces it on its first render, and the
+//     file's own `@media (scripting: enabled)` rule keeps it off screen for
+//     anybody whose browser runs scripts: nobody sees it flash. No script in
+//     it, so the CSP (no 'unsafe-inline' scripts) is untouched.
+//   • ⚠️ public/boot-fallback.js treats a #root that still holds .web-intro as
+//     "React never started", so the "could not start" card still shows.
+// Edit the words in web-intro.html; keep them true of the app.
+function webIntro(enabled: boolean): Plugin {
+  return {
+    name: 'web-intro',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!enabled) return html
+        const intro = readFileSync(new URL('./web-intro.html', import.meta.url), 'utf8').trim()
+        const out = html.replace('<div id="root"></div>', `<div id="root">\n${intro}\n</div>`)
+        if (out === html) throw new Error('web-intro: <div id="root"></div> not found in index.html')
+        return out
+      },
+    },
+  }
+}
+
 export default defineConfig(({ command, mode }) => {
   // ⚠️ Refuse to BUILD without the Supabase pair `src/main.tsx` inlines. Vite
   // substitutes `undefined` for a missing variable and reports success, so the
@@ -302,6 +331,7 @@ export default defineConfig(({ command, mode }) => {
           ]
         },
       },
+      webIntro(mode === 'production'),
       react(),
       tailwindcss(),
       ocrRuntime(),
