@@ -9,7 +9,7 @@ import { useT } from '../../i18n'
 import { PDF_OR_OFFICE_ACCEPT } from '../../lib/officeFiles'
 import { openFiles } from '../../stores/tabStore'
 import { RedactIcon } from '../icons/RedactIcon'
-import { translateNav, useCloseAppMenu, useLanguage } from '@unisim/sdk'
+import { useCloseAppMenu } from '@unisim/sdk'
 import { btnPrimarySm, btnQuietSm } from '../buttons'
 
 /**
@@ -164,8 +164,6 @@ export default function FileMenu({ variant = 'toolbar' }: Props) {
   const setPageNumbersOpen = usePdfStore((s) => s.setPageNumbersOpen)
   const setWordExportOpen = usePdfStore((s) => s.setWordExportOpen)
   const setCompareOpen = usePdfStore((s) => s.setCompareOpen)
-  const setKnowledgeBaseOpen = usePdfStore((s) => s.setKnowledgeBaseOpen)
-  const { language } = useLanguage()
   const setAdvancedExportOpen = usePdfStore((s) => s.setAdvancedExportOpen)
   const isXfa = usePdfStore((s) => s.isXfa)
   const setSearchOpen = useSearchStore((s) => s.setOpen)
@@ -698,17 +696,8 @@ export default function FileMenu({ variant = 'toolbar' }: Props) {
                     info={t('menu.metadata_info')}
                     onSelect={() => { setMetadataOpen(true); closeMenu() }}
                   />
-                  {/* ⚠️ Here, not in the SDK's own "Advanced" section. With a
-                      document open the SDK's section held only this one row,
-                      under a second "Advanced" heading two rows below this one
-                      — two identical headings in one menu. The label is the
-                      SDK's own string, so it reads the same as in every app. */}
-                  <InfoRow
-                    icon="📖"
-                    label={translateNav(language, 'menu.knowledge_base')}
-                    info={t('menu.knowledge_base_info')}
-                    onSelect={() => { setKnowledgeBaseOpen(true); closeMenu() }}
-                  />
+                  {/* The knowledge base is in Tune this app since SDK 0.308.0
+                      (James, 2026-12-16), with or without a document open. */}
                 </div>
               )}
             </>

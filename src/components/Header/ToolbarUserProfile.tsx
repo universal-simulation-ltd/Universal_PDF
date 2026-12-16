@@ -30,7 +30,6 @@ import { useThemeStore } from '../../stores/themeStore'
  * landing navbar. Until then this drew the photo, initials and Sign in itself.
  */
 export default function ToolbarUserProfile({ actions }: { actions?: ReactNode }) {
-  const hasDoc = usePdfStore((s) => !!s.doc)
   const knowledgeBaseOpen = usePdfStore((s) => s.knowledgeBaseOpen)
   const setKnowledgeBaseOpen = usePdfStore((s) => s.setKnowledgeBaseOpen)
   // Reset to defaults — the way back from "Don't show again" (James,
@@ -65,12 +64,10 @@ export default function ToolbarUserProfile({ actions }: { actions?: ReactNode })
         // About and Reset to defaults live at the foot of "Tune this app"
         // (SDK 0.161.0), the same config the landing navbar gets.
         about={ABOUT_APP}
-        // Actions ▸ Advanced ▸ Knowledge base (SDK 0.163.0): this app's own
-        // articles, bundled from ./knowledge so they read offline.
-        // ⚠️ Only with NO document open. With one, the app's own ⚙️ Advanced
-        // section is in this menu too and carries the row (FileMenu), and the
-        // SDK's would be a second "Advanced" heading holding just that row.
-        knowledgeBase={hasDoc ? undefined : KNOWLEDGE_BASE}
+        // Tune this app ▸ Knowledge base (SDK 0.308.0; it was Actions ▸
+        // Advanced): this app's own articles, bundled from ./knowledge so they
+        // read offline. With a document open too: FileMenu no longer has it.
+        knowledgeBase={KNOWLEDGE_BASE}
         onResetDefaults={() => { clearDismissedPrompts(); useToolPrefs.getState().reset(); void resetPrefs() }}
         // Tune this app ▸ Page scrolling (vertical or horizontal pages), then
         // the double-tap defaults' rows (SDK 0.170.0). The landing navbar
