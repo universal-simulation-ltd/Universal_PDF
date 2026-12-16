@@ -110,6 +110,7 @@ const sign: Messages['sign'] = {
   'stamp_shape_rect': 'Rechteck',
   'stamp_colour': 'Farbe',
   'stamp_colour_named': 'Farbe {color}',
+  'stamp_colour_own': 'Eigene Farbe jedes Stempels', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Vorschau',
   'stamp_preview_empty': 'Gib Text ein, um eine Vorschau zu sehen',
   'stamp_save_mine': 'In meinen Stempeln speichern',

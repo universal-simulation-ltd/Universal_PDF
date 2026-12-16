@@ -110,6 +110,7 @@ const sign: Messages['sign'] = {
   'stamp_shape_rect': 'Retângulo',
   'stamp_colour': 'Cor',
   'stamp_colour_named': 'Cor {color}',
+  'stamp_colour_own': 'A cor própria de cada carimbo', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Pré-visualização',
   'stamp_preview_empty': 'Escreva algum texto para pré-visualizar',
   'stamp_save_mine': 'Guardar nos meus carimbos',

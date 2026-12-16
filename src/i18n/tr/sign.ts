@@ -110,6 +110,7 @@ const sign: Messages['sign'] = {
   'stamp_shape_rect': 'Dikdörtgen',
   'stamp_colour': 'Renk',
   'stamp_colour_named': 'Renk {color}',
+  'stamp_colour_own': 'Her damganın kendi rengi', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Önizleme',
   'stamp_preview_empty': 'Önizlemek için metin yazın',
   'stamp_save_mine': 'Damgalarıma kaydet',

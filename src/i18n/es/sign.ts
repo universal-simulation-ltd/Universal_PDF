@@ -110,6 +110,7 @@ const sign: Messages['sign'] = {
   'stamp_shape_rect': 'Rectángulo',
   'stamp_colour': 'Color',
   'stamp_colour_named': 'Color {color}',
+  'stamp_colour_own': 'El color propio de cada sello', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Vista previa',
   'stamp_preview_empty': 'Escribe algún texto para ver la vista previa',
   'stamp_save_mine': 'Guardar en mis sellos',

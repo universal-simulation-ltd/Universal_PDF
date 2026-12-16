@@ -110,6 +110,7 @@ export default {
   'stamp_shape_rect': 'Rectangle',
   'stamp_colour': 'Colour',
   'stamp_colour_named': 'Colour {color}', // color = a hex code like #dc2626
+  'stamp_colour_own': 'Each stamp’s own colour', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Preview',
   'stamp_preview_empty': 'Type some text to preview',
   'stamp_save_mine': 'Save to my stamps',

@@ -110,6 +110,7 @@ const sign: Messages['sign'] = {
   'stamp_shape_rect': 'Rectangle',
   'stamp_colour': 'Couleur',
   'stamp_colour_named': 'Couleur {color}',
+  'stamp_colour_own': 'Couleur propre à chaque tampon', // first colour choice: each ready-made stamp keeps its usual colour
   'stamp_preview': 'Aperçu',
   'stamp_preview_empty': 'Saisissez du texte pour voir l’aperçu',
   'stamp_save_mine': 'Enregistrer dans mes tampons',

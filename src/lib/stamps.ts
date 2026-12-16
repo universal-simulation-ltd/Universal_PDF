@@ -52,8 +52,14 @@ export function stampName(def: StampDef, t: { (key: MessageKey): string; lang: s
   return def.text ? t(def.label) : todayStampText(t.lang)
 }
 
-// Palette offered in the custom-stamp creator.
+// Palette offered in the custom-stamp creator, and for the ready-made stamps.
 export const STAMP_COLORS = ['#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#2563eb', '#7c3aed', '#9f1239', '#0f172a']
+
+/** The swatch for "each stamp's own colour": a wheel of the ready-made stamps' colours. */
+export const OWN_COLOURS_SWATCH = 'conic-gradient(#dc2626 0 25%, #16a34a 0 50%, #2563eb 0 75%, #7c3aed 0)'
+
+/** The colour a ready-made stamp is drawn in: the one chosen, else its own. */
+export const presetColor = (def: StampDef, chosen: string | null) => chosen ?? def.color
 
 // The stamp's LOGICAL size — the aspect ratio a placed stamp is fitted to, and
 // the numbers the drawing below is written in.

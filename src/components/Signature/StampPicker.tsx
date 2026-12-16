@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSignatureStore } from '../../stores/signatureStore'
 import { useAnnotationStore } from '../../stores/annotationStore'
 import { useT } from '../../i18n'
-import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_W, renderStampDataUrl, stampName, stampWord, type StampShape } from '../../lib/stamps'
+import { OWN_COLOURS_SWATCH, STAMPS, STAMP_COLORS, STAMP_H, STAMP_W, presetColor, renderStampDataUrl, stampName, stampWord, type StampShape } from '../../lib/stamps'
 import { btnPrimary, btnQuiet } from '../buttons'
 
 type Shape = StampShape
@@ -20,6 +20,8 @@ export default function StampPicker() {
   const setTool = useAnnotationStore((s) => s.setTool)
   const signatures = useSignatureStore((s) => s.signatures)
   const removeSignature = useSignatureStore((s) => s.remove)
+  const stampColor = useSignatureStore((s) => s.stampColor)
+  const setStampColor = useSignatureStore((s) => s.setStampColor)
 
   // The "saved stamps" list is signatures whose name carries the " Stamp"
   // suffix (the same convention the Sign-menu Stamps tab uses). Stamps created
@@ -183,16 +185,34 @@ export default function StampPicker() {
           </div>
         ) : (
           <>
+            <div role="radiogroup" aria-label={t('sign.stamp_colour')} className="flex items-center gap-2 flex-wrap mb-4">
+              <span className="text-sm font-medium text-slate-700 mr-1">{t('sign.stamp_colour')}</span>
+              {[null, ...STAMP_COLORS].map((c) => (
+                <button
+                  key={c ?? 'own'}
+                  type="button"
+                  role="radio"
+                  aria-checked={stampColor === c}
+                  onClick={() => setStampColor(c)}
+                  title={c ? undefined : t('sign.stamp_colour_own')}
+                  aria-label={c ? t('sign.stamp_colour_named', { color: c }) : t('sign.stamp_colour_own')}
+                  className={`w-7 h-7 rounded-full transition-transform ${
+                    stampColor === c ? 'ring-2 ring-offset-2 ring-slate-500 scale-110' : 'hover:scale-105'
+                  }`}
+                  style={{ background: c ?? OWN_COLOURS_SWATCH }}
+                />
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-3">
               {STAMPS.map((def) => (
                 <button
                   key={def.label}
                   aria-label={t(def.label)}
-                  onClick={() => pickStamp(stampWord(def, t), def.color, def.shape, stampName(def, t))}
+                  onClick={() => pickStamp(stampWord(def, t), presetColor(def, stampColor), def.shape, stampName(def, t))}
                   className="border-2 rounded-lg p-3 hover:bg-slate-50 transition-colors flex items-center justify-center"
-                  style={{ borderColor: def.color + '60' }}
+                  style={{ borderColor: presetColor(def, stampColor) + '60' }}
                 >
-                  <StampPreview def={{ text: stampWord(def, t), color: def.color, shape: def.shape }} />
+                  <StampPreview def={{ text: stampWord(def, t), color: presetColor(def, stampColor), shape: def.shape }} />
                 </button>
               ))}
 

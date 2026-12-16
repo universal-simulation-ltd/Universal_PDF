@@ -72,6 +72,10 @@ interface SignatureState {
   importOpen: boolean
   importTarget: ImportTarget
   stampPickerOpen: boolean
+  // The colour the ready-made stamps are drawn in; null = each stamp's own
+  // (James, 2026-12-16: "Choice of colour for each stamp"). Kept between
+  // visits, so PAID and its date come out alike every time.
+  stampColor: string | null
   // "Request signature" options — chosen before the box is drawn. Whether the
   // next signature-request box gets Name: / Date: fill-in fields under it, a
   // "Please sign here" label above it, and whether it should require live ink
@@ -102,6 +106,7 @@ interface SignatureState {
   closeImport: () => void
   openStampPicker: () => void
   closeStampPicker: () => void
+  setStampColor: (c: string | null) => void
 }
 
 export const useSignatureStore = create<SignatureState>()(
@@ -115,6 +120,7 @@ export const useSignatureStore = create<SignatureState>()(
       importOpen: false,
       importTarget: 'signature',
       stampPickerOpen: false,
+      stampColor: null,
       requestDetails: false,
       requestLabel: false,
       requestLive: false,
@@ -183,14 +189,15 @@ export const useSignatureStore = create<SignatureState>()(
       openImport: (target = 'signature') => set({ importOpen: true, importTarget: target }),
       closeImport: () => set({ importOpen: false }),
       openStampPicker: () => set({ stampPickerOpen: true }),
-      closeStampPicker: () => set({ stampPickerOpen: false })
+      closeStampPicker: () => set({ stampPickerOpen: false }),
+      setStampColor: (c) => set({ stampColor: c })
     }),
     {
       name: 'universal-pdf-signatures',
       // Plain localStorage, unless the phone app's "Lock saved signatures" is
       // on: then sealed with a Face ID / fingerprint key (lib/signatureVault.ts).
       storage: createJSONStorage(() => signatureStorage),
-      partialize: (s) => ({ signatures: s.signatures, activeId: s.activeId, dismissedMainCert: s.dismissedMainCert })
+      partialize: (s) => ({ signatures: s.signatures, activeId: s.activeId, dismissedMainCert: s.dismissedMainCert, stampColor: s.stampColor })
     }
   )
 )

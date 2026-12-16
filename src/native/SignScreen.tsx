@@ -12,7 +12,7 @@ import { useVaultStore } from '../lib/signatureVault'
 import type { SignatureData } from '../types/annotations'
 import { useScrollHint } from '@unisim/sdk'
 import { StampPreview } from '../components/Signature/StampPicker'
-import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_SUFFIX, STAMP_W, isStampName, renderStampDataUrl, stampName, stampWord, type StampShape } from '../lib/stamps'
+import { OWN_COLOURS_SWATCH, STAMPS, STAMP_COLORS, STAMP_H, STAMP_SUFFIX, STAMP_W, isStampName, presetColor, renderStampDataUrl, stampName, stampWord, type StampShape } from '../lib/stamps'
 import { Icon, PATHS } from './icons'
 import { BackLink, FitLabel, Hl, Segmented, SwitchRow } from './parts'
 import { useNav } from './nav'
@@ -666,6 +666,7 @@ function StampsTab({
   const [color, setColor] = useState(STAMP_COLORS[0])
   const [shape, setShape] = useState<StampShape>('oval')
   const textId = useId()
+  const stampColor = useSignatureStore((s) => s.stampColor)
   const shown = text.trim().toLocaleUpperCase(t.lang)
   const shownName = (name: string) => (isStampName(name) ? t('sign.stamp_named', { name: name.slice(0, -STAMP_SUFFIX.length) }) : name)
   const slip = 'np-tilt bg-white rounded-[3px] flex items-center justify-center p-3 min-h-[78px]'
@@ -737,18 +738,18 @@ function StampsTab({
   return (
     <div data-stamps className="flex flex-col gap-3">
       <p className="m-0 text-[14px] leading-[1.45] text-[color:var(--np-ink-2)]">{t('phone.stamps_note')}</p>
-      <div className="grid grid-cols-2 gap-3">
+      <div data-stamp-presets className="grid grid-cols-2 gap-3">
         {STAMPS.map((def, i) => (
           <button
             key={def.label}
             type="button"
             aria-label={t(def.label)}
-            onClick={() => onPreset(stampWord(def, t), def.color, def.shape, stampName(def, t))}
+            onClick={() => onPreset(stampWord(def, t), presetColor(def, stampColor), def.shape, stampName(def, t))}
             data-paper
             className={slip}
             style={{ boxShadow: '0 4px 10px rgba(23,30,50,0.12)', transform: `rotate(${['-1.2deg', '1deg', '0.8deg', '-0.8deg'][i % 4]})` }}
           >
-            <StampPreview def={{ text: stampWord(def, t), color: def.color, shape: def.shape }} />
+            <StampPreview def={{ text: stampWord(def, t), color: presetColor(def, stampColor), shape: def.shape }} />
           </button>
         ))}
         <button
@@ -760,6 +761,21 @@ function StampsTab({
           <Icon d={PATHS.plus} size={20} width={2.4} />
           {t('sign.stamp_new')}
         </button>
+      </div>
+      {/* Under the stamps, in thumb reach: the colour they are all drawn in. */}
+      <div role="radiogroup" aria-label={t('sign.stamp_colour')} data-stamp-colours className="grid grid-cols-9 items-center gap-2 pt-1">
+        {[null, ...STAMP_COLORS].map((c) => (
+          <button
+            key={c ?? 'own'}
+            type="button"
+            role="radio"
+            aria-checked={stampColor === c}
+            aria-label={c ? t('sign.stamp_colour_named', { color: c }) : t('sign.stamp_colour_own')}
+            onClick={() => useSignatureStore.getState().setStampColor(c)}
+            className="w-full max-w-9 aspect-square justify-self-center rounded-full"
+            style={{ background: c ?? OWN_COLOURS_SWATCH, boxShadow: stampColor === c ? '0 0 0 3px var(--np-white), 0 0 0 5px var(--np-ink)' : undefined }}
+          />
+        ))}
       </div>
       {saved.length > 0 && (
         <section className="flex flex-col gap-2 pt-1">
