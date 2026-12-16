@@ -100,6 +100,7 @@ const sign: Messages['sign'] = {
   'stamp_paid_text': 'ÖDENDİ',
   'stamp_not_approved': 'Onaylanmadı',
   'stamp_not_approved_text': 'ONAYLANMADI',
+  'stamp_today': 'Bugünün tarihi', // the date stamp: today's date drawn on it
   'stamp_new': 'Yeni damga',
   'stamp_choose': 'Damga seçin',
   'stamp_text': 'Damga metni',

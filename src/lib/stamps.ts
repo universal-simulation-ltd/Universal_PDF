@@ -1,4 +1,4 @@
-import type { MessageKey } from '../i18n/runtime.ts'
+import { intlLocale, type MessageKey } from '../i18n/runtime.ts'
 
 // The stamps: the website's StampPicker and the phone's Sign page ▸ Stamps
 // (2026-10-25) draw them from here, so a stamp looks the same from either.
@@ -7,9 +7,12 @@ export type StampShape = 'oval' | 'rect'
 
 // Keys, not words: the stamp's name and the word drawn on it are both in the
 // user's language, looked up when the picker renders.
+// `text: null` is the date stamp: today's date, drawn at the moment it is
+// picked (James, 2026-12-16: "I want to stamp paid and I want to stamp the
+// date it was paid next to it"). Use `stampWord` for any stamp's words.
 export interface StampDef {
   label: MessageKey
-  text: MessageKey
+  text: MessageKey | null
   color: string
   shape: StampShape
 }
@@ -23,7 +26,31 @@ export const STAMPS: StampDef[] = [
   { label: 'sign.stamp_void', text: 'sign.stamp_void_text', color: '#dc2626', shape: 'rect' },
   { label: 'sign.stamp_paid', text: 'sign.stamp_paid_text', color: '#16a34a', shape: 'rect' },
   { label: 'sign.stamp_not_approved', text: 'sign.stamp_not_approved_text', color: '#9f1239', shape: 'oval' },
+  { label: 'sign.stamp_today', text: null, color: '#2563eb', shape: 'rect' },
 ]
+
+/**
+ * Today's date for the date stamp, e.g. "16 DEC 2026". In the reader's
+ * language, but in their browser's own order when it is the same language, so
+ * English on an en-GB device reads day first rather than en-US's "DEC 16, 2026".
+ */
+export function todayStampText(lang: string, now = new Date()): string {
+  const base = lang.split('-')[0].toLowerCase()
+  const device = typeof navigator !== 'undefined' ? navigator.language : ''
+  const locale = device && device.toLowerCase().split('-')[0] === base ? device : intlLocale(lang)
+  const text = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(now)
+  return text.toLocaleUpperCase(lang)
+}
+
+/** The words drawn on a preset stamp, in the reader's language. */
+export function stampWord(def: StampDef, t: { (key: MessageKey): string; lang: string }): string {
+  return def.text ? t(def.text) : todayStampText(t.lang)
+}
+
+/** The name a picked preset is saved under: the date stamp by its date, so each day's is its own. */
+export function stampName(def: StampDef, t: { (key: MessageKey): string; lang: string }): string {
+  return def.text ? t(def.label) : todayStampText(t.lang)
+}
 
 // Palette offered in the custom-stamp creator.
 export const STAMP_COLORS = ['#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#2563eb', '#7c3aed', '#9f1239', '#0f172a']

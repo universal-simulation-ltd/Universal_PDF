@@ -12,7 +12,7 @@ import { useVaultStore } from '../lib/signatureVault'
 import type { SignatureData } from '../types/annotations'
 import { useScrollHint } from '@unisim/sdk'
 import { StampPreview } from '../components/Signature/StampPicker'
-import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_SUFFIX, STAMP_W, isStampName, renderStampDataUrl, type StampShape } from '../lib/stamps'
+import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_SUFFIX, STAMP_W, isStampName, renderStampDataUrl, stampName, stampWord, type StampShape } from '../lib/stamps'
 import { Icon, PATHS } from './icons'
 import { BackLink, FitLabel, Hl, Segmented, SwitchRow } from './parts'
 import { useNav } from './nav'
@@ -740,15 +740,15 @@ function StampsTab({
       <div className="grid grid-cols-2 gap-3">
         {STAMPS.map((def, i) => (
           <button
-            key={def.text}
+            key={def.label}
             type="button"
             aria-label={t(def.label)}
-            onClick={() => onPreset(t(def.text), def.color, def.shape, t(def.label))}
+            onClick={() => onPreset(stampWord(def, t), def.color, def.shape, stampName(def, t))}
             data-paper
             className={slip}
             style={{ boxShadow: '0 4px 10px rgba(23,30,50,0.12)', transform: `rotate(${['-1.2deg', '1deg', '0.8deg', '-0.8deg'][i % 4]})` }}
           >
-            <StampPreview def={{ text: t(def.text), color: def.color, shape: def.shape }} />
+            <StampPreview def={{ text: stampWord(def, t), color: def.color, shape: def.shape }} />
           </button>
         ))}
         <button

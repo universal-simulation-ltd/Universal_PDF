@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSignatureStore } from '../../stores/signatureStore'
 import { useAnnotationStore } from '../../stores/annotationStore'
 import { useT } from '../../i18n'
-import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_W, renderStampDataUrl, type StampShape } from '../../lib/stamps'
+import { STAMPS, STAMP_COLORS, STAMP_H, STAMP_W, renderStampDataUrl, stampName, stampWord, type StampShape } from '../../lib/stamps'
 import { btnPrimary, btnQuiet } from '../buttons'
 
 type Shape = StampShape
@@ -186,12 +186,13 @@ export default function StampPicker() {
             <div className="grid grid-cols-2 gap-3">
               {STAMPS.map((def) => (
                 <button
-                  key={def.text}
-                  onClick={() => pickStamp(t(def.text), def.color, def.shape, t(def.label))}
+                  key={def.label}
+                  aria-label={t(def.label)}
+                  onClick={() => pickStamp(stampWord(def, t), def.color, def.shape, stampName(def, t))}
                   className="border-2 rounded-lg p-3 hover:bg-slate-50 transition-colors flex items-center justify-center"
                   style={{ borderColor: def.color + '60' }}
                 >
-                  <StampPreview def={{ text: t(def.text), color: def.color, shape: def.shape }} />
+                  <StampPreview def={{ text: stampWord(def, t), color: def.color, shape: def.shape }} />
                 </button>
               ))}
 

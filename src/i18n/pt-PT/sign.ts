@@ -100,6 +100,7 @@ const sign: Messages['sign'] = {
   'stamp_paid_text': 'PAGO',
   'stamp_not_approved': 'Não aprovado',
   'stamp_not_approved_text': 'NÃO APROVADO',
+  'stamp_today': 'Data de hoje', // the date stamp: today's date drawn on it
   'stamp_new': 'Novo carimbo',
   'stamp_choose': 'Escolher um carimbo',
   'stamp_text': 'Texto do carimbo',

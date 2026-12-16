@@ -100,6 +100,7 @@ export default {
   'stamp_paid_text': 'PAID',
   'stamp_not_approved': 'Not Approved',
   'stamp_not_approved_text': 'NOT APPROVED',
+  'stamp_today': 'Today’s date', // the date stamp: today's date drawn on it
   'stamp_new': 'New stamp',
   'stamp_choose': 'Choose a Stamp',
   'stamp_text': 'Stamp text',

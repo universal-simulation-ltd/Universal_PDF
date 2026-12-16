@@ -100,6 +100,7 @@ const sign: Messages['sign'] = {
   'stamp_paid_text': 'BEZAHLT',
   'stamp_not_approved': 'Nicht genehmigt',
   'stamp_not_approved_text': 'NICHT GENEHMIGT',
+  'stamp_today': 'Heutiges Datum', // the date stamp: today's date drawn on it
   'stamp_new': 'Neuer Stempel',
   'stamp_choose': 'Stempel auswählen',
   'stamp_text': 'Stempeltext',

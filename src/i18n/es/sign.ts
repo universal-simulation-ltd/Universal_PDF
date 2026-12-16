@@ -100,6 +100,7 @@ const sign: Messages['sign'] = {
   'stamp_paid_text': 'PAGADO',
   'stamp_not_approved': 'No aprobado',
   'stamp_not_approved_text': 'NO APROBADO',
+  'stamp_today': 'Fecha de hoy', // the date stamp: today's date drawn on it
   'stamp_new': 'Nuevo sello',
   'stamp_choose': 'Elige un sello',
   'stamp_text': 'Texto del sello',
