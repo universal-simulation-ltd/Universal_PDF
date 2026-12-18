@@ -222,6 +222,7 @@ function Welcome({ blocked }: { blocked: boolean }) {
       // The phone screens' own cobalts (--np-cobalt-deep, --np-desk): white text is 10.2:1 and 8.1:1.
       colors={['#173a94', '#1d47b3']}
       enabled={WELCOME_ON}
+      signOff
       blocked={blocked}
     />
   )
