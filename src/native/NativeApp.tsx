@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { configurePhoneLayers, PhoneDialogHost, requestSearch, useEdgeSwipeBack, usePagePullToType, usePhoneLayer } from '@unisim/sdk'
+import { configurePhoneLayers, offeredLanguages, PhoneDialogHost, requestSearch, useEdgeSwipeBack, useLanguage, usePagePullToType, usePhoneLayer, WelcomeCard } from '@unisim/sdk'
 import { useT } from '../i18n'
 import { usePdfStore } from '../stores/pdfStore'
 import { useSignatureStore } from '../stores/signatureStore'
 import { openFiles, useTabStore } from '../stores/tabStore'
 import { useAnnotationStore } from '../stores/annotationStore'
 import { useFormStore } from '../stores/formStore'
-import { storeCapture } from './shell'
+import { phoneScreens, storeCapture } from './shell'
 import { useShortcutStore } from '../stores/shortcutStore'
 import { setStatusBarOverDarkChrome } from '../lib/nativeOpen'
 import UnsavedChangesDialog from '../components/Exit/UnsavedChangesDialog'
@@ -177,6 +177,7 @@ export default function NativeApp({ launching }: { launching: boolean }) {
       )}
 
       <Toast />
+      <Welcome blocked={launching || inDocument || overTabs || tab !== 'desk'} />
       <LockedSheet />
       {/* The shared code's one-line questions (Prompts.tsx), as the kit's sheet. */}
       <PhoneDialogHost theme={theme} />
@@ -184,6 +185,45 @@ export default function NativeApp({ launching }: { launching: boolean }) {
           on the phone does (leaving keeps the work, DocumentScreen). */}
       <UnsavedChangesDialog />
     </div>
+  )
+}
+
+// The one-time welcome on a fresh install's first launch (James, 2026-12-18:
+// the same card as Workplace Assess). Mounted once, always, so its first
+// render decides (and an updating user's first look writes "done"); `blocked`
+// keeps it back until the desk is up with nothing over it, so a first launch
+// that came with a PDF ("Open in") sees it on returning to the desk.
+//  - The phone screens only (`phoneScreens()`: the phone app, and `?app` in
+//    `npm run dev`), never the website or desktop. The signing and certificate
+//    links never reach here (main.tsx renders their pages instead of App).
+//  - Not in the store-screenshot run, nor under any automated browser
+//    (`navigator.webdriver`: the e2e scripts start on empty storage, where the
+//    card would take their first tap). No phone ever sets it.
+//  - Its language line uses Tune's setter and list, so the two always agree.
+const WELCOME_ON = (() => {
+  try {
+    return phoneScreens() && !storeCapture() && !navigator.webdriver
+  } catch {
+    return false
+  }
+})()
+
+function Welcome({ blocked }: { blocked: boolean }) {
+  const t = useT()
+  const { language, setLanguage } = useLanguage()
+  return (
+    <WelcomeCard
+      icon={`${import.meta.env.BASE_URL}icon-192.png`}
+      title={t('phone.welcome_title')}
+      body={t('phone.welcome_body')}
+      languages={offeredLanguages()}
+      language={language}
+      onLanguage={setLanguage}
+      // The phone screens' own cobalts (--np-cobalt-deep, --np-desk): white text is 10.2:1 and 8.1:1.
+      colors={['#173a94', '#1d47b3']}
+      enabled={WELCOME_ON}
+      blocked={blocked}
+    />
   )
 }
 

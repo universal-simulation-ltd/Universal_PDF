@@ -6,6 +6,9 @@
 export default {
   // Shared
   'app_name': 'Universal PDF',
+  // The one-time welcome card on a fresh install's first launch (NativeApp, the SDK's WelcomeCard).
+  'welcome_title': 'Welcome to Universal PDF',
+  'welcome_body': 'Scan paper, fill in forms, sign with your finger and black out what’s private. There’s no account and nothing is uploaded: every page stays on this device, even with no connection.',
   'close': 'Close',
   'done': 'Done',
   'undo': 'Undo',

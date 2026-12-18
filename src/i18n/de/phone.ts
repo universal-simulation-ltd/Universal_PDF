@@ -3,6 +3,8 @@ import type { Messages } from '../en'
 const phone: Messages['phone'] = {
   // Shared
   'app_name': 'Universal PDF',
+  'welcome_title': 'Willkommen bei Universal PDF',
+  'welcome_body': 'Scanne Papier, fülle Formulare aus, unterschreibe mit dem Finger und schwärze, was privat ist. Kein Konto, nichts wird hochgeladen: Jede Seite bleibt auf diesem Gerät, auch ohne Verbindung.',
   'close': 'Schließen',
   'done': 'Fertig',
   'undo': 'Rückgängig',

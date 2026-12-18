@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES, useDefaultView, useLanguage, useResetAppDefaults, useUserPrefs } from '@unisim/sdk'
+import { LANGUAGE_LABELS, offeredLanguages, resetWelcome, useDefaultView, useLanguage, useResetAppDefaults, useUserPrefs } from '@unisim/sdk'
 import { useT, type Language } from '../i18n'
 import { deviceKey } from './deviceWords'
 import { useToolPrefs } from '../stores/toolPrefsStore'
@@ -47,6 +47,8 @@ export default function TuneScreen() {
 
   const resetAll = useResetAppDefaults(() => {
     clearDismissedPrompts()
+    // The first-launch welcome card comes back once (NativeApp's Welcome).
+    resetWelcome()
     useToolPrefs.getState().reset()
     usePhonePrefs.getState().reset()
     void resetUserPrefs()
@@ -146,7 +148,9 @@ export default function TuneScreen() {
               onChange={(e) => setLanguage(e.target.value as Language)}
               className="absolute inset-0 w-full h-full opacity-0"
             >
-              {SUPPORTED_LANGUAGES.map((l) => (
+              {/* The languages this app has words for: not the SDK's opt-in
+                  ones (Indonesian is Ergo's). The welcome card offers the same. */}
+              {offeredLanguages().map((l) => (
                 <option key={l} value={l}>{LANGUAGE_LABELS[l]}</option>
               ))}
             </select>
