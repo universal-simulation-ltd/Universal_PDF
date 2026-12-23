@@ -367,11 +367,11 @@ const phone: Messages['phone'] = {
   'sent_title': 'Enviado.',
   'sent_note': 'pueden firmarlo en cualquier app de PDF', // handwritten, under "Sent."
   'stamp_sent': 'PARA FIRMAR', // a rubber stamp on the Sent moment
-  'sign_here_box': 'FIRME AQUÍ', // the label inside the empty signature box drawn on the Sent moment
+  'sign_here_box': 'FIRMA AQUÍ', // the label inside the empty signature box drawn on the Sent moment
   'sendsign_title': 'Enviar para firmar',
-  'sendsign_box_tool': 'Casilla «Firme aquí»',
-  'sendsign_boxes_one': '{count} casilla «Firme aquí»',
-  'sendsign_boxes_other': '{count} casillas «Firme aquí»',
+  'sendsign_box_tool': 'Casilla «Firma aquí»',
+  'sendsign_boxes_one': '{count} casilla «Firma aquí»',
+  'sendsign_boxes_other': '{count} casillas «Firma aquí»',
   'sendsign_no_box': 'Aún no hay casilla. Toca la página donde deben firmar, o envíalo tal cual: pueden firmar en cualquier parte.', // handwritten; sharing works without a box
   'sendsign_share': 'Compartir para firmar…',
   // On a tablet (an iPad) the same lines say "device", not "phone" (deviceWords.ts)

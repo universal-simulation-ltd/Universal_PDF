@@ -133,7 +133,7 @@ const app: Messages['app'] = {
   'landing_tap_to_browse': 'o toca para buscar: {types}',
   'landing_compressing': 'Comprimiendo…',
   'landing_drop_to_compress': 'Suelta para comprimir',
-  'landing_compress': 'Comprimir PDF: reduzca uno o varios',
+  'landing_compress': 'Comprimir PDF: reduce uno o varios',
   'landing_more_tools': 'Más herramientas',
   'landing_jobs_title': 'Empieza por la tarea', // heading over the row of job cards on the landing page (the phone app's carousel, on the web)
   'landing_jobs_next': 'Más tareas', // arrow button at the end of that row
@@ -157,8 +157,8 @@ const app: Messages['app'] = {
   'landing_free_export': 'Exporta PDF gratis',
   'landing_free_title': 'Todo gratis, nada oculto',
   'landing_free_open': 'Lo que es gratis y lo que nunca hacemos',
-  'landing_privacy_head': 'Otras empresas suben y extraen sus datos.',
-  'landing_privacy_body': '¡Nosotros no! Todo se queda sin conexión, salvo que usted decida lo contrario.',
+  'landing_privacy_head': 'Otras empresas suben y extraen tus datos.',
+  'landing_privacy_body': '¡Nosotros no! Todo se queda sin conexión, salvo que tú decidas lo contrario.',
   'landing_drop_hint': 'Solo archivos PDF; puedes soltarlos en cualquier parte de esta página',
 
   // PdfIllustration

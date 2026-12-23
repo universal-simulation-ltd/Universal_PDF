@@ -178,9 +178,9 @@ const viewer: Messages['viewer'] = {
 
   // Tune this app ▸ how the drawing tools behave (both off by default)
   'prefs.stay_on_tool': 'Beim letzten Werkzeug bleiben',
-  'prefs.stay_on_tool_note': 'Stift und Textmarker zeichnen weiter, auch über andere Markierungen, bis Sie ein anderes Werkzeug wählen.',
+  'prefs.stay_on_tool_note': 'Stift und Textmarker zeichnen weiter, auch über andere Markierungen, bis du ein anderes Werkzeug wählst.',
   'prefs.no_confirm': 'Anmerkungen nicht bestätigen',
-  'prefs.no_confirm_note': 'Keine Farbe, kein ✓ und kein Papierkorb nach jedem Strich, jeder Linie, Form, jedem Häkchen oder Kreuz – Sie können einfach weitermachen.',
+  'prefs.no_confirm_note': 'Keine Farbe, kein ✓ und kein Papierkorb nach jedem Strich, jeder Linie, Form, jedem Häkchen oder Kreuz – du kannst einfach weitermachen.',
   'prefs.note_top_left': 'Haftnotizen mit dem Text oben beginnen', // off (default): new sticky notes are centred
   'prefs.note_top_left_note': 'Sonst steht der Text einer neuen Notiz mittig.',
   'prefs.note_set_size': 'Haftnotizen mit fester Textgröße beginnen', // off (default): new sticky notes fit their words to the card

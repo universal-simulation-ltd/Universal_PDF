@@ -10,22 +10,22 @@ const sign: Messages['sign'] = {
   'send_to_sign': 'Zum Unterschreiben senden',
   // Send for signature (the plain route: share the PDF, nothing uploaded) and the certified route
   'send_for_signature': 'Zum Unterschreiben senden',
-  'sfs_intro': 'Teilen Sie dieses PDF mit der Person, die unterschreiben soll. Jedes „Hier unterschreiben“-Feld wird zu einem echten Signaturfeld, sodass sie in Universal PDF, Adobe Acrobat oder Reader oder in Apple Vorschau unterschreiben kann.',
-  'sfs_private': 'Es wird nichts hochgeladen, und niemand braucht ein Konto. Die Datei geht nur dorthin, wohin Sie sie schicken.',
-  'sfs_sign_first': 'Unterschreiben Sie auch? Unterschreiben Sie zuerst Ihr eigenes Feld, dann trägt die geteilte Kopie Ihre Unterschrift schon.',
+  'sfs_intro': 'Teile dieses PDF mit der Person, die unterschreiben soll. Jedes „Hier unterschreiben“-Feld wird zu einem echten Signaturfeld, sodass sie in Universal PDF, Adobe Acrobat oder Reader oder in Apple Vorschau unterschreiben kann.',
+  'sfs_private': 'Es wird nichts hochgeladen, und niemand braucht ein Konto. Die Datei geht nur dorthin, wohin du sie schickst.',
+  'sfs_sign_first': 'Unterschreibst du auch? Unterschreibe zuerst dein eigenes Feld, dann trägt die geteilte Kopie deine Unterschrift schon.',
   'sfs_preparing': 'PDF wird vorbereitet …',
   'sfs_share': 'Teilen …',
   'sfs_download': 'PDF herunterladen',
   'sfs_save': 'PDF speichern …',
-  'sfs_done': 'Fertig. Schicken Sie die Datei jetzt an die Person, die unterschreiben soll.',
+  'sfs_done': 'Fertig. Schicke die Datei jetzt an die Person, die unterschreiben soll.',
   'sfs_failed': 'Das PDF konnte nicht vorbereitet werden: {error}',
-  'sfs_redact_body': 'Die geteilte Kopie wird reduziert – der Text unter jedem schwarzen Rahmen wird endgültig entfernt. Geben Sie {word} ein, um zu bestätigen.',
-  'sfs_certified_title': 'Brauchen Sie einen Nachweis? Holen Sie sich eine zertifizierte Unterschrift',
-  'sfs_certified_body': 'Wir bewahren eine Kopie auf, schicken der unterzeichnenden Person einen Link per E-Mail und geben Ihnen beiden ein Zertifikat mit Prüfprotokoll, das 7 Jahre aufbewahrt wird. Sie brauchen eine kostenlose Universal ID, die unterzeichnende Person nicht.',
+  'sfs_redact_body': 'Die geteilte Kopie wird reduziert – der Text unter jedem schwarzen Rahmen wird endgültig entfernt. Gib {word} ein, um zu bestätigen.',
+  'sfs_certified_title': 'Brauchst du einen Nachweis? Hol dir eine zertifizierte Unterschrift',
+  'sfs_certified_body': 'Wir bewahren eine Kopie auf, schicken der unterzeichnenden Person einen Link per E-Mail und geben euch beiden ein Zertifikat mit Prüfprotokoll, das 7 Jahre aufbewahrt wird. Du brauchst eine kostenlose Universal ID, die unterzeichnende Person nicht.',
   'sfs_certified_button': 'Zertifizierte Unterschrift …',
   'certified_title': 'Zertifizierte Unterschrift',
-  'menu_send_plain_hint': 'Teilen Sie das PDF mit Signaturfeldern, die jeder unterschreiben kann. Kein Upload, kein Konto.',
-  'menu_send_needs_box': 'Platzieren Sie zuerst ein Unterschriftsfeld und senden Sie dann das PDF zur Unterschrift.', // under the greyed-out Send for signature button
+  'menu_send_plain_hint': 'Teile das PDF mit Signaturfeldern, die jeder unterschreiben kann. Kein Upload, kein Konto.',
+  'menu_send_needs_box': 'Platziere zuerst ein Unterschriftsfeld und sende dann das PDF zur Unterschrift.', // under the greyed-out Send for signature button
   'sending': 'Wird gesendet…',
   'loading': 'Wird geladen…',
   'none_yet': 'Noch keine.',
@@ -66,7 +66,7 @@ const sign: Messages['sign'] = {
   'menu_tab_request': 'Anfrage',
   'default_menu_tab': 'Menü „Unterschreiben“ zeigt zuerst',
   'default_pad_mode': 'Neue Unterschrift zeigt zuerst',
-  'menu_request_intro': 'Setzen Sie ein „Hier unterschreiben“-Feld auf die Seite. Daraus wird ein Signaturfeld, das sich in Universal PDF, Adobe Acrobat oder Apple Vorschau unterschreiben lässt.',
+  'menu_request_intro': 'Setze ein „Hier unterschreiben“-Feld auf die Seite. Daraus wird ein Signaturfeld, das sich in Universal PDF, Adobe Acrobat oder Apple Vorschau unterschreiben lässt.',
   'menu_request_details': 'Name und Datum anfordern', // one switch: Name: and Date: fill-in fields under the box
   'menu_request_label': 'Hinweis „Bitte hier unterschreiben“', // one switch: a label above the box
   'menu_require_live': 'Handschriftliche Unterschrift verlangen',
@@ -347,9 +347,9 @@ const sign: Messages['sign'] = {
   'vault_biometric': 'Fingerabdruck oder Displaysperre',
   'vault_passcode': 'Code',
   'vault_unlock': 'Gespeicherte Unterschriften entsperren',
-  'vault_locked': 'Ihre gespeicherten Unterschriften sind gesperrt.',
-  'vault_reason_lock': 'Ihre gespeicherten Unterschriften sperren',
-  'vault_reason_unlock': 'Ihre gespeicherten Unterschriften entsperren',
+  'vault_locked': 'Deine gespeicherten Unterschriften sind gesperrt.',
+  'vault_reason_lock': 'Deine gespeicherten Unterschriften sperren',
+  'vault_reason_unlock': 'Deine gespeicherten Unterschriften entsperren',
 
   // ── Scan to sign ─────────────────────────────────────────────────────────
   'attest_heading': 'Unterschrift vom Handy gesendet',
