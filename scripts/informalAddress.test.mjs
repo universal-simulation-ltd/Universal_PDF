@@ -84,9 +84,32 @@ const ALLOWED = {
   ],
 };
 
+/**
+ * What the person ASKED to sign reads: the email with the link, the page that
+ * checks who they are, and the signing page. They are business contacts, so it
+ * is Sie and usted (James, 2026-12-24). The signature pad and the phone page
+ * are used by both sides, so those address nobody.
+ */
+const TO_SIGNER = /^\s*'(?:gate_|request_|offline_|sign_mail_)\w+':/;
+const BOTH_SIDES = /^\s*'(?:pad_|mobile_|cert_)\w+':/;
+const DE_INFORMAL = /(?<!\p{L})(?:du|dich|dir|dein(?:e[mnrs]?)?|euch|eure?[mnrs]?)(?!\p{L})/iu;
+const ES_INFORMAL = /(?<!\p{L})(?:tú|tus?|te|ti|contigo|tienes|puedes|has|estás|quieres|necesitas|sigues)(?!\p{L})/iu;
+
+test("what the signer reads is formal", () => {
+  for (const [lang, informal] of [["de", DE_INFORMAL], ["es", ES_INFORMAL]]) {
+    const read = ["sign.ts", "lib.ts"].flatMap((f) => readFileSync(join(ROOT, "src/i18n", lang, f), "utf8").split("\n"));
+    const shown = read.filter((l) => TO_SIGNER.test(l) || BOTH_SIDES.test(l)).map((l) => l.replaceAll("\\n", " "));
+    assert.ok(shown.length > 80, `${lang}: the strings were found`);
+    assert.deepEqual(shown.filter((l) => informal.test(l)), []);
+  }
+  assert.match("Bitte prüfe deine Angaben.", DE_INFORMAL);
+  assert.match("Comprueba tus datos.", ES_INFORMAL);
+});
+
 /** Everything a file shows, line by line, without its comments. */
 function lines(file) {
   return readFileSync(file, "utf8")
+    .split("\n").map((line) => (TO_SIGNER.test(line) ? "" : line)).join("\n")
     .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ""))
     .split("\n")
     .map((line, i) => [

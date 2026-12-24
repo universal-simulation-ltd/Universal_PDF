@@ -105,8 +105,8 @@ const lib: Messages['lib'] = {
 
   // signRequestClient
   'no_response': 'Sin respuesta',
-  'sign_mail_subject': 'Firma, por favor: {docName}',
-  'sign_mail_body': 'Hola:\n\nTe he enviado un documento para firmar: {docName}.\n\nHaz clic aquí para firmarlo en línea (no necesitas cuenta):\n{link}\n\nGracias.',
+  'sign_mail_subject': 'Para firmar: {docName}',
+  'sign_mail_body': 'Buenos días:\n\nLe he enviado un documento para firmar: {docName}.\n\nHaga clic aquí para firmarlo en línea (no necesita cuenta):\n{link}\n\nGracias.',
 
   // qr/render
   'qr_no_canvas': 'Canvas no está disponible en este navegador.',
