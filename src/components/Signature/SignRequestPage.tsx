@@ -18,7 +18,7 @@ import {
   type QueuedSubmission,
 } from '../../lib/signQueue'
 import SignRequestGate from './SignRequestGate'
-import { useT, intlLocale } from '../../i18n'
+import { getT, useT, intlLocale, type MessageKey } from '../../i18n'
 import { btnPrimary, btnSecondary } from '../buttons'
 
 /** The day a request completed now is deleted (platform 0262: signed_at + 7 years). */
@@ -78,7 +78,10 @@ export default function SignRequestPage({ token }: { token: string }) {
   // sending them back through `openDocument`, which would reload the PDF and
   // wipe every annotation they had just placed.
   const [reverify, setReverify] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  // A key is translated when it is shown. A link that fails to open does so
+  // from the first render's closure, before the reader's language has loaded.
+  const [errorMsg, setError] = useState<string | { key: MessageKey } | null>(null)
+  const error = errorMsg && typeof errorMsg === 'object' ? t(errorMsg.key) : errorMsg
   const [docName, setDocName] = useState<string>('document.pdf')
   const [banner, setBanner] = useState(true)
   const [signedCopy, setSignedCopy] = useState<Uint8Array | null>(null)
@@ -167,7 +170,7 @@ export default function SignRequestPage({ token }: { token: string }) {
   async function openFromDevice() {
     const cached = await getCachedSignDoc(token)
     if (!cached) {
-      setError(t('sign.offline_not_cached'))
+      setError({ key: 'sign.offline_not_cached' })
       setPhase('error')
       return
     }
@@ -190,19 +193,19 @@ export default function SignRequestPage({ token }: { token: string }) {
       }
       if (!res.ok || !res.signedUrl) {
         setError(
-          res.code === 'expired' ? t('sign.request_expired')
-          : res.code === 'already_signed' ? t('sign.request_already_signed_nothing')
-          : res.code === 'completed' ? t('sign.request_completed_nothing')
-          : res.code === 'deleted' ? t('sign.request_deleted')
-          : res.code === 'invalid_token' ? t('sign.request_invalid')
-          : res.error ?? t('sign.request_invalid'),
+          res.code === 'expired' ? { key: 'sign.request_expired' }
+          : res.code === 'already_signed' ? { key: 'sign.request_already_signed_nothing' }
+          : res.code === 'completed' ? { key: 'sign.request_completed_nothing' }
+          : res.code === 'deleted' ? { key: 'sign.request_deleted' }
+          : res.code === 'invalid_token' ? { key: 'sign.request_invalid' }
+          : res.error ?? { key: 'sign.request_invalid' },
         )
         setPhase('error')
         return
       }
       try {
         const pdfRes = await fetch(res.signedUrl)
-        if (!pdfRes.ok) throw new Error(t('sign.request_download_failed', { status: pdfRes.status }))
+        if (!pdfRes.ok) throw new Error(getT()('sign.request_download_failed', { status: pdfRes.status }))
         const blob = await pdfRes.blob()
         const name = res.docName ?? 'document.pdf'
         setDocName(name)
@@ -317,7 +320,7 @@ export default function SignRequestPage({ token }: { token: string }) {
       }
       if (r.result === 'already') {
         setQueued(null)
-        setError(t('sign.request_already_signed_nothing'))
+        setError({ key: 'sign.request_already_signed_nothing' })
         setPhase('error')
         return
       }
