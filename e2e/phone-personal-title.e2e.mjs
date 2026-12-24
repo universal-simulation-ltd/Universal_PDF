@@ -14,7 +14,9 @@
 // has no greeting and no name, and the account lives in Tune this app (pinned
 // by e2e/profile-identity.e2e.mjs).
 //
-// The pill itself: a guest's is the bare ⚙ menu; a signed-in person's wears
+// The pill itself: a guest has no profile, so theirs is the Tune this app
+// button (SDK 0.308.0, James 2026-12-17; the bare ⚙ until then) beside the
+// product's plain name; a signed-in person's wears
 // their photo — their initials ("JO" for Jim Original) with none — in place of
 // the cog (James, 2026-11-11: "use their logo on the icon (replacing the cog
 // wheel)"; SDK 0.219.0, UniversalAppsNavBar `accountInTune`). Until
@@ -159,8 +161,7 @@ async function phone(width, who) {
 // The bar, as measured in the browser.
 //
 // `title` is the personal title: the one visible leaf <span> in the identity
-// cluster. The guest's "UNIVERSAL / PDF" lockup is aria-hidden (the link
-// carries the name), so a guest reads as null here and `product` instead.
+// cluster. For a guest that is the product's own name.
 const readBar = (page) =>
   page.evaluate(() => {
     const identity = document.querySelector('header > div')
@@ -174,7 +175,7 @@ const readBar = (page) =>
     return {
       title: titleEl?.textContent.trim() ?? null,
       titleTruncated: titleEl ? titleEl.scrollWidth > titleEl.clientWidth + 1 : null,
-      product: leaves.filter((s) => s.getAttribute('aria-hidden') === 'true').map((s) => s.textContent.trim()).join(' ') || null,
+      tune: !!document.querySelector('header [data-testid="unisim-tune-trigger"]'),
       pill: pill?.textContent.trim() ?? null,
       gap: identity && pill
         ? Math.round(pill.closest('div').getBoundingClientRect().left
@@ -194,7 +195,8 @@ console.log('\na signed-in phone names the app for them')
   check('not truncated to fit', bar.titleTruncated === false)
   check('the pill wears their initials — no greeting, no name', bar.pill === 'JO', JSON.stringify(bar.pill))
   check('and the row does not scroll sideways', bar.scrolls === false)
-  check('the menu keeps its clearance', bar.gap >= 12, `gap ${bar.gap}px`)
+  // 4px is the suite's chip spacing.
+  check('the menu keeps its clearance', bar.gap >= 4, `gap ${bar.gap}px`)
   await context.close()
 }
 
@@ -212,9 +214,9 @@ console.log('\na guest gets the product, not a stranger’s name')
 {
   const { context, page } = await phone(360, null)
   const bar = await readBar(page)
-  check('no personal title', bar.title === null, JSON.stringify(bar))
-  check('the "UNIVERSAL PDF" lockup is up', bar.product === 'UNIVERSAL PDF', JSON.stringify(bar.product))
-  check('the pill is the bare ⚙ menu', bar.pill === '⚙', JSON.stringify(bar.pill))
+  check('the bar says "Universal PDF"', bar.title === 'Universal PDF', JSON.stringify(bar))
+  check('there is no profile pill', bar.pill === null, JSON.stringify(bar.pill))
+  check('Tune this app is there instead', bar.tune === true)
   await context.close()
 }
 
