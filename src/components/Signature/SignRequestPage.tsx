@@ -194,6 +194,7 @@ export default function SignRequestPage({ token }: { token: string }) {
           : res.code === 'already_signed' ? t('sign.request_already_signed_nothing')
           : res.code === 'completed' ? t('sign.request_completed_nothing')
           : res.code === 'deleted' ? t('sign.request_deleted')
+          : res.code === 'invalid_token' ? t('sign.request_invalid')
           : res.error ?? t('sign.request_invalid'),
         )
         setPhase('error')
@@ -276,7 +277,11 @@ export default function SignRequestPage({ token }: { token: string }) {
           ? t('sign.request_already_signed')
           : res.code === 'completed'
             ? t('sign.request_already_completed')
-            : res.error ?? t('sign.request_could_not_send_back'))
+            : res.code === 'expired'
+              ? t('sign.request_expired')
+              : res.code === 'deleted'
+                ? t('sign.request_deleted')
+                : t('sign.request_could_not_send_back'))
         setPhase('ready')
         return
       }

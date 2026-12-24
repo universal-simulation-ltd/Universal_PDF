@@ -213,15 +213,15 @@ export function signRequestMailto(input: { to: string; docName: string; link: st
   return `mailto:${encodeURIComponent(input.to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-async function parseFunctionError(error: unknown): Promise<{ error?: string; code?: string; nextAt?: string }> {
+async function parseFunctionError(error: unknown): Promise<{ error?: string; code?: string; nextAt?: string; retryAfter?: number; triesLeft?: number }> {
   // supabase-js throws FunctionsHttpError with `.context` = the Response.
   const ctx = (error as { context?: Response }).context
   if (ctx && typeof ctx.json === 'function') {
     try {
       const body = await ctx.json()
       if (body && typeof body === 'object') {
-        const b = body as { error?: string; code?: string; nextAt?: string }
-        return { error: b.error, code: b.code, nextAt: b.nextAt }
+        const b = body as { error?: string; code?: string; nextAt?: string; retryAfter?: number; triesLeft?: number }
+        return { error: b.error, code: b.code, nextAt: b.nextAt, retryAfter: b.retryAfter, triesLeft: b.triesLeft }
       }
     } catch {
       // fall through to the generic message
@@ -294,7 +294,7 @@ export async function requestAccessCode(
   })
   if (error) {
     const body = await parseFunctionError(error)
-    return { ok: false, error: body.error ?? error.message, code: body.code }
+    return { ok: false, error: body.error ?? error.message, code: body.code, retryAfter: body.retryAfter }
   }
   return (data ?? { ok: false, error: getT()('lib.no_response') }) as RequestAccessCodeResult
 }
@@ -320,7 +320,7 @@ export async function verifyAccess(
   })
   if (error) {
     const body = await parseFunctionError(error)
-    return { ok: false, error: body.error ?? error.message, code: body.code }
+    return { ok: false, error: body.error ?? error.message, code: body.code, triesLeft: body.triesLeft }
   }
   return (data ?? { ok: false, error: getT()('lib.no_response') }) as VerifyAccessResult
 }
@@ -358,7 +358,7 @@ export async function verifyUniversalId(
   if (error) {
     if (isNetworkError(error)) return { ok: false, network: true, error: error.message }
     const body = await parseFunctionError(error)
-    return { ok: false, error: body.error ?? error.message, code: body.code }
+    return { ok: false, error: body.error ?? error.message, code: body.code, triesLeft: body.triesLeft }
   }
   return (data ?? { ok: false, error: getT()('lib.no_response') }) as VerifyUniversalIdResult
 }

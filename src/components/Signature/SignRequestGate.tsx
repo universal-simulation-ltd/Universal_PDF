@@ -4,6 +4,29 @@ import { requestAccessCode, verifyAccess, verifyUniversalId } from '../../lib/si
 import { useT } from '../../i18n'
 import { btnPrimary } from '../buttons'
 
+/** The server's refusals in the reader's language: its own words are English only. */
+function gateError(
+  t: ReturnType<typeof useT>,
+  res: { code?: string; retryAfter?: number; triesLeft?: number },
+): string | null {
+  switch (res.code) {
+    case 'email_mismatch': return t('sign.gate_err_mismatch')
+    case 'too_soon': return t.plural('sign.gate_err_too_soon', res.retryAfter ?? 60)
+    case 'too_many_sends': return t('sign.gate_err_too_many_sends')
+    case 'bad_credentials':
+      return res.triesLeft ? t.plural('sign.gate_err_tries_left', res.triesLeft) : t('sign.gate_err_no_match')
+    case 'code_expired':
+    case 'no_code': return t('sign.gate_err_code_expired')
+    case 'too_many_attempts': return t('sign.gate_err_too_many_attempts')
+    case 'invalid_token': return t('sign.request_invalid')
+    case 'expired': return t('sign.request_expired')
+    case 'deleted': return t('sign.request_deleted')
+    case 'completed': return t('sign.request_already_completed')
+    case 'already_signed': return t('sign.request_already_signed')
+    default: return null
+  }
+}
+
 /**
  * The holding page a protected signing link lands on, before the document
  * exists as far as this app is concerned.
@@ -90,7 +113,7 @@ export default function SignRequestGate({
     const res = await requestAccessCode(supabase, token, email.trim())
     setBusy(false)
     if (!res.ok) {
-      setError(res.error ?? t('sign.gate_could_not_send'))
+      setError(gateError(t, res) ?? t('sign.gate_could_not_send'))
       if (res.code === 'too_soon' && res.retryAfter) setCooldown(res.retryAfter)
       return
     }
@@ -107,7 +130,7 @@ export default function SignRequestGate({
     const res = await verifyUniversalId(supabase, token, { pin: hasPin ? pin : undefined })
     setBusy(false)
     if (!res.ok || !res.session) {
-      setError(res.error ?? t('sign.gate_did_not_work'))
+      setError(gateError(t, res) ?? t('sign.gate_did_not_work'))
       // Only a wrong PIN is worth retrying here. Anything else — the account
       // no longer matches, or the tries are used up (a new code resets them) —
       // goes to the emailed code.
@@ -128,7 +151,7 @@ export default function SignRequestGate({
     const res = await verifyAccess(supabase, token, { code, pin: hasPin ? pin : undefined })
     setBusy(false)
     if (!res.ok || !res.session) {
-      setError(res.error ?? t('sign.gate_did_not_work'))
+      setError(gateError(t, res) ?? t('sign.gate_did_not_work'))
       // A spent or expired code sends them back to ask for another, rather than
       // leaving them retyping into a box that can no longer succeed.
       if (res.code === 'code_expired' || res.code === 'too_many_attempts' || res.code === 'no_code') {
