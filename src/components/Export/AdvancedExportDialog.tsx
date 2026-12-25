@@ -339,7 +339,7 @@ export default function AdvancedExportDialog({ open, onClose }: Props) {
                     {t('tools.advanced.image_quality')}
                   </div>
                   <div
-                    className="u-tabs grid gap-1"
+                    className="u-tabs u-tabs--sm grid"
                     style={{ gridTemplateColumns: `repeat(${offeredQualities.length}, minmax(0, 1fr))` }}
                   >
                     {offeredQualities.map((opt) => {

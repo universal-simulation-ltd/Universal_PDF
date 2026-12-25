@@ -41,7 +41,7 @@ export default function PagesPicker({
     <div className="mt-4" data-pages-picker>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="text-xs font-medium text-slate-600 shrink-0">{heading}</span>
-        <div role="radiogroup" aria-label={heading} className="u-tabs min-w-fit flex-1">
+        <div role="radiogroup" aria-label={heading} className="u-tabs u-tabs--sm min-w-fit flex-1">
           {seg('all', t('tools.export.pages_all'))}
           {seg('current', t('tools.export.pages_current'))}
           {seg('custom', t('tools.export.pages_custom'))}

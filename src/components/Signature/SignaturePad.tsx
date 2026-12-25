@@ -634,7 +634,7 @@ export default function SignaturePad() {
           <div className="flex shrink-0 items-center gap-2">
             {/* Draw on its own is no choice, so the phone apps show no toggle. */}
             {phoneHandoff && (
-            <div className="u-tabs whitespace-nowrap">
+            <div className="u-tabs u-tabs--sm whitespace-nowrap">
               {/* The suite's tray tabs (SDK 0.216): aria-pressed selects, and
                   buttonProps' data-default-view draws the opens-here dot (it
                   was the gradient / an orange ring). */}
@@ -907,7 +907,7 @@ export default function SignaturePad() {
 
                 <div className={hasExtras ? '' : 'opacity-50 pointer-events-none'}>
                   <div className="text-xs font-medium text-slate-500 mb-1">{t('sign.pad_when_placed')}</div>
-                  <div className="u-tabs inline-flex">
+                  <div className="u-tabs u-tabs--sm inline-flex">
                     <button
                       type="button"
                       onClick={() => setSeparatePlacement(false)}

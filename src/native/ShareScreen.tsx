@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
+import { Radio } from '@unisim/sdk'
 import { useT } from '../i18n'
 import { usePdfStore } from '../stores/pdfStore'
 import { useAnnotationStore } from '../stores/annotationStore'
@@ -348,14 +349,9 @@ function SizeSlip({
         boxShadow: checked ? '0 8px 18px rgba(60,45,20,0.2)' : '0 4px 10px rgba(60,45,20,0.14)',
       }}
     >
-      <input
-        type="radio"
-        name="np-size"
-        checked={checked}
-        onChange={onPick}
-        className="absolute top-3 right-3 w-5 h-5"
-        style={{ accentColor: 'var(--np-cobalt-ink)' }}
-      />
+      <span className="absolute top-3 right-3" style={{ '--u-chip-accent': 'var(--np-cobalt-ink)' } as CSSProperties}>
+        <Radio name="np-size" checked={checked} onChange={onPick} />
+      </span>
       <span aria-hidden="true" className="relative h-[54px]">
         {art === 'stack' ? (
           <>

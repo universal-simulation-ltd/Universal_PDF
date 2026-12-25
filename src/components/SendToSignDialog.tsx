@@ -11,6 +11,7 @@ import {
   SignInDialog,
   Chip,
   ValueChip,
+  Radio,
   SelectCheckbox,
   SelectionBar,
   useSelection,
@@ -582,14 +583,7 @@ export default function SendToSignDialog() {
                       {t('sign.send_who_can_open')}
                     </div>
                     <label className="flex cursor-pointer items-start gap-2.5">
-                      <input
-                        type="radio"
-                        name="sign-protect"
-                        checked={!protect}
-                        onChange={() => setProtect(false)}
-                        disabled={busy}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-orange-700"
-                      />
+                      <Radio name="sign-protect" checked={!protect} onChange={() => setProtect(false)} disabled={busy} className="mt-0.5 shrink-0" />
                       <span className="min-w-0">
                         <span className="block text-sm text-slate-900">{t('sign.send_anyone_label')}</span>
                         <span className="block text-xs text-slate-500">
@@ -598,14 +592,7 @@ export default function SendToSignDialog() {
                       </span>
                     </label>
                     <label className="mt-2.5 flex cursor-pointer items-start gap-2.5">
-                      <input
-                        type="radio"
-                        name="sign-protect"
-                        checked={protect}
-                        onChange={() => setProtect(true)}
-                        disabled={busy}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-orange-700"
-                      />
+                      <Radio name="sign-protect" checked={protect} onChange={() => setProtect(true)} disabled={busy} className="mt-0.5 shrink-0" />
                       <span className="min-w-0">
                         <span className="block text-sm text-slate-900">{t('sign.send_only_label')}</span>
                         <span className="block text-xs text-slate-500">

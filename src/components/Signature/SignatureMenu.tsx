@@ -231,7 +231,7 @@ export default function SignatureMenu({ compact = false }: SignatureMenuProps) {
       {/* Tab bar: the suite's tray tabs (SDK 0.216). aria-pressed selects, and
           buttonProps' data-default-view draws the opens-here dot (it was an
           orange fill / outline). */}
-      <div className="u-tabs m-2">
+      <div className="u-tabs u-tabs--sm m-2">
         {SIGN_MENU_TABS.map((v) => {
           const label =
             v === 'signatures' ? t('sign.menu_tab_signatures')
