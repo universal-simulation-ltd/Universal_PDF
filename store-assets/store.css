@@ -68,3 +68,15 @@
   font: 900 calc(21 * var(--u)) / 1.05 'Nunito', system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; text-align: center;
   background: rgba(255, 255, 255, .93); box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(5, 15, 50, .28); }
 .pd-stamp.blue { color: #2353c9; } .pd-stamp.orange { color: #c2410c; } .pd-stamp.red { color: #b42318; } .pd-stamp.green { color: #2f6b3a; }
+
+/* ── Play's feature graphic (layouts.mjs signedPage) ───────────────────────── */
+.pf { position: relative; width: 1024px; height: 500px; overflow: hidden; }
+.pf > *, .pf-page > * { position: absolute; }
+.pf-page { left: 62px; top: 40px; width: 900px; height: 540px; color: #1a1d24; transform: rotate(-1.6deg);
+  background: linear-gradient(135deg, #fffdf8, #f3ecdf); border-radius: 4px; box-shadow: 0 18px 44px rgba(5, 15, 50, .45); }
+.pf-name { left: 44px; top: 34px; display: flex; align-items: center; gap: 16px; font: 700 58px / 1 'PD Serif', Georgia, serif; letter-spacing: -.015em; color: #173a94; white-space: nowrap; }
+.pf-name img { width: 68px; height: 68px; border-radius: 22%; }
+.pf-words { left: 46px; top: 172px; background: none; }
+.pf-sub { margin-top: 26px; font: 700 27px / 1.3 'Nunito', sans-serif; white-space: nowrap; }
+.pf-form { left: 612px; top: 42px; width: 262px; height: 440px; }
+.pf-stamp { left: 768px; top: 236px; transform: translateX(-50%) rotate(-9deg); font-size: 23px; }

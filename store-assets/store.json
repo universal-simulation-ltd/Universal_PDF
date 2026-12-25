@@ -5,6 +5,7 @@
   "captures": "draw",
   "layouts": "layouts.mjs",
   "css": "store.css",
+  "featureGraphic": "signed-page",
   "devices": [
     "iphone",
     "ipad",

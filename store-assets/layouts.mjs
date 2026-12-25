@@ -4,6 +4,10 @@
 //
 //   desk         The screenshots: paper on a desk. Described above `desk()`.
 //
+//   signed-page  Play's 1024×500 feature graphic: the whole card is one page on
+//                the desk, being filled in, blacked out, stamped and signed.
+//                No phone. Described above `signedPage()`.
+//
 //   page-header  The App Store product page header (3840×1646, 21:9), which
 //                the open-source portal's app grid also shows as the card art
 //                and the square's peek (backoffice/opensource-portal
@@ -205,3 +209,45 @@ export const LAYOUTS = {
   'page-header-back': (ctx, t, caps) => pageHeader(ctx, t, caps, 'back'),
   'page-header-front': (ctx, t, caps) => pageHeader(ctx, t, caps, 'front'),
 }
+
+// ── Play's feature graphic: one page, part way through being dealt with ─────
+// The card IS the document: the app's name is its letterhead, the promise is
+// under the highlighter, and what the app does is shown done on the page (a
+// ticked field, a line blacked out and stamped, a signature). Words come from
+// the screenshots' own strings, so all eight languages have them. The stamp is
+// never "Free": Play discourages price words in this picture.
+function signedPage(app, t, { strings }) {
+  const head = strings['01-no-account'].headline
+  // Em widths near enough to keep the longest line clear of the form (530px).
+  const ems = (l) => [...l.replace(/\*/g, '')].reduce((n, c) => n + (/[iltr .,’]/.test(c) ? 0.32 : 0.58), 0)
+  const size = Math.min(76, Math.round(530 / Math.max(...head.map(ems))))
+  const sheet = (name, x, y, w, h, rot) => `<div class="pd-sheet" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${SHEETS[name][0]};--fold:${SHEETS[name][1]};transform:rotate(${rot}deg)"></div>`
+  const bar = (x, y, w, o = 0.2) => `<rect x="${x}" y="${y}" width="${w}" height="11" rx="5.5" fill="#173a94" fill-opacity="${o}"/>`
+  return `<div class="pd pd-desk pf" style="--u:1px">
+    ${sheet('yellow', -70, 250, 220, 290, -14)}${sheet('peach', 890, -60, 230, 270, 12)}${sheet('green', 900, 300, 210, 260, -9)}
+    <div class="pf-page">
+      <div class="pf-name"><img src="/icon.png" alt=""><span>${esc(app)}</span></div>
+      <div class="pd-paper pf-words">
+        <div class="pd-head" style="font-size:${size}px">${head.map(headLine).join('')}</div>
+        <div class="pf-sub">${esc(t.tagline[0])}</div>
+      </div>
+      <svg class="pf-form" viewBox="0 0 262 400" preserveAspectRatio="none" fill="none">
+        <rect x="2" y="20" width="250" height="46" rx="7" stroke="#173a94" stroke-opacity=".35" stroke-width="3"/>
+        ${bar(18, 38, 128, 0.62)}
+        <rect x="3" y="88" width="32" height="32" rx="6" stroke="#173a94" stroke-opacity=".45" stroke-width="3.5"/>
+        <path d="M10 104l9 9 20-27" stroke="#ea580c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        ${bar(52, 99, 170)}
+        ${bar(2, 146, 236)}
+        <rect x="0" y="168" width="196" height="25" rx="2" fill="#14161c"/>
+        ${bar(206, 175, 44)}
+        <rect x="0" y="202" width="122" height="25" rx="2" fill="#14161c"/>
+        ${bar(132, 209, 104)}
+        <path transform="translate(-92 -365) scale(.41)" d="M262 1636c20-70 46-96 54-64c8 34-26 82-14 92c14 10 40-70 62-76c18-4 6 56 20 60c16 4 36-66 58-66c20 0-6 58 12 62c20 4 42-60 64-60c22 0-2 56 18 58c22 2 52-44 80-48c24-4 64 6 104-8" stroke="#1d47b3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 336H252" stroke="#173a94" stroke-opacity=".45" stroke-width="3"/>
+      </svg>
+      <div class="pd-stamp red pf-stamp">${esc(strings['05-black-out'].stamp)}</div>
+    </div>
+  </div>`
+}
+
+export const FEATURE_GRAPHICS = { 'signed-page': signedPage }
