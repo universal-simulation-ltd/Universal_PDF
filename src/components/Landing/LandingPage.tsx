@@ -27,6 +27,7 @@ import JobRow, { type JobCard } from './JobRow'
 import { PATHS as JOB_ICON } from '../../native/icons'
 import { useShortcutStore } from '../../stores/shortcutStore'
 import { useT } from '../../i18n'
+import { notice } from '../../lib/notice'
 
 // ⚠️ Every tool below carries pdf-lib, and the landing page is the first thing
 // anybody sees — so each is its own chunk, fetched when the tool is used
@@ -149,7 +150,7 @@ export default function LandingPage() {
       (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)
     )
     if (files.length === 0) {
-      alert(t('app.landing_choose_pdfs'))
+      notice(t('app.landing_choose_pdfs'))
       return
     }
     setCompressing(true)
@@ -188,7 +189,7 @@ export default function LandingPage() {
       setBatchJob({ files: sources, results })
     } catch (err) {
       console.error(err)
-      alert(t('app.landing_compression_failed', { message: (err as Error).message }))
+      notice(t('app.landing_compression_failed', { message: (err as Error).message }))
     } finally {
       setCompressing(false)
       setCompressProgress('')
@@ -246,7 +247,7 @@ export default function LandingPage() {
       await loadFile(file)
     } catch (err) {
       console.error(err)
-      alert(t('app.landing_example_failed', { message: String((err as Error).message || err) }))
+      notice(t('app.landing_example_failed', { message: String((err as Error).message || err) }))
     } finally {
       setOpening(false)
     }
@@ -268,7 +269,7 @@ export default function LandingPage() {
     e.target.value = ''
     if (!file) return
     if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-      alert(t('app.landing_choose_pdf'))
+      notice(t('app.landing_choose_pdf'))
       return
     }
     setOcrJob({ bytes: await file.arrayBuffer(), name: file.name })
@@ -287,7 +288,7 @@ export default function LandingPage() {
       setScanJob({ source: 'camera', pages: await Promise.all(jpegs.map(pageFromJpeg)) })
     } catch (err) {
       console.error(err)
-      alert(t('app.landing_scan_failed', { message: (err as Error).message }))
+      notice(t('app.landing_scan_failed', { message: (err as Error).message }))
     } finally {
       setScanning(false)
     }
@@ -887,7 +888,7 @@ export default function LandingPage() {
           onOpen={(file) => {
             loadFile(file).catch((err) => {
               console.error(err)
-              alert(t('app.failed_to_load_searchable'))
+              notice(t('app.failed_to_load_searchable'))
             })
           }}
         />

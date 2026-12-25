@@ -1,6 +1,7 @@
-import { SelectCheckbox, SelectionBar, phoneConfirm, useSelection } from '@unisim/sdk'
+import { SelectCheckbox, SelectionBar, useSelection } from '@unisim/sdk'
 import { usePdfStore } from '../../stores/pdfStore'
 import { useT, type Translator } from '../../i18n'
+import { askConfirm } from '../../lib/notice'
 
 function formatSize(t: Translator, bytes: number): string {
   if (bytes < 1024) return t('app.recent_size_b', { n: bytes })
@@ -39,7 +40,7 @@ export default function RecentFilesList({ className = 'mt-8 w-full max-w-md' }: 
   // that, and that the file it was opened from is left alone, rather than the
   // SDK's generic "Remove 3 files from this list?"
   const confirmRemove = (_message: string, count: number) =>
-    phoneConfirm({
+    askConfirm({
       message: t.plural('app.recent_remove_many', count),
       confirmLabel: t('app.recent_remove_many_button'),
       danger: true,

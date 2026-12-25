@@ -1,20 +1,30 @@
-// Messages and one-line questions that the shared code raises, routed to
-// whichever screens are showing.
+// Messages and questions that the shared code raises, routed to whichever
+// screens are showing. Never a browser box: it blocks the whole window, can't be
+// read twice, and reads "localhost says" in a web view.
 //
-// The website and the desktop app use the browser's own `alert()` and
-// `prompt()`. The phone screens (src/native/) never put up a browser box (the
-// mobile-first pass, "review every popup", 2026-10-22). They register their own
-// handlers here: a short message at the foot of the screen, and a bottom sheet
-// with a text box. Code outside `src/native/` calls `notice()` / `askText()` and
-// does not need to know which one it gets.
+// The website, the desktop app and the extension answer with
+// components/Prompts/WebPrompts.tsx (a card at the foot of the window, and a
+// small dialog). The phone screens (src/native/Prompts.tsx) answer with their
+// own line and bottom sheets. Code calls `notice()` / `askText()` /
+// `askConfirm()` and does not need to know which one it gets. The browser's own
+// boxes are left only as the fallback for a message raised before either is up.
 
 type Notifier = (message: string) => void
 type TextAsker = (question: string, value: string) => Promise<string | null>
+export interface ConfirmQuestion {
+  message: string
+  /** The confirming button's words: say what it does. */
+  confirmLabel: string
+  /** A destructive action: the button is red. */
+  danger?: boolean
+}
+type Confirmer = (question: ConfirmQuestion) => Promise<boolean>
 
 let notifier: Notifier | null = null
 let asker: TextAsker | null = null
+let confirmer: Confirmer | null = null
 
-/** The phone screens take over messages while they are mounted. Returns the undo. */
+/** The screens showing take over messages while they are mounted. Returns the undo. */
 export function setNotifier(fn: Notifier | null): () => void {
   notifier = fn
   return () => {
@@ -22,7 +32,7 @@ export function setNotifier(fn: Notifier | null): () => void {
   }
 }
 
-/** The phone screens take over one-line questions while they are mounted. Returns the undo. */
+/** The screens showing take over one-line questions while they are mounted. Returns the undo. */
 export function setTextAsker(fn: TextAsker | null): () => void {
   asker = fn
   return () => {
@@ -30,17 +40,28 @@ export function setTextAsker(fn: TextAsker | null): () => void {
   }
 }
 
-/** Tell the user something: `alert()` on the website, a short message on the phone. */
+/** The screens showing take over yes / no questions while they are mounted. Returns the undo. */
+export function setConfirmer(fn: Confirmer | null): () => void {
+  confirmer = fn
+  return () => {
+    if (confirmer === fn) confirmer = null
+  }
+}
+
+/** Tell the user something. */
 export function notice(message: string): void {
   if (notifier) notifier(message)
   else window.alert(message)
 }
 
-/**
- * Ask for one line of text: `prompt()` on the website, a sheet on the phone.
- * Resolves with null when the question is dismissed.
- */
+/** Ask for one line of text. Resolves with null when the question is dismissed. */
 export function askText(question: string, value = ''): Promise<string | null> {
   if (asker) return asker(question, value)
   return Promise.resolve(window.prompt(question, value))
+}
+
+/** Ask yes or no. Resolves with false when the question is dismissed. */
+export function askConfirm(question: ConfirmQuestion): Promise<boolean> {
+  if (confirmer) return confirmer(question)
+  return Promise.resolve(window.confirm(question.message))
 }

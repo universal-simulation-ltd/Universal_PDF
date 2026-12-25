@@ -180,6 +180,7 @@ export default {
   'request_invalid': 'This signing link is invalid.',
   'request_download_failed': 'Could not download the document ({status}).', // status = HTTP status code
   'request_confirm_empty': 'You haven’t signed or added anything yet. Send it back as-is?',
+  'request_confirm_empty_yes': 'Send it back',
   'request_verification_expired': 'Your confirmation expired. Confirm your email again and your signature will be sent.',
   'request_already_signed': 'You have already signed this document.',
   'request_already_completed': 'This document is already fully signed by everyone.',

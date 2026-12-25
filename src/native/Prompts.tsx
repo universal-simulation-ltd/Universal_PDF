@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { phonePrompt } from '@unisim/sdk'
+import { phoneConfirm, phonePrompt } from '@unisim/sdk'
 import { getT, useT } from '../i18n'
 import { usePdfStore } from '../stores/pdfStore'
-import { setNotifier, setTextAsker } from '../lib/notice'
+import { setConfirmer, setNotifier, setTextAsker } from '../lib/notice'
 import { BTN_PRIMARY, BTN_PRIMARY_STYLE, Sheet } from './parts'
 import { useNav } from './nav'
 
@@ -22,8 +22,10 @@ export function usePhonePrompts() {
       const t = getT()
       return phonePrompt({ message: question, value, inputMode: 'url', confirmLabel: t('phone.done'), cancelLabel: t('phone.cancel') })
     })
+    const offConfirm = setConfirmer((q) => phoneConfirm({ ...q, cancelLabel: getT()('phone.cancel') }))
     return () => {
       offNotice()
+      offConfirm()
       offAsk()
     }
   }, [])

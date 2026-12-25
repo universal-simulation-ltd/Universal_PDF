@@ -105,7 +105,10 @@ async function world() {
   )
   const page = await context.newPage()
   page.on('pageerror', (e) => failures.push('page error: ' + e.message))
-  page.on('dialog', (d) => d.accept())
+  page.on('dialog', (d) => {
+    failures.push('a browser box: ' + d.message())
+    void d.accept()
+  })
   const setOffline = async (off) => {
     state.offline = off
     await page.evaluate((off) => {
@@ -116,7 +119,12 @@ async function world() {
   return { context, page, state, setOffline }
 }
 
-const finish = (page) => page.getByRole('button', { name: /Finish & send back/ }).click()
+const finish = async (page) => {
+  await page.getByRole('button', { name: /Finish & send back/ }).click()
+  // Nothing signed yet: it asks before sending it back as it came.
+  const yes = page.locator('[data-question="confirm"] button[type=submit]')
+  await yes.click({ timeout: 1500 }).catch(() => {})
+}
 
 // ── Open online once, then offline ──────────────────────────────────────────
 console.log('\na request opened once opens again with no connection')

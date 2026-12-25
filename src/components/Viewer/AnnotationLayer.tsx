@@ -4435,7 +4435,7 @@ export default function AnnotationLayer({ pageIndex, width, height, scale }: Pro
         const applyWhole = (kind: 'bold' | 'italic' | 'underline' | 'link') => {
           if (kind === 'link') {
             const cur = runs.find((r) => r.link)?.link ?? ''
-            // `prompt()` on the website, a sheet on the phone (lib/notice).
+            // A small dialog on the website, a sheet on the phone (lib/notice).
             void askText(t('annotate.text.link_prompt'), cur || 'https://').then((next) => {
               if (next === null) return
               // Blank (or the untouched "https://" prefill) removes the link.
@@ -5877,7 +5877,7 @@ function TextEditor({
           const sel = window.getSelection()
           const saved = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null
           formattingRef.current = true
-          // `prompt()` on the website; on the phone a sheet (lib/notice), so
+          // A dialog of the app's own (lib/notice), so
           // the answer comes later and the blur guard stays up until it does.
           void askText(getT()('annotate.text.link_prompt_selection'), '').then((url) => {
             // Checked while the prompt's blur guard is still up, so the alert

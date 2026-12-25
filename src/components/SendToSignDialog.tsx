@@ -13,7 +13,6 @@ import {
   ValueChip,
   SelectCheckbox,
   SelectionBar,
-  phoneConfirm,
   useSelection,
   type SignRequest,
 } from '@unisim/sdk'
@@ -31,6 +30,7 @@ import {
   remindSignRequest,
 } from '../lib/signRequestClient'
 import { useT, intlLocale, type MessageKey } from '../i18n'
+import { askConfirm } from '../lib/notice'
 import { btnPrimary, btnSecondary, btnSecondarySm } from './buttons'
 
 // Human labels for a request's signing state (either-order two-party flow).
@@ -719,7 +719,7 @@ export default function SendToSignDialog() {
                     sel={sel}
                     noun={{ one: t('sign.send_noun_one'), other: t('sign.send_noun_other') }}
                     confirm={(_message, count) =>
-                      phoneConfirm({
+                      askConfirm({
                         message: t.plural('sign.send_delete_many', count),
                         confirmLabel: t('sign.send_delete_many_button'),
                         danger: true,

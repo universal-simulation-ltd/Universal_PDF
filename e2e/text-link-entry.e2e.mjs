@@ -90,18 +90,15 @@ const links = () =>
 
 /** Click the pill's link button and answer its prompt with `answer`; returns any alert text. */
 async function addLink(answer) {
-  let alerted = null
-  const onDialog = async (d) => {
-    if (d.type() === 'prompt') await d.accept(answer)
-    else {
-      alerted = d.message()
-      await d.accept()
-    }
-  }
-  page.on('dialog', onDialog)
   await page.locator('button[title="Add link"], button[title="Edit link"]').first().click()
+  const box = page.locator('[data-question="text"]')
+  await box.locator('input').fill(answer)
+  await box.locator('input').press('Enter')
   await page.waitForTimeout(400)
-  page.off('dialog', onDialog)
+  const said = page.locator('[data-notice]')
+  if ((await said.count()) === 0) return null
+  const alerted = await said.locator('p').textContent()
+  await said.getByRole('button').click()
   return alerted
 }
 

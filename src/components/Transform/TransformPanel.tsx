@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePdfStore } from '../../stores/pdfStore'
 import type { Orientation } from '../../lib/markdownToPdf'
 import { useT } from '../../i18n'
+import { notice } from '../../lib/notice'
 import { btnPrimarySm, btnQuietSm } from '../buttons'
 
 interface Props {
@@ -56,7 +57,7 @@ export default function TransformPanel({ open, onClose }: Props) {
       onClose()
     } catch (err) {
       console.error(err)
-      alert(t('annotate.transform.build_failed', { error: String((err as Error).message || err) }))
+      notice(t('annotate.transform.build_failed', { error: String((err as Error).message || err) }))
     } finally {
       setBusy(false)
     }
@@ -77,7 +78,7 @@ export default function TransformPanel({ open, onClose }: Props) {
       /\.(md|markdown|txt)$/i.test(file.name) ||
       file.type === 'application/json'
     if (!looksTexty) {
-      alert(t('annotate.transform.drop_wrong_type'))
+      notice(t('annotate.transform.drop_wrong_type'))
       return
     }
     file
@@ -85,7 +86,7 @@ export default function TransformPanel({ open, onClose }: Props) {
       .then((content) => setText(content))
       .catch((err) => {
         console.error(err)
-        alert(t('annotate.transform.read_failed'))
+        notice(t('annotate.transform.read_failed'))
       })
   }
 

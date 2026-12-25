@@ -20,6 +20,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { keepAppModuleUrls } from './app-modules.mjs'
+import { watchNotices } from './watch-notices.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -69,6 +70,7 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 900 
 await keepAppModuleUrls(context)
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
+const said = watchNotices(page)
 page.on('dialog', (d) => {
   failures.push('unexpected alert: ' + d.message())
   void d.dismiss()
@@ -230,5 +232,6 @@ try {
   await browser.close()
 }
 
+for (const m of said) failures.push('unexpected message: ' + m)
 console.log(failures.length ? `\n${failures.length} failed:\n  ${failures.join('\n  ')}` : '\nAll checks passed.')
 process.exit(failures.length ? 1 : 0)

@@ -180,6 +180,7 @@ const sign: Messages['sign'] = {
   'request_invalid': 'Ce lien de signature n’est pas valide.',
   'request_download_failed': 'Impossible de télécharger le document ({status}).',
   'request_confirm_empty': 'Vous n’avez encore rien signé ni ajouté. Le renvoyer tel quel ?',
+  'request_confirm_empty_yes': 'Le renvoyer',
   'request_verification_expired': 'Votre confirmation a expiré. Confirmez à nouveau votre adresse e-mail et votre signature sera envoyée.',
   'request_already_signed': 'Vous avez déjà signé ce document.',
   'request_already_completed': 'Ce document est déjà signé par toutes les parties.',

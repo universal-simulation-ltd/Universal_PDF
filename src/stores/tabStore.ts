@@ -461,7 +461,7 @@ export function openFiles(files: File[]): Promise<boolean> {
     } else if (failures.length > 0) {
       notice(
         `${getT()(failures.length === files.length ? 'lib.open_failed_all' : 'lib.open_failed_some')}\n\n` +
-          failures.map((f) => `• ${f.name}${f.message ? ` — ${f.message}` : ''}`).join('\n')
+          failures.map((f) => `• ${f.name}${f.message ? `: ${f.message}` : ''}`).join('\n')
       )
     }
     return shown

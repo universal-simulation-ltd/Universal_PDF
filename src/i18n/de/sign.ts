@@ -180,6 +180,7 @@ const sign: Messages['sign'] = {
   'request_invalid': 'Dieser Link zum Unterschreiben ist ungültig.',
   'request_download_failed': 'Das Dokument konnte nicht heruntergeladen werden ({status}).',
   'request_confirm_empty': 'Sie haben noch nichts unterschrieben oder hinzugefügt. Trotzdem unverändert zurücksenden?',
+  'request_confirm_empty_yes': 'Zurücksenden',
   'request_verification_expired': 'Ihre Bestätigung ist abgelaufen. Bestätigen Sie Ihre E-Mail-Adresse erneut, dann wird Ihre Unterschrift gesendet.',
   'request_already_signed': 'Sie haben dieses Dokument bereits unterschrieben.',
   'request_already_completed': 'Dieses Dokument ist bereits von allen unterschrieben.',

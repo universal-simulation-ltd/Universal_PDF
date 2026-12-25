@@ -4,6 +4,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles, installThemeColour } from '@unisim/sdk'
 import { I18nRoot } from './i18n'
+import WebPrompts from './components/Prompts/WebPrompts'
+import { phoneScreens } from './native/shell'
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
 import App from './App'
@@ -149,6 +151,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             : signDocToken ? <SignRequestPage token={signDocToken} />
             : certId ? <SignCertificatePage certId={certId} />
             : <><App />{!noAccounts && <SignQueueSync />}</>}
+          {/* The app's own messages and questions, never a browser box. The
+              phone screens have theirs (src/native/Prompts.tsx). */}
+          {!phoneScreens() && <WebPrompts />}
         </I18nRoot>
       </UniversalProvider>
     </ErrorBoundary>

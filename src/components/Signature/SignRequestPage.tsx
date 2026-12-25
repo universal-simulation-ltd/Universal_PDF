@@ -5,6 +5,7 @@ import { usePdfStore } from '../../stores/pdfStore'
 import { useAnnotationStore } from '../../stores/annotationStore'
 import { currentPdfBytes } from '../../lib/hostedStore'
 import { downloadPdfBytes } from '../../lib/download'
+import { askConfirm } from '../../lib/notice'
 import { beginSignRequest, loadSignRequest, submitSignedPdf, certLink, queueSubmitter, verifyUniversalId } from '../../lib/signRequestClient'
 import {
   cacheSignDoc,
@@ -235,7 +236,7 @@ export default function SignRequestPage({ token }: { token: string }) {
     const anns = useAnnotationStore.getState().annotations
     const signedBoxes = anns.filter((a) => a.type === 'sigfield' && a.signed).length
     const hasWork = anns.some((a) => a.type !== 'sigfield') || signedBoxes > 0
-    if (!hasWork && !window.confirm(t('sign.request_confirm_empty'))) return
+    if (!hasWork && !(await askConfirm({ message: t('sign.request_confirm_empty'), confirmLabel: t('sign.request_confirm_empty_yes') }))) return
 
     setPhase('submitting')
     setError(null)

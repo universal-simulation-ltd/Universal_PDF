@@ -27,6 +27,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { watchNotices } from './watch-notices.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(HERE, '..')
@@ -209,11 +210,14 @@ try {
     // Recorded and dismissed rather than left up: a real alert() is modal and
     // would stall the renderer this test is asking questions of.
     const raised = []
-    const watch = (page) =>
+    const watch = (page) => {
+      const said = watchNotices(page)
+      page.on('console', () => raised.push(...said.splice(0)))
       page.on('dialog', (d) => {
         raised.push(d.message())
         d.dismiss().catch(() => {})
       })
+    }
     app.windows().forEach(watch)
     app.on('window', watch)
     const alerts = async () => raised.splice(0)

@@ -6,7 +6,7 @@ import { scanWithCamera } from '../../lib/documentScanner'
 import { makeSearchablePdf } from '../../lib/ocr'
 import { openFiles } from '../../stores/tabStore'
 import { useT } from '../../i18n'
-import { notice } from '../../lib/notice'
+import { askConfirm, notice } from '../../lib/notice'
 import { btnPrimary, btnSecondary } from '../buttons'
 
 export type ScanSource = 'camera' | 'photo'
@@ -238,9 +238,9 @@ export default function ScanDialog({ source, initialPages, onClose }: Props) {
   } = useScanSession(initialPages, onClose)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  function close() {
+  async function close() {
     if (working) return
-    if (pages.length > 0 && !confirm(t('tools.scan.discard_confirm'))) return
+    if (pages.length > 0 && !(await askConfirm({ message: t('tools.scan.discard_confirm'), confirmLabel: t('phone.scan_discard'), danger: true }))) return
     onClose()
   }
 
@@ -248,7 +248,7 @@ export default function ScanDialog({ source, initialPages, onClose }: Props) {
     <div
       className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]"
       onClick={(e) => {
-        if (e.target === e.currentTarget && !cropping) close()
+        if (e.target === e.currentTarget && !cropping) void close()
       }}
     >
       {/* ⚠️ Capped at the viewport and split, as every dialog here is: the
@@ -266,7 +266,7 @@ export default function ScanDialog({ source, initialPages, onClose }: Props) {
           </h2>
           {!cropping && (
             <button
-              onClick={close}
+              onClick={() => void close()}
               disabled={working}
               aria-label={t('tools.common.close')}
               className="text-slate-400 hover:text-slate-700 text-2xl leading-none w-8 h-8 flex items-center justify-center disabled:opacity-50"
@@ -443,7 +443,7 @@ export default function ScanDialog({ source, initialPages, onClose }: Props) {
               <div className="mt-5 flex items-center gap-2 justify-end">
                 <button
                   type="button"
-                  onClick={close}
+                  onClick={() => void close()}
                   disabled={working}
                   className={btnSecondary}
                 >

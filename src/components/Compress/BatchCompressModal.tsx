@@ -7,6 +7,7 @@ import {
 } from '../../lib/export'
 import { downloadZip } from '../../lib/zip'
 import { useT } from '../../i18n'
+import { notice } from '../../lib/notice'
 import { formatNumber, formatSize } from '../Export/formatSize'
 import { qualityOptions } from './qualityOptions'
 import { btnPrimary, btnSecondary } from '../buttons'
@@ -78,7 +79,7 @@ export default function BatchCompressModal({
       if (id === reqId.current) setResults(next)
     } catch (err) {
       console.error(err)
-      if (id === reqId.current) alert(t('tools.compress.failed', { message: (err as Error).message }))
+      if (id === reqId.current) notice(t('tools.compress.failed', { message: (err as Error).message }))
     } finally {
       if (id === reqId.current) setBusy(false)
     }

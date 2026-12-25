@@ -180,6 +180,7 @@ const sign: Messages['sign'] = {
   'request_invalid': 'Bu imzalama bağlantısı geçersiz.',
   'request_download_failed': 'Belge indirilemedi ({status}).',
   'request_confirm_empty': 'Henüz hiçbir şey imzalamadınız veya eklemediniz. Olduğu gibi geri gönderilsin mi?',
+  'request_confirm_empty_yes': 'Geri gönder',
   'request_verification_expired': 'Onayınızın süresi doldu. E-postanızı yeniden onaylayın, imzanız gönderilecek.',
   'request_already_signed': 'Bu belgeyi zaten imzaladınız.',
   'request_already_completed': 'Bu belge zaten herkes tarafından imzalandı.',

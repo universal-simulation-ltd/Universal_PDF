@@ -37,6 +37,7 @@
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { watchNotices } from './watch-notices.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5174/'
@@ -92,6 +93,7 @@ const browser = await playwright.chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-GB' })
 const page = await context.newPage()
 page.on('pageerror', (e) => failures.push('page error: ' + e.message))
+const said = watchNotices(page)
 page.on('dialog', (d) => {
   failures.push('unexpected dialog: ' + d.message())
   void d.dismiss()
@@ -316,6 +318,7 @@ const ratio = await page.evaluate(() => {
 check('the page keeps the sheet’s shape', Math.abs(ratio - pixels.w / pixels.h) < 0.02, `${ratio} vs ${pixels.w / pixels.h}`)
 
 await browser.close()
+for (const m of said) failures.push('unexpected message: ' + m)
 if (failures.length) {
   console.log(`\n${failures.length} failure(s)`)
   process.exit(1)
