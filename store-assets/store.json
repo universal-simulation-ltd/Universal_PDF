@@ -1,5 +1,6 @@
 {
   "app": "Universal PDF",
+  "brandBar": true,
   "icon": "../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
   "captures": "draw",
   "layouts": "layouts.mjs",
