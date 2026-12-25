@@ -20,9 +20,10 @@ import SignatureVaultRow from './components/Signature/SignatureVaultRow'
 import MobileWelcomeToast from './components/Onboarding/MobileWelcomeToast'
 import UnsavedChangesDialog from './components/Exit/UnsavedChangesDialog'
 import LockedFilePrompt from './components/Lock/LockedFilePrompt'
-import { UniversalAppsNavBar, UniversalBar, ChangelogMenu, DropAnywhere, useFileDrop, useUserPrefs } from '@unisim/sdk'
+import { UniversalAppsNavBar, UniversalBar, ChangelogMenu, DropAnywhere, useFileDrop, useReceivedFiles, useUserPrefs } from '@unisim/sdk'
 import { ABOUT_APP } from './lib/aboutApp'
 import { clearDismissedPrompts } from './lib/resetDefaults'
+import { openReceivedFiles } from './lib/receivedFiles'
 
 // What this copy of the app is, for the changelog panel's footer and the
 // landing footer. Support's first question is "which build are you on?", and
@@ -65,6 +66,7 @@ import { isNativeShell, setStatusBarOverDarkChrome, subscribeNativeOpenPdf } fro
 import { accountsOff } from './lib/accounts'
 import { installExternalLinkHandler } from './lib/externalLinks'
 import { getT, useT } from './i18n'
+import { notice } from './lib/notice'
 import { KNOWLEDGE_BASE } from './knowledge'
 import PageScrollPreference from './components/Viewer/PageScrollPreference'
 import ToolBehaviourRows from './components/Viewer/ToolBehaviourRows'
@@ -249,7 +251,7 @@ export default function App() {
     })
     const offNone = desktop.onNoPdf(({ unreadable }) => {
       setLaunching(false)
-      if (unreadable) alert(getT()('app.could_not_open', { name: unreadable }))
+      if (unreadable) notice(getT()('app.could_not_open', { name: unreadable }))
     })
     return () => {
       offOpen()
@@ -291,7 +293,7 @@ export default function App() {
         .then((files) => openFiles(files))
         .catch((err) => {
           console.error(err)
-          alert(getT()('app.failed_to_load_pdf'))
+          notice(getT()('app.failed_to_load_pdf'))
         })
         .finally(() => setLaunching(false))
     })
@@ -314,6 +316,11 @@ export default function App() {
     ;(window.opener as Window).postMessage({ type: 'unisim-open/ready' }, import.meta.env.DEV ? '*' : window.location.origin)
     return () => window.removeEventListener('message', onMessage)
   }, [])
+
+  // The same for every other Universal web app, through the SDK: the file waits
+  // in this browser's storage, and the address carries only a one-use id that
+  // the SDK takes out before `loadFromCurrentUrl` could read it as a recent.
+  useReceivedFiles('pdf', ({ files }) => void openReceivedFiles(files), !launching)
 
   // ⚠️ Native only, and it must be installed for the WHOLE session rather than
   // by the components that own the links: nearly every external link in the app
@@ -891,7 +898,7 @@ export default function App() {
           onOpen={(file) => {
             loadFile(file).catch((err) => {
               console.error(err)
-              alert(getT()('app.failed_to_load_searchable'))
+              notice(getT()('app.failed_to_load_searchable'))
             })
           }}
         />
