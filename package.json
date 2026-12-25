@@ -75,6 +75,7 @@
     "test:signature-vault": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/signatureVault.test.mjs",
     "test:sign-access": "node --experimental-strip-types scripts/signAccessSecret.test.mjs",
     "test:encrypt": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/pdfEncrypt.test.mjs",
+    "test:leftovers": "node --experimental-strip-types scripts/pdfLeftovers.test.mjs",
     "test:qr-payload": "node --experimental-strip-types scripts/qrPayload.test.mjs",
     "test:names": "node --experimental-strip-types scripts/exportName.test.mjs",
     "test:page-range": "node --experimental-strip-types scripts/pageRange.test.mjs",

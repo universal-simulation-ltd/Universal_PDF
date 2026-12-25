@@ -1,9 +1,10 @@
 import { PDFDocument, degrees } from 'pdf-lib'
 import { getT } from '../i18n'
+import { dropLeftovers, keepInherited } from './pdfLeftovers'
 
 // Rebuild the PDF so its pages appear in `newOrder`. Each entry is the
 // original page index that should occupy that slot — omitting an index
-// drops that page. The page objects themselves are kept intact, so
+// drops that page, and everything only it used (pdfLeftovers.ts). The page objects themselves are kept intact, so
 // annotations, form widgets and resources move with their page.
 //
 // `turns` (original page index → quarter turns clockwise) turns pages as
@@ -30,6 +31,7 @@ export async function applyPageOrderToPdf(
   // Strip the catalog's page tree (highest index first to keep indices stable),
   // then re-add the pages we want in the requested order. removePage doesn't
   // invalidate the PDFPage objects we captured above, so they can be re-inserted.
+  for (const page of originalPages) keepInherited(page)
   for (let i = count - 1; i >= 0; i--) {
     pdf.removePage(i)
   }
@@ -39,6 +41,8 @@ export async function applyPageOrderToPdf(
     if (q) page.setRotation(degrees((((page.getRotation().angle + q * 90) % 360) + 360) % 360))
     pdf.addPage(page)
   }
+
+  dropLeftovers(pdf, originalPages.filter((_, i) => !newOrder.includes(i)))
 
   const out = await pdf.save()
   return out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) as ArrayBuffer
