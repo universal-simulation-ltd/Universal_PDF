@@ -723,7 +723,7 @@ export default function SendToSignDialog() {
                       const reminder = reminders[r.id]
                       return (
                         <li key={r.id} className="rounded-lg border border-slate-200 bg-slate-50 p-2" data-sign-request={r.id}>
-                         <div className="flex items-center gap-2">
+                         <div className="flex items-center gap-3">
                           {done ? (
                             // Lines the names up with the rows that have a tick box.
                             <span className="w-5 shrink-0" aria-hidden="true" />

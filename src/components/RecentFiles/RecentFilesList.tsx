@@ -67,7 +67,7 @@ export default function RecentFilesList({ className = 'mt-8 w-full max-w-md' }: 
           file's name as its name. */}
       <ul className="space-y-2">
         {recents.map((r) => (
-          <li key={r.id} className="flex items-center gap-2.5">
+          <li key={r.id} className="flex items-center gap-3">
             <SelectCheckbox
               checked={sel.has(r.id)}
               onChange={() => sel.toggle(r.id)}
