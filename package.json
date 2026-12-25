@@ -27,6 +27,7 @@
     "test:exit-guard:desktop": "node e2e/exit-guard-desktop.e2e.mjs",
     "test:os-open:desktop": "node e2e/os-open-desktop.e2e.mjs",
     "test:notices": "node e2e/notices.e2e.mjs",
+    "test:select-pages": "node e2e/select-pages.e2e.mjs",
     "test:receive-files": "node e2e/receive-files.e2e.mjs",
     "test:tabs": "node e2e/tabs.e2e.mjs",
     "test:tabs:desktop": "node e2e/tabs-desktop.e2e.mjs",

@@ -333,7 +333,7 @@ const phone: Messages['phone'] = {
   'pages_reordered': 'As suas alterações estão feitas. Anular repõe-nas.',
   'pages_back': 'Todas as páginas',
   'pages_select': 'Selecionar',
-  'pages_select_note': 'Toque nas páginas a retirar.',
+  'pages_select_note': 'Toque nas páginas que quer.',
   'pages_selected_one': '{count} página selecionada',
   'pages_selected_other': '{count} páginas selecionadas',
   'pages_take_out_one': 'Retirar {count} página',

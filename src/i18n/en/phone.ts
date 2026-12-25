@@ -339,7 +339,7 @@ export default {
   'pages_reordered': 'Your changes are in. Undo puts them back.',
   'pages_back': 'All pages',
   'pages_select': 'Select',
-  'pages_select_note': 'Tap the pages to take out.',
+  'pages_select_note': 'Tap the pages you want.',
   'pages_selected_one': '{count} page selected',
   'pages_selected_other': '{count} pages selected',
   'pages_take_out_one': 'Take out {count} page',

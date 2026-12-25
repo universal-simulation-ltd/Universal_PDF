@@ -333,7 +333,7 @@ const phone: Messages['phone'] = {
   'pages_reordered': 'Değişiklikleriniz yapıldı. Geri al eskiye döndürür.',
   'pages_back': 'Tüm sayfalar',
   'pages_select': 'Seç',
-  'pages_select_note': 'Çıkarılacak sayfalara dokunun.',
+  'pages_select_note': 'İstediğiniz sayfalara dokunun.',
   'pages_selected_one': '{count} sayfa seçildi',
   'pages_selected_other': '{count} sayfa seçildi',
   'pages_take_out_one': '{count} sayfayı çıkar',

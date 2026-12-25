@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { Button, SelectCheckbox } from '@unisim/sdk'
 import { usePdfStore } from '../../stores/pdfStore'
 import { useT } from '../../i18n'
 import { scrollToPage } from '../../lib/links'
 import { usePageThumbnails } from '../../hooks/usePageThumbnails'
-import { notice } from '../../lib/notice'
+import { askConfirm, notice } from '../../lib/notice'
+import { savePages } from '../../lib/savePages'
 import { useAnnotatedThumbDoc } from '../../hooks/useAnnotatedThumbDoc'
 import { useTurned } from '../../hooks/useTurnedImage'
 import { useToolPrefs } from '../../stores/toolPrefsStore'
@@ -54,12 +56,22 @@ export default function PageNavigator() {
   // The page waiting on "Delete page N?", when the question is up.
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null)
 
+  // ── Several pages at once ───────────────────────────────────────────────
+  // Select puts a tick box on every page; the bar at the foot saves the ticked
+  // ones as a PDF of their own (or one each), or deletes them. A tap ticks, and
+  // Shift+click ticks everything since the last one. Null: not selecting.
+  const [picked, setPicked] = useState<ReadonlySet<number> | null>(null)
+  const lastTick = useRef<number | null>(null)
+  const [saving, setSaving] = useState(false)
+
   // Staged moves belong to the document they were staged against — a delete
   // or reorder swaps the underlying PDFDocumentProxy.
   useEffect(() => {
     setOrder(null)
     setTurns({})
     setConfirmDelete(null)
+    setPicked(null)
+    lastTick.current = null
   }, [doc, numPages])
 
   if (!doc || !open) return null
@@ -68,6 +80,52 @@ export default function PageNavigator() {
     scrollToPage(i)
     if (window.matchMedia('(max-width: 767px)').matches) {
       setOpen(false)
+    }
+  }
+
+  function tick(i: number, range: boolean) {
+    if (!picked || busy) return
+    const next = new Set(picked)
+    const from = lastTick.current
+    if (range && from !== null) {
+      const on = !picked.has(i)
+      for (let k = Math.min(from, i); k <= Math.max(from, i); k++) {
+        if (on) next.add(k)
+        else next.delete(k)
+      }
+    } else if (next.has(i)) next.delete(i)
+    else next.add(i)
+    lastTick.current = i
+    setPicked(next)
+  }
+
+  async function savePicked(how: 'one' | 'each') {
+    if (!picked?.size || busy) return
+    setBusy(true)
+    setSaving(true)
+    try {
+      await savePages([...picked].sort((a, b) => a - b).map((src) => ({ src })), how)
+    } finally {
+      setBusy(false)
+      setSaving(false)
+    }
+  }
+
+  async function deletePicked() {
+    if (!picked?.size || picked.size >= numPages || busy) return
+    const gone = picked
+    const sure =
+      useToolPrefs.getState().noDeleteConfirm ||
+      (await askConfirm({ message: t.plural('viewer.nav.delete_many', gone.size), confirmLabel: t('viewer.nav.delete_yes'), danger: true }))
+    if (!sure) return
+    setBusy(true)
+    try {
+      await applyPageOrder(Array.from({ length: numPages }, (_, i) => i).filter((i) => !gone.has(i)))
+    } catch (err) {
+      console.error(err)
+      notice(t('viewer.nav.delete_failed'))
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -193,16 +251,32 @@ export default function PageNavigator() {
       />
       <aside
         ref={paneRef}
-        className="fixed z-40 bg-white shadow-2xl overflow-y-auto
-          left-0 right-0 bottom-16 max-h-[55vh] rounded-t-2xl border-t border-slate-200
+        className={`fixed z-40 bg-white shadow-2xl overflow-y-auto
+          left-0 right-0 bottom-16 ${picked ? 'max-h-[80vh]' : 'max-h-[55vh]'} rounded-t-2xl border-t border-slate-200
           md:right-auto md:left-0 md:top-[104px] md:bottom-0 md:w-56 md:max-h-none
-          md:rounded-none md:border-t-0 md:border-r md:border-slate-200"
+          md:rounded-none md:border-t-0 md:border-r md:border-slate-200`}
       >
         <div className="sticky top-0 bg-white border-b border-slate-100 px-3 py-2 flex items-center justify-between z-10">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
             {t('viewer.bar.pages')}
           </div>
           <div className="flex-1" />
+          {/* Not while moves are staged (the ticks would be about pages about to
+              move), nor for an XFA form, which can't be cut up. */}
+          {numPages > 1 && !isXfa && !pending && (
+            <button
+              type="button"
+              aria-pressed={!!picked}
+              disabled={busy}
+              onClick={() => {
+                lastTick.current = null
+                setPicked((p) => (p ? null : new Set()))
+              }}
+              className="h-7 px-2 rounded-md text-xs font-semibold text-orange-700 hover:bg-slate-100 disabled:opacity-40"
+            >
+              {picked ? t('phone.done') : t('viewer.nav.select')}
+            </button>
+          )}
           {/* Thumbnails come from the PDF, which has no annotations in it until
               export — this redraws them with the annotations baked in. Not for
               XFA forms, which the annotate pass cannot build. */}
@@ -267,6 +341,8 @@ export default function PageNavigator() {
               turns={turns[pageIndex] ?? 0}
               busy={busy}
               pending={pending}
+              picked={picked ? picked.has(pageIndex) : null}
+              onTick={(range) => tick(pageIndex, range)}
               dragging={dragIndex === i}
               dropIndicator={
                 dropTarget && dropTarget.index === i ? dropTarget.pos : null
@@ -285,6 +361,40 @@ export default function PageNavigator() {
             />
           ))}
         </div>
+
+        {/* What to do with the ticked pages. */}
+        {picked && (
+          <div data-pages-picked className="sticky bottom-0 z-10 bg-white border-t border-slate-200 px-2 py-2 flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="text-xs text-slate-600" role="status">{t.plural('phone.pages_selected', picked.size)}</span>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setPicked(picked.size === numPages ? new Set() : new Set(Array.from({ length: numPages }, (_, i) => i)))}
+                className="h-7 px-2 rounded-md text-xs font-semibold text-orange-700 hover:bg-slate-100 disabled:opacity-40"
+              >
+                {picked.size === numPages ? t('viewer.nav.select_none') : t('viewer.nav.select_all')}
+              </button>
+            </div>
+            {picked.size > 0 && (
+              <>
+                <Button size="sm" disabled={busy} onClick={() => void savePicked('one')}>
+                  {saving ? t('viewer.nav.saving_pages') : t('viewer.nav.save_one')}
+                </Button>
+                {picked.size > 1 && (
+                  <Button size="sm" disabled={busy} onClick={() => void savePicked('each')}>
+                    {t('viewer.nav.save_each')}
+                  </Button>
+                )}
+                {picked.size < numPages && (
+                  <Button size="sm" rank="danger" disabled={busy} onClick={() => void deletePicked()}>
+                    {t('viewer.nav.delete_yes')}
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
+        )}
 
         {/* The confirm bar. It only exists while something is staged, so the
             pane is unchanged for anyone who never reorders a page. */}
@@ -403,6 +513,9 @@ interface ThumbProps {
   busy: boolean
   /** Moves are staged and unconfirmed — deleting is off until they settle. */
   pending: boolean
+  /** Null when not selecting; otherwise whether this page is ticked. */
+  picked: boolean | null
+  onTick: (range: boolean) => void
   dragging: boolean
   dropIndicator: DropPosition | null
   onClick: () => void
@@ -424,6 +537,8 @@ function PageThumb({
   turns,
   busy,
   pending,
+  picked,
+  onTick,
   dragging,
   dropIndicator,
   onClick,
@@ -455,13 +570,13 @@ function PageThumb({
     <div
       data-thumb-page={pageIndex}
       className={`relative group ${dragging ? 'opacity-40' : ''}`}
-      draggable={!busy}
+      draggable={!busy && picked === null}
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
       onDragEnd={onDragEnd}
-      style={{ cursor: busy ? 'wait' : 'grab' }}
-      title={t('viewer.nav.drag_to_reorder')}
+      style={{ cursor: busy ? 'wait' : picked !== null ? 'pointer' : 'grab' }}
+      title={picked === null ? t('viewer.nav.drag_to_reorder') : undefined}
     >
       {dropIndicator === 'before' && (
         <div className="absolute left-1 right-1 -top-1 h-0.5 bg-orange-500 rounded pointer-events-none z-10" />
@@ -471,14 +586,15 @@ function PageThumb({
       )}
       <button
         type="button"
-        onClick={onClick}
+        onClick={(e) => (picked === null ? onClick() : onTick(e.shiftKey))}
+        aria-pressed={picked ?? undefined}
         className="w-full flex flex-col items-center gap-1 rounded-md p-1.5 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors"
       >
         {shown ? (
           <img
             src={shown}
             alt={t('viewer.nav.page', { page: index + 1 })}
-            className="block w-full max-w-[180px] shadow-sm border border-slate-200"
+            className={`block w-full max-w-[180px] shadow-sm border ${picked ? 'border-orange-600 ring-2 ring-orange-600' : 'border-slate-200'}`}
             draggable={false}
           />
         ) : (
@@ -487,7 +603,15 @@ function PageThumb({
         <span className="text-xs text-slate-500">{t('viewer.nav.page', { page: index + 1 })}</span>
       </button>
 
-      {/* Action overlay — always visible so the controls are discoverable. */}
+      {picked !== null && (
+        <span className="absolute top-3.5 left-[calc(50%-80px)] z-20">
+          <SelectCheckbox checked={picked} onChange={() => onTick(false)} label={t('viewer.nav.select_page', { page: index + 1 })} disabled={busy} />
+        </span>
+      )}
+
+      {/* Action overlay — always visible so the controls are discoverable,
+          except while pages are being ticked. */}
+      {picked === null && (<>
       <div className="absolute top-2 right-2 flex flex-col gap-1 z-20">
         <button
           type="button"
@@ -540,6 +664,7 @@ function PageThumb({
           ↓
         </button>
       </div>
+      </>)}
     </div>
   )
 }

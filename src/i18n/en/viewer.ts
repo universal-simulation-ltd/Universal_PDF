@@ -155,6 +155,16 @@ export default {
   'nav.apply_changes': 'Apply changes',
   'nav.delete_yes': 'Delete',
   'nav.delete_dont_ask': 'Don’t ask again',
+  'nav.select': 'Select', // button: tick several pages, then save or delete them
+  'nav.select_page': 'Select page {page}',
+  'nav.select_all': 'All', // every page
+  'nav.select_none': 'None', // no page
+  'nav.save_one': 'Save as one PDF',
+  'nav.save_each': 'Save a PDF for each page', // one file per ticked page, in a ZIP
+  'nav.saving_pages': 'Saving…',
+  'nav.save_failed': 'Those pages couldn’t be saved',
+  'nav.delete_many_one': 'Delete {count} page? Any annotations on it will also be removed.',
+  'nav.delete_many_other': 'Delete {count} pages? Any annotations on them will also be removed.',
 
   // PlacementHint — "Tap" on a touchscreen, "Click" with a mouse
   'placement.tap_name': 'Tap where the name should go',

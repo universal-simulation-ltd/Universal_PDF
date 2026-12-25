@@ -155,6 +155,16 @@ const viewer: Messages['viewer'] = {
   'nav.apply_changes': 'Değişiklikleri uygula',
   'nav.delete_yes': 'Sil',
   'nav.delete_dont_ask': 'Bir daha sorma',
+  'nav.select': 'Seç',
+  'nav.select_page': '{page}. sayfayı seç',
+  'nav.select_all': 'Tümü',
+  'nav.select_none': 'Hiçbiri',
+  'nav.save_one': 'Tek PDF olarak kaydet',
+  'nav.save_each': 'Her sayfayı ayrı PDF olarak kaydet',
+  'nav.saving_pages': 'Kaydediliyor…',
+  'nav.save_failed': 'Bu sayfalar kaydedilemedi',
+  'nav.delete_many_one': '{count} sayfa silinsin mi? Üzerindeki tüm notlar da kaldırılır.',
+  'nav.delete_many_other': '{count} sayfa silinsin mi? Üzerlerindeki tüm notlar da kaldırılır.',
 
   // PlacementHint — "Tap" on a touchscreen, "Click" with a mouse
   'placement.tap_name': 'Adın yerleşeceği yere dokunun',

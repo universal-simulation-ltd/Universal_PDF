@@ -14,6 +14,7 @@ import { Icon, PATHS } from './icons'
 import { BackLink, BTN_PRIMARY, BTN_PRIMARY_STYLE, BTN_SECOND, BTN_SECOND_STYLE, FitLabel, JobPage } from './parts'
 import { goBack, topScreen, useNav } from './nav'
 import { baseName } from './output'
+import { savePages } from '../lib/savePages'
 
 // "Pages" (James, 2026-10-25; was "Split or reorder pages"), a page of its
 // own. Every page lies on the desk as a sheet, two across. Nothing happens to
@@ -24,7 +25,8 @@ import { baseName } from './output'
 // by any road (backGuard, as Scan does).
 //
 //   • ← and → under a sheet move it; × takes it out.
-//   • Select: tap several, then take them out together. Never every page.
+//   • Select: tap several, then save them as a PDF of their own (or one each,
+//     lib/savePages.ts), or take them out together. Never every page.
 //   • A tap on a sheet opens it large (the viewer, 'page-view' on the nav
 //     stack, so Back and the edge swipe close it): move it earlier or later,
 //     turn it a quarter at a time, take it out, swipe to the next. Confirm
@@ -79,6 +81,7 @@ export default function PagesScreen() {
   const doc = usePdfStore((s) => s.doc)
   const numPages = usePdfStore((s) => s.numPages)
   const fileName = usePdfStore((s) => s.fileName)
+  const isXfa = usePdfStore((s) => s.isXfa)
   const viewing = useNav((s) => topScreen(s.screens) === 'page-view')
   const rootRef = useRef<HTMLDivElement>(null)
   const { thumbDoc, refresh } = useAnnotatedThumbDoc(doc, numPages)
@@ -208,6 +211,18 @@ export default function PagesScreen() {
     }
   }
 
+  // The ticked pages as a PDF of their own, or one each, in the order and turned
+  // the way they lie here. The document itself is left alone.
+  async function savePicked(how: 'one' | 'each') {
+    if (busy) return
+    setBusy(true)
+    try {
+      await savePages(slots.filter((s) => picked.has(s.src)), how)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   function tapSheet(i: number, src: number) {
     if (busy) return
     if (selecting) {
@@ -232,6 +247,18 @@ export default function PagesScreen() {
 
   const footer = selecting ? (
     <div className="grid grid-cols-[auto_1fr] gap-2.5">
+      {pickedLeft > 0 && !isXfa && (
+        <div className="col-span-2 flex flex-col gap-2.5">
+          <button type="button" className={BTN_PRIMARY} style={BTN_PRIMARY_STYLE} disabled={busy} data-pages-save-one onClick={() => void savePicked('one')}>
+            {busy ? t('viewer.nav.saving_pages') : t('viewer.nav.save_one')}
+          </button>
+          {pickedLeft > 1 && (
+            <button type="button" className={BTN_SECOND} style={BTN_SECOND_STYLE} disabled={busy} data-pages-save-each onClick={() => void savePicked('each')}>
+              {t('viewer.nav.save_each')}
+            </button>
+          )}
+        </div>
+      )}
       <button type="button" className={`${BTN_SECOND} px-4`} style={BTN_SECOND_STYLE} onClick={() => { setSelecting(false); setPicked(new Set()) }}>
         {t('phone.done')}
       </button>
@@ -239,7 +266,7 @@ export default function PagesScreen() {
         type="button"
         className={BTN_PRIMARY}
         style={{ background: '#b42318' }}
-        disabled={pickedLeft === 0 || allPicked}
+        disabled={pickedLeft === 0 || allPicked || busy}
         data-pages-take-out
         onClick={() => {
           if (takeOut(picked)) {

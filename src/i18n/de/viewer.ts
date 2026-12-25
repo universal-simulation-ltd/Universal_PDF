@@ -155,6 +155,16 @@ const viewer: Messages['viewer'] = {
   'nav.apply_changes': 'Änderungen übernehmen',
   'nav.delete_yes': 'Löschen',
   'nav.delete_dont_ask': 'Nicht mehr fragen',
+  'nav.select': 'Auswählen',
+  'nav.select_page': 'Seite {page} auswählen',
+  'nav.select_all': 'Alle',
+  'nav.select_none': 'Keine',
+  'nav.save_one': 'Als eine PDF speichern',
+  'nav.save_each': 'Jede Seite als eigene PDF speichern',
+  'nav.saving_pages': 'Wird gespeichert…',
+  'nav.save_failed': 'Diese Seiten konnten nicht gespeichert werden',
+  'nav.delete_many_one': '{count} Seite löschen? Alle Kommentare darauf werden ebenfalls entfernt.',
+  'nav.delete_many_other': '{count} Seiten löschen? Alle Kommentare darauf werden ebenfalls entfernt.',
 
   // PlacementHint — "Tap" on a touchscreen, "Click" with a mouse
   'placement.tap_name': 'Tippe dorthin, wo der Name stehen soll',

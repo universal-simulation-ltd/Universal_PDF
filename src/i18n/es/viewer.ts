@@ -155,6 +155,16 @@ const viewer: Messages['viewer'] = {
   'nav.apply_changes': 'Aplicar cambios',
   'nav.delete_yes': 'Eliminar',
   'nav.delete_dont_ask': 'No volver a preguntar',
+  'nav.select': 'Seleccionar',
+  'nav.select_page': 'Seleccionar la página {page}',
+  'nav.select_all': 'Todas',
+  'nav.select_none': 'Ninguna',
+  'nav.save_one': 'Guardar en un solo PDF',
+  'nav.save_each': 'Guardar un PDF por página',
+  'nav.saving_pages': 'Guardando…',
+  'nav.save_failed': 'No se han podido guardar esas páginas',
+  'nav.delete_many_one': '¿Eliminar {count} página? También se quitarán sus anotaciones.',
+  'nav.delete_many_other': '¿Eliminar {count} páginas? También se quitarán sus anotaciones.',
 
   // PlacementHint — "Tap" on a touchscreen, "Click" with a mouse
   'placement.tap_name': 'Toca donde debe ir el nombre',
