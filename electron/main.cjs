@@ -7,7 +7,8 @@ const previewPane = require('./previewPane.cjs')
 const libreOffice = require('./libreOffice.cjs')
 const downloads = require('./downloads.cjs')
 const strings = require('./strings.cjs')
-const { installBrowserSignIn, installHubHandoff } = require('@unisim/sdk/electron')
+const titleBar = require('./titleBar.cjs')
+const { installBrowserSignIn, installHubHandoff, installUpdateCheck, rememberWindow, windowBounds } = require('@unisim/sdk/electron')
 
 // Set by `npm run electron:dev` to load the live Vite dev server. When unset
 // (the packaged app), we load the built bundle from disk over `file://`.
@@ -238,21 +239,25 @@ function openFromOs(filePaths) {
 }
 
 function createWindow({ launching = false } = {}) {
-  // Fill the display's full working height (screen minus taskbar) on launch —
-  // PDFs are portrait documents, so vertical space is what matters. Width
-  // stays at the comfortable 1280 default (clamped to the work area on small
-  // screens). y pins the window to the top of the work area so the full
-  // height is actually visible.
+  // The window opens where it was last, at the size it was. A first run fills
+  // the display's working height (screen minus taskbar), since PDFs are
+  // portrait documents, at a comfortable 1280 wide (less on a small screen).
+  const min = { width: 640, height: 480 }
   const { workArea } = screen.getPrimaryDisplay()
-  const width = Math.min(1280, workArea.width)
+  let bounds = windowBounds({ width: Math.min(1280, workArea.width), height: workArea.height }, min)
   // A second window steps along from the one in front, so it does not land
   // exactly on top of it — a new window in precisely the old one's place looks
   // like the old one's document was replaced.
   const front = [BrowserWindow.getFocusedWindow()].find(isLive) || [...windows.keys()].filter(isLive).pop()
-  let x
   if (front) {
-    x = front.getBounds().x + 32
-    if (x + width > workArea.x + workArea.width) x = workArea.x
+    const at = front.getNormalBounds()
+    const area = screen.getDisplayMatching(at).workArea
+    bounds = {
+      width: at.width,
+      height: at.height,
+      x: at.x + 32 + at.width > area.x + area.width ? area.x : at.x + 32,
+      y: at.y + 32 + at.height > area.y + area.height ? area.y : at.y + 32,
+    }
   }
   // Launched by double-clicking a PDF? The renderer needs to know at its FIRST
   // paint, because the file itself cannot arrive until the bundle has loaded.
@@ -260,14 +265,12 @@ function createWindow({ launching = false } = {}) {
   // later when the document lands — the front door flashing past on the way to
   // a document the user already chose.
   const win = new BrowserWindow({
-    width,
-    height: workArea.height,
-    ...(x !== undefined ? { x } : {}),
-    y: workArea.y,
-    minWidth: 640,
-    minHeight: 480,
+    ...bounds,
+    minWidth: min.width,
+    minHeight: min.height,
     title: WINDOW_TITLE,
-    backgroundColor: '#f8fafc',
+    // In the colour of the app's top bar (electron/titleBar.cjs).
+    ...titleBar.options(),
     autoHideMenuBar: true,
     // Hold the window back until there is something to look at, rather than
     // showing an empty frame while the bundle boots.
@@ -283,6 +286,8 @@ function createWindow({ launching = false } = {}) {
   // A loaded page's <title> replaces the window title unless this is stopped,
   // so `title` above would last only until the bundle finished loading.
   win.on('page-title-updated', (event) => event.preventDefault())
+  rememberWindow(win)
+  titleBar.watch(win)
 
   const state = {
     loaded: false,
@@ -571,6 +576,11 @@ if (!gotLock) {
 
   app.whenReady().then(() => {
     installAppMenu()
+    titleBar.install()
+    // Says so when a newer version is out (<UpdateNotice /> in the page) and
+    // opens its installer when asked. Nothing downloads or installs by itself,
+    // and nothing about the person or the computer is sent.
+    installUpdateCheck({ folder: 'universal-pdf' })
     // Hub pages (profile, account settings) open in a window this app owns,
     // signed in as the current user. Without it every hub link lands in the
     // system browser as a stranger — the desktop app's session lives here and

@@ -143,7 +143,7 @@ interface PdfState {
   compareOpen: boolean
   // The "Add QR code" generator (toolbar, next to the image button).
   qrOpen: boolean
-  // Actions ▸ Advanced ▸ Knowledge base, with a document open. Here and not
+  // Tune this app ▸ Knowledge base, with a document open. Here and not
   // in the menu, because the menu unmounts as it closes. See ToolbarUserProfile.
   knowledgeBaseOpen: boolean
   setKnowledgeBaseOpen: (open: boolean) => void

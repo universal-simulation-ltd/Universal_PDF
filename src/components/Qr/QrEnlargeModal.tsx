@@ -65,7 +65,7 @@ export default function QrEnlargeModal({
         // ⚠️ `top` clears the notch: this overlay is positioned against the
         // VIEWPORT, so it escapes the app root's safe-area padding and a flat
         // top-4 put the only way out under the Dynamic Island.
-        className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-xl leading-none text-white hover:bg-white/25"
+        className="absolute right-4 top-[max(1rem,env(safe-area-inset-top),calc(var(--title-bar,0px)+0.5rem))] flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-xl leading-none text-white hover:bg-white/25"
       >
         ×
       </button>

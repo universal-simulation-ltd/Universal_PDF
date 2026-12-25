@@ -13,15 +13,21 @@ export function watchNotices(page) {
     if (window.__noticesWatched) return
     window.__noticesWatched = true
     const seen = new WeakSet()
-    new MutationObserver(() => {
+    const look = () => {
       for (const el of document.querySelectorAll('[data-notice]')) {
         if (seen.has(el)) continue
         seen.add(el)
         console.log('[notice] ' + el.querySelector('p')?.textContent)
       }
-    }).observe(document, { childList: true, subtree: true })
+    }
+    new MutationObserver(look).observe(document, { childList: true, subtree: true })
+    look()
   }
   void page.addInitScript(start).catch(() => {})
-  void page.evaluate(start).catch(() => {})
+  // A desktop window is handed over before it has loaded the app, so this
+  // starts again on every page it loads.
+  const begin = () => void page.evaluate(start).catch(() => {})
+  page.on('domcontentloaded', begin)
+  begin()
   return said
 }

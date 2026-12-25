@@ -100,6 +100,12 @@ declare global {
           error?: string
         }>
       }
+      /** The strip the page draws as the window's title bar (electron/titleBar.cjs). */
+      titleBar: {
+        /** `#rrggbb`, the colour of the bar under the strip. */
+        setColour(colour: string): void
+        onFullScreen(cb: (full: boolean) => void): () => void
+      }
       /**
        * Convert a Word / OpenDocument file with the user's OWN LibreOffice,
        * when the machine happens to have it — a faithful copy of the original

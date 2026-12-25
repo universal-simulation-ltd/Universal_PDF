@@ -48,6 +48,9 @@ contextBridge.exposeInMainWorld('unisimDesktop', {
   clearHub: () => ipcRenderer.invoke('unisim:clear-hub'),
   signInWithBrowser: (opts) => ipcRenderer.invoke('unisim:browser-sign-in', opts),
   cancelSignInWithBrowser: () => ipcRenderer.invoke('unisim:browser-sign-in-cancel'),
+  // "A newer version is out" and its Download button (SDK 0.324.0).
+  checkForUpdate: () => ipcRenderer.invoke('unisim:update-check'),
+  downloadUpdate: () => ipcRenderer.invoke('unisim:update-download'),
   // One sign-in for every UNI·SIM desktop app on this computer (SDK 0.232.0):
   // signed in to another suite app here, this one signs itself in on start,
   // with a session of its own; "Sign out of every UNI·SIM app on this
@@ -95,6 +98,12 @@ contextBridge.exposeInMainWorld('desktop', {
   // there is one, and builds a new window otherwise — it cannot see which a
   // window is from outside.
   setDocumentOpen: (open) => ipcRenderer.send('document:set-open', !!open),
+  // The strip the page draws as the window's title bar: its colour, and
+  // whether the window is in full screen (no strip then).
+  titleBar: {
+    setColour: (colour) => ipcRenderer.send('title-bar:colour', String(colour)),
+    onFullScreen: channel('title-bar:full-screen'),
+  },
   // The suite language, for the Save dialogs the main process draws itself.
   setLanguage: (lang) => ipcRenderer.send('language:set', String(lang)),
   // Unsaved-changes guard. `set` keeps the main process told whether closing

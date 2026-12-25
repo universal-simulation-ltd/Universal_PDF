@@ -12,6 +12,7 @@ import MainSignatureSync from './components/Signature/MainSignatureSync'
 import SignatureImport from './components/Signature/SignatureImport'
 import LandingPage from './components/Landing/LandingPage'
 import ProductLogo from './components/Header/ProductLogo'
+import DesktopTitleBar from './components/Header/DesktopTitleBar'
 import ToolbarUserProfile from './components/Header/ToolbarUserProfile'
 import FileMenu from './components/Toolbar/FileMenu'
 import HostedStoreDialog from './components/HostedStoreDialog'
@@ -20,7 +21,7 @@ import SignatureVaultRow from './components/Signature/SignatureVaultRow'
 import MobileWelcomeToast from './components/Onboarding/MobileWelcomeToast'
 import UnsavedChangesDialog from './components/Exit/UnsavedChangesDialog'
 import LockedFilePrompt from './components/Lock/LockedFilePrompt'
-import { UniversalAppsNavBar, UniversalBar, ChangelogMenu, DropAnywhere, useFileDrop, useReceivedFiles, useUserPrefs } from '@unisim/sdk'
+import { UniversalAppsNavBar, UniversalBar, ChangelogMenu, DropAnywhere, useFileDrop, UpdateNotice, useReceivedFiles, useUserPrefs } from '@unisim/sdk'
 import { ABOUT_APP } from './lib/aboutApp'
 import { clearDismissedPrompts } from './lib/resetDefaults'
 import { openReceivedFiles } from './lib/receivedFiles'
@@ -532,6 +533,9 @@ export default function App() {
     // that bar is shared by every Universal App, and the padding belongs to
     // whichever of them is wrapped for a phone — currently only this one.
     <div className="flex flex-col h-full bg-slate-100 pdf-desk">
+      {window.desktop && (
+        <DesktopTitleBar overDocument={!showLanding} theme={theme} title={doc && !hasTabs ? fileName : null} />
+      )}
       {/* ⚠️ THE NOTCH SPACER IS DARK ON PURPOSE, and the reason is the system
           clock rather than taste. Android and iOS draw the status bar's own
           clock/signal/battery glyphs over whatever the app paints up there,
@@ -575,7 +579,7 @@ export default function App() {
         // bottom of the return), and nothing that must sit above the bar may
         // drop below z-50. Measured at 390x844 against the built app: a probe
         // box at z-40 is painted over by the bar, z-50 and above are not.
-        <div className="relative z-50">
+        <div className="relative z-50" data-start-bar>
           <UniversalAppsNavBar
             product="pdf"
             productLogo={<ProductLogo />}
@@ -584,7 +588,7 @@ export default function App() {
             // About + Reset to defaults sit at the foot of Tune this app
             // (SDK 0.161.0) — the same pair ToolbarUserProfile passes.
             about={ABOUT_APP}
-            // Actions ▸ Advanced ▸ Knowledge base (SDK 0.163.0): this app's own
+            // Tune this app ▸ Knowledge base (SDK 0.308.0): this app's own
             // articles, bundled from ./knowledge so they read offline.
             knowledgeBase={KNOWLEDGE_BASE}
             onResetDefaults={() => { clearDismissedPrompts(); useToolPrefs.getState().reset(); void resetPrefs() }}
@@ -612,10 +616,11 @@ export default function App() {
             // not find it (5.1.1(v), 1.0.4, 2026-09-25). The toolbar's
             // <UserProfile /> is the one that turns the SDK row off now.
           />
-          {/* The SDK's <UpdateNotice /> ("new version — reload") used to sit
-              here. Off for now with the other top banners (James,
-              2026-08-27): no banner invites a reload; the PWA still updates
-              itself on the next natural reload. */}
+          {/* The desktop app says when a newer version is out, with a Download
+              button and a ✕ (James, 2026-12-22). Not on the website, where the
+              same component invites a reload: off since 2026-08-27, and the PWA
+              updates itself on the next natural reload. */}
+          {window.desktop && <UpdateNotice style={{ margin: '12px 16px 0' }} />}
         </div>
       )}
       {/* The full navbar is landing-page only. While a doc is open we keep just
@@ -630,7 +635,7 @@ export default function App() {
           in it. The landing page keeps the light treatment, because what is
           under the bar there is a light page. */}
       {(doc || launching || hasTabs) && (
-        <div className="bg-slate-900">
+        <div className="bg-slate-900" data-document-bar>
           <UniversalBar />
         </div>
       )}
