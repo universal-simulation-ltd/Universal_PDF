@@ -127,6 +127,7 @@
     "test:redact-circle": "node e2e/redact-circle.e2e.mjs",
     "test:redact-shape": "node e2e/redact-shape.e2e.mjs",
     "test:sigfield-extras": "node e2e/sigfield-extras.e2e.mjs",
+    "test:highlight-saves": "node e2e/highlight-saves.e2e.mjs",
     "test:draw-tools": "node e2e/draw-tools.e2e.mjs",
     "test:sticky-note": "node e2e/sticky-note.e2e.mjs",
     "test:note-fold": "node e2e/note-fold.e2e.mjs",

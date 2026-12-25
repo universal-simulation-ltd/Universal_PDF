@@ -83,6 +83,7 @@ const skipWhy = (name, browser) => {
 export const CORE = [
   // open → annotate → export (each opens a PDF through the app's own picker)
   'draw-tools',
+  'highlight-saves',
   'flatten-export',
   'export-variants',
   'scrub-export',

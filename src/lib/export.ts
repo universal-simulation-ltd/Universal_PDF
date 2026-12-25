@@ -3,6 +3,7 @@ import {
   PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList,
   PDFAcroSignature, PDFRef, PDFNumber,
   pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawRectangle,
+  setGraphicsState, setStrokingRgbColor, setLineWidth, setLineCap, setLineJoin, LineJoinStyle, moveTo, lineTo, stroke, drawObject,
   type PDFFont, type PDFImage, type PDFPage, type PDFAcroField, type PDFForm
 } from 'pdf-lib'
 import type { AttestedSignature } from './phoneAttest'
@@ -591,17 +592,49 @@ async function drawAnnotations(
             break
           }
           case 'draw': {
+            // ⚠️ A see-through stroke is drawn solid inside a GROUP, and the
+            // group is what is see-through. Nothing less will do: a line per
+            // segment (as it once was) overlaps itself at every joint, which at
+            // a highlighter's 40% added up to solid colour over the words, and
+            // even as one path, Apple's PDF engine (Preview, Safari) strokes a
+            // long one in several pieces that overlap the same way.
             const pts = smoothPolyline(a.points, 0.4, 12)
-            for (let i = 0; i < pts.length - 2; i += 2) {
-              page.drawLine({
-                start: { x: sx(pts[i]), y: toY(pts[i + 1]) },
-                end: { x: sx(pts[i + 2]), y: toY(pts[i + 3]) },
-                thickness: sw(a.strokeWidth),
-                color: hexToPdfRgb(a.color),
-                opacity: a.opacity,
-                lineCap: LineCapStyle.Round
-              })
+            const { red, green, blue } = hexToPdfRgb(a.color)
+            const width = sw(a.strokeWidth)
+            const xs: number[] = []
+            const ys: number[] = []
+            for (let i = 0; i < pts.length - 1; i += 2) {
+              xs.push(sx(pts[i]))
+              ys.push(toY(pts[i + 1]))
             }
+            const path = [
+              setStrokingRgbColor(red, green, blue),
+              setLineWidth(width),
+              setLineCap(LineCapStyle.Round),
+              setLineJoin(LineJoinStyle.Round),
+              moveTo(xs[0], ys[0]),
+              ...xs.slice(1).map((x, i) => lineTo(x, ys[i + 1])),
+              stroke()
+            ]
+            const alpha = a.opacity ?? 1
+            if (alpha >= 1) {
+              page.pushOperators(pushGraphicsState(), ...path, popGraphicsState())
+              break
+            }
+            const [left, bottom] = [xs, ys].map((v) => v.reduce((m, n) => Math.min(m, n)) - width)
+            const [right, top] = [xs, ys].map((v) => v.reduce((m, n) => Math.max(m, n)) + width)
+            const group = pdf.context.register(
+              pdf.context.formXObject(path, {
+                BBox: [left, bottom, right, top],
+                Group: { Type: 'Group', S: 'Transparency' }
+              })
+            )
+            page.pushOperators(
+              pushGraphicsState(),
+              setGraphicsState(page.node.newExtGState('Mark', pdf.context.obj({ Type: 'ExtGState', ca: alpha, CA: alpha }))),
+              drawObject(page.node.newXObject('Mark', group)),
+              popGraphicsState()
+            )
             break
           }
           case 'tick': {
