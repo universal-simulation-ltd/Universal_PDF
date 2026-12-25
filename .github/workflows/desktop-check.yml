@@ -67,10 +67,19 @@ jobs:
             > .env.local
           mkdir -p shots older
 
+      # The runner's 1024x768 has no room for a second window beside the first.
+      - name: A screen people have
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+
+      # The server is stopped after it: watching the folder, it keeps Windows
+      # from renaming the build.
       - name: The window (Windows)
         if: runner.os == 'Windows'
         run: |
-          npx vite --port 5174 --strictPort > vite.log 2>&1 &
+          node node_modules/vite/bin/vite.js --port 5174 --strictPort > vite.log 2>&1 &
+          trap "kill $!" EXIT
           for i in $(seq 60); do curl -sf "$E2E_BASE_URL" > /dev/null && break; sleep 1; done
           SHOT="$PWD/shots" node e2e/window-desktop.e2e.mjs
 
@@ -78,7 +87,8 @@ jobs:
       - name: The window (Linux)
         if: runner.os == 'Linux'
         run: |
-          npx vite --port 5174 --strictPort > vite.log 2>&1 &
+          node node_modules/vite/bin/vite.js --port 5174 --strictPort > vite.log 2>&1 &
+          trap "kill $!" EXIT
           for i in $(seq 60); do curl -sf "$E2E_BASE_URL" > /dev/null && break; sleep 1; done
           SHOT="$PWD/shots" ELECTRON_DISABLE_SANDBOX=1 xvfb-run -a -s "-screen 0 1600x1000x24" node e2e/window-desktop.e2e.mjs
 

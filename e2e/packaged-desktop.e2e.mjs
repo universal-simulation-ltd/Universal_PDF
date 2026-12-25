@@ -124,7 +124,7 @@ if (OLD_BIN) {
   await page.mouse.down()
   for (const [x, y] of [[120, 40], [180, 110], [240, 50], [300, 100]]) await page.mouse.move(pad.x + x, pad.y + y, { steps: 5 })
   await page.mouse.up()
-  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await page.locator('button.u-btn', { hasText: /^Save$/ }).click()
   await page.waitForTimeout(800)
   await page.keyboard.press('Escape')
   const stay = await openTune(page)
