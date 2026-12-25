@@ -1,0 +1,129 @@
+# The desktop app on Windows and Linux, before a release: run it by hand on the
+# commit that is about to be tagged (Actions, "desktop check", Run workflow), or
+# push to a `desktop-check/…` branch.
+#
+#   window    the real app's window: title bar, size and place, the notice of a
+#             newer version (e2e/window-desktop.e2e.mjs)
+#   packaged  the installer itself, put over an older release with a file, a
+#             signature and a setting in it, then Black out through the app and
+#             a read of the saved file (e2e/packaged-desktop.e2e.mjs)
+#
+# It builds nothing for anyone to download: that is release.yml, on a tag.
+
+name: desktop check
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Older release to update from'
+        default: 'v1.0.19'
+  push:
+    branches: ['desktop-check/**']
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT_VERSION: '1.62.1'
+  E2E_BASE_URL: 'http://localhost:5174/'
+  FROM: ${{ inputs.from || 'v1.0.19' }}
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Playwright and Electron
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          node node_modules/electron/install.js
+
+      # The app refuses to start without a Supabase URL and key; nothing here
+      # signs in, so placeholders in the right shape will do.
+      - name: Placeholder build configuration
+        run: |
+          printf '%s\n' \
+            'VITE_PLATFORM_SUPABASE_URL=https://ci-placeholder.supabase.co' \
+            'VITE_PLATFORM_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiI.eyJyb2xlIjoiYW5vbiJ9.c2lnbmF0dXJl' \
+            > .env.local
+          mkdir -p shots older
+
+      - name: The window (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          npx vite --port 5174 --strictPort > vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf "$E2E_BASE_URL" > /dev/null && break; sleep 1; done
+          SHOT="$PWD/shots" node e2e/window-desktop.e2e.mjs
+
+      # Ubuntu does not let an app outside a package make its own sandbox.
+      - name: The window (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          npx vite --port 5174 --strictPort > vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf "$E2E_BASE_URL" > /dev/null && break; sleep 1; done
+          SHOT="$PWD/shots" ELECTRON_DISABLE_SANDBOX=1 xvfb-run -a -s "-screen 0 1600x1000x24" node e2e/window-desktop.e2e.mjs
+
+      - name: Build the installer
+        if: always()
+        run: npm run ${{ runner.os == 'Windows' && 'dist:win' || 'dist:linux' }} -- --publish never
+
+      - name: The installed app, over the older release (Windows)
+        if: always() && runner.os == 'Windows'
+        run: |
+          gh release download "$FROM" -p 'Universal-PDF-Setup-*.exe' -D older
+          VERSION=$(node -p "require('./package.json').version")
+          install() { powershell -NoProfile -Command "Start-Process -Wait -FilePath '$(cygpath -w "$1")' -ArgumentList '/S','/currentuser'"; }
+          install older/*.exe
+          BIN=$(find "$(cygpath "$LOCALAPPDATA")/Programs" -name 'Universal PDF.exe' | head -1)
+          test -n "$BIN"
+          export OLD_BIN="$(cygpath -w "$BIN")" APP_BIN="$(cygpath -w "$BIN")" SHOT="$(cygpath -w "$PWD/shots")"
+          export UPDATE_CMD="powershell -NoProfile -Command \"Start-Process -Wait -FilePath 'release\\Universal-PDF-Setup-$VERSION.exe' -ArgumentList '/S','/currentuser'\""
+          node e2e/packaged-desktop.e2e.mjs | tee packaged.log
+          grep -q "^Version $VERSION" packaged.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: The installed app, over the older release (Linux)
+        if: always() && runner.os == 'Linux'
+        run: |
+          gh release download "$FROM" -p '*linux-amd64.deb' -D older
+          VERSION=$(node -p "require('./package.json').version")
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ./older/*.deb
+          BIN=$(dpkg -L universal-pdf | grep -E '/universal-pdf$' | while read -r f; do [ -f "$f" ] && [ -x "$f" ] && echo "$f"; done | head -1)
+          test -n "$BIN"
+          export OLD_BIN="$BIN" APP_BIN="$BIN" SHOT="$PWD/shots" UPDATE_CMD="sudo apt-get install -y -qq ./release/Universal-PDF-$VERSION-linux-amd64.deb"
+          xvfb-run -a -s "-screen 0 1600x1000x24" node e2e/packaged-desktop.e2e.mjs | tee packaged.log
+          grep -q "^Version $VERSION" packaged.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-check-${{ matrix.os }}
+          path: |
+            shots/
+            vite.log
+            packaged.log
+          retention-days: 14

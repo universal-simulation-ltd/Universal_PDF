@@ -34,20 +34,22 @@ if ([major, minor, patch].some((n) => !Number.isInteger(n))) {
   process.exit(1)
 }
 const build = major * 10000 + minor * 100 + patch
+// Store versions are two-part, as in android/app/build.gradle: 1.2.0 is shown as 1.2.
+const shown = patch === 0 ? `${major}.${minor}` : version
 
 const before = readFileSync(PBXPROJ, 'utf8')
 const after = before
-  .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${version};`)
+  .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${shown};`)
   .replace(/CURRENT_PROJECT_VERSION = [^;]+;/g, `CURRENT_PROJECT_VERSION = ${build};`)
 
 if (after === before) {
-  console.log(`iOS project already at ${version} (build ${build}).`)
+  console.log(`iOS project already at ${shown} (build ${build}).`)
   process.exit(0)
 }
 if (process.argv.includes('--check')) {
   console.error(`iOS project is out of date — run: node scripts/sync-ios-version.mjs`)
-  console.error(`Expected MARKETING_VERSION ${version}, CURRENT_PROJECT_VERSION ${build}.`)
+  console.error(`Expected MARKETING_VERSION ${shown}, CURRENT_PROJECT_VERSION ${build}.`)
   process.exit(1)
 }
 writeFileSync(PBXPROJ, after)
-console.log(`iOS project stamped: MARKETING_VERSION ${version}, CURRENT_PROJECT_VERSION ${build}.`)
+console.log(`iOS project stamped: MARKETING_VERSION ${shown}, CURRENT_PROJECT_VERSION ${build}.`)

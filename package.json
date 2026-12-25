@@ -1,6 +1,6 @@
 {
   "name": "universal-pdf",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
@@ -32,6 +32,7 @@
     "test:tabs": "node e2e/tabs.e2e.mjs",
     "test:tabs:desktop": "node e2e/tabs-desktop.e2e.mjs",
     "test:window:desktop": "node e2e/window-desktop.e2e.mjs",
+    "test:packaged:desktop": "node e2e/packaged-desktop.e2e.mjs",
     "test:save-folder:desktop": "node e2e/save-folder-desktop.e2e.mjs",
     "test:download-staging:desktop": "node e2e/download-staging.e2e.mjs",
     "test:handoff": "node e2e/hub-handoff.e2e.mjs",

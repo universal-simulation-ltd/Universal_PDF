@@ -154,3 +154,30 @@ export async function pageObjects(bytes) {
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false })
   return [...pdf.context.enumerateIndirectObjects()].filter(([, o]) => o instanceof PDFDict && o.lookup(N('Type')) === N('Page')).length
 }
+
+/** Two pages; the first leads to the second (`XVSECRET`) one way only. */
+export async function linkedPages(how) {
+  const pdf = await PDFDocument.create()
+  const { context, catalog } = pdf
+  const [one, two] = ['KEEPONE', 'XVSECRET'].map((words) => {
+    const page = pdf.addPage([595, 842])
+    page.drawText(words, { x: 60, y: 700, size: 24 })
+    return page
+  })
+  const link = (extra) => one.node.addAnnot(context.register(context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [60, 600, 200, 620], ...extra })))
+  if (how === 'Dest') link({ Dest: [two.ref, 'Fit'] })
+  if (how === 'GoTo') link({ A: { S: 'GoTo', D: [two.ref, 'Fit'] } })
+  if (how === 'named destination') {
+    link({ Dest: PDFString.of('XVPLACE') })
+    catalog.set(N('Names'), context.obj({ Dests: { Names: [PDFString.of('XVPLACE'), [two.ref, 'Fit']] } }))
+  }
+  if (how === 'outline') {
+    const outline = context.nextRef()
+    const item = context.register(context.obj({ Title: PDFHexString.fromText('XVTITLE'), Parent: outline, Dest: [two.ref, 'Fit'] }))
+    context.assign(outline, context.obj({ Type: 'Outlines', First: item, Last: item, Count: 1 }))
+    catalog.set(N('Outlines'), outline)
+  }
+  return pdf.save()
+}
+export const LINKED = ['Dest', 'GoTo', 'named destination', 'outline']
+export const LINKED_SECRETS = ['XVSECRET', 'XVPLACE', 'XVTITLE']
