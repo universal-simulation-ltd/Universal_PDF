@@ -8,6 +8,7 @@
 
 import { renderQrCanvas, type QrDesign } from '@unisim/qr'
 import { getT } from '../../i18n'
+import { qrText } from './qrPayload.ts'
 
 /** The size a QR is rendered at when it goes onto a page. Generous on purpose:
  *  placed at the default ~200pt it works out around 360 dpi, so the code still
@@ -72,6 +73,6 @@ export async function imageUrlToDataUrl(src: string, max = 512): Promise<string>
  */
 export async function renderQrPng(design: QrDesign, size = PLACEMENT_SIZE): Promise<string> {
   if (!design.data.trim()) throw new Error(getT()('lib.qr_no_data'))
-  const canvas = await renderQrCanvas(design, size)
+  const canvas = await renderQrCanvas({ ...design, data: qrText(design.data) }, size)
   return canvas.toDataURL('image/png')
 }
