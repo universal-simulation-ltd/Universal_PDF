@@ -5,10 +5,12 @@
 #   webkit, firefox the core flows (open → annotate → export, redact, sign,
 #                   lock). WebKit is the iPhone app's engine, so these are the
 #                   flows that must work there; Firefox costs one more job.
+#   desktop         the desktop window spec, in the real Electron app on a
+#                   virtual display
 #
 # What is left out, and why, is SKIP (and SKIP_WHERE, per engine or OS) at the
 # top of e2e/run-all.mjs —
-# the Electron specs, the two that need a production or extension build, and
+# the other Electron specs, the two that need a production or extension build, and
 # the specs that are broken on main today. A spec that fails, then passes on
 # its one retry, is reported as FLAKY and does not turn the run red.
 #
@@ -70,8 +72,13 @@ jobs:
             specs: '--core'
           - browser: firefox
             specs: '--core'
+          - browser: desktop
+            specs: 'window-desktop'
     env:
-      E2E_BROWSER: ${{ matrix.browser }}
+      E2E_BROWSER: ${{ matrix.browser == 'desktop' && 'chromium' || matrix.browser }}
+      # In a container Electron can't set up its own sandbox, which is not what
+      # the desktop spec is about.
+      ELECTRON_DISABLE_SANDBOX: '1'
     defaults:
       run:
         shell: bash
@@ -87,6 +94,10 @@ jobs:
 
       - name: Playwright ${{ env.PLAYWRIGHT_VERSION }}
         run: npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+
+      - name: Electron
+        if: matrix.browser == 'desktop'
+        run: env -u ELECTRON_SKIP_BINARY_DOWNLOAD node node_modules/electron/install.js
 
       # The app refuses to start without a Supabase URL and key. Placeholders
       # in the right shape let it start; nothing in these specs signs in, and
@@ -115,7 +126,7 @@ jobs:
           ' || { cat vite.log; exit 1; }
 
       - name: Run the specs
-        run: node e2e/run-all.mjs --jobs 3 ${{ matrix.specs }}
+        run: ${{ matrix.browser == 'desktop' && 'xvfb-run -a -s "-screen 0 1600x1000x24"' || '' }} node e2e/run-all.mjs --jobs 3 ${{ matrix.specs }}
 
       - name: Keep the logs of a failed run
         if: failure()

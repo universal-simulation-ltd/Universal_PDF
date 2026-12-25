@@ -45,6 +45,9 @@ export const SKIP = {
   'os-open-desktop': 'Electron desktop spec (needs a desktop build and a display)',
   'save-folder-desktop': 'Electron desktop spec (needs a desktop build and a display)',
   'tabs-desktop': 'Electron desktop spec (needs a desktop build and a display)',
+  // This one does run on every push, in a job of its own that has Electron and
+  // a display (`desktop` in .github/workflows/e2e.yml).
+  'window-desktop': 'Electron desktop spec (the e2e (desktop) job runs it)',
   'download-staging': 'Electron desktop spec (npm run test:download-staging:desktop)',
   'hub-handoff': 'launches the Electron app for its desktop half (no display on a CI runner)',
   // Added with the desktop's browser sign-in (757e167) but never listed here,
