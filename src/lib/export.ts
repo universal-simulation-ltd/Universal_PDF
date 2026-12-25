@@ -14,6 +14,7 @@ import { LINE_HEIGHT, NOTE_FOLDED_SIZE, layoutText, noteLayout, notePaper, textB
 import { runUnderlined } from './textRuns'
 import { openPdf, type PDFDocumentProxy } from './pdfjs'
 import { redactFillHex } from './redactGate'
+import { rebuildRedacted } from './pdfRedacted'
 import { safeLinkUrl } from './links'
 import { downloadPdfBytes } from './download'
 import { getT } from '../i18n'
@@ -1213,8 +1214,7 @@ export async function buildAnnotatedPdfBytes(
   await drawAnnotations(sourcePdf, under, scale, links)
 
   // If any page needs redaction, rebuild the document so redacted pages
-  // become flat raster images (no original text/forms survive in the
-  // content stream). Pages without redacts are copied across unchanged.
+  // become flat raster images, with nothing of the original left in the file.
   let pdf: PDFDocument
   if (redactsByPage.size > 0) {
     const flatBytes = await sourcePdf.save()
@@ -1224,65 +1224,56 @@ export async function buildAnnotatedPdfBytes(
     // safe (lib/pdfjs.ts). Left alive, it kept a whole copy of the document in
     // the worker for every export until the tab closed.
     const pdfjsDoc = await openPdf(flatBytes.slice()).promise
-    const out = await PDFDocument.create()
+    // The rest of the document, and what may stay of it: lib/pdfRedacted.ts.
     try {
-      for (let i = 0; i < sourcePdf.getPageCount(); i++) {
-        const redacts = redactsByPage.get(i)
-        if (redacts) {
-          const { jpeg, width, height } = await rasterizePage(pdfjsDoc, i, 2, 0.92, (ctx, k) => {
-            // The block only — never the editor's "This will be redacted on
-            // export" hint, which is drawn by the annotation layer and has no
-            // counterpart here.
-            for (const r of redacts) {
-              ctx.fillStyle = redactFillHex(r.fill)
-              const x = (r.x / scale) * k
-              const y = (r.y / scale) * k
-              const w = (r.width / scale) * k
-              const h = (r.height / scale) * k
-              if (r.shape === 'stroke' && r.points && r.points.length >= 2) {
-                // Only the freehand stroke, as on screen (the phone's Black
-                // out). The page is rasterised whole either way.
-                ctx.strokeStyle = ctx.fillStyle
-                ctx.lineWidth = ((r.strokeWidth ?? 1) / scale) * k
-                ctx.lineCap = 'round'
-                ctx.lineJoin = 'round'
-                ctx.beginPath()
-                for (let j = 0; j + 1 < r.points.length; j += 2) {
-                  const px = x + r.points[j] * w
-                  const py = y + r.points[j + 1] * h
-                  if (j === 0) ctx.moveTo(px, py)
-                  else ctx.lineTo(px, py)
-                }
-                if (r.points.length === 2) ctx.lineTo(x + r.points[0] * w + 0.01, y + r.points[1] * h)
-                ctx.stroke()
-              } else if (r.shape === 'ellipse') {
-                // Only the inside of the circle, as on screen. The whole page
-                // is rasterised regardless, so nothing outside it survives as
-                // text either — it just stays visible.
-                ctx.beginPath()
-                ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2)
-                ctx.fill()
-              } else {
-                ctx.fillRect(x, y, w, h)
+      pdf = await rebuildRedacted(flatBytes, new Set(redactsByPage.keys()), (i) =>
+        // ⚠️ Sized to the page AS SEEN — rotation and crop already applied by
+        // the render — and given no /Rotate of its own. Sizing it from the
+        // MediaBox (as this did) squashed a rotated page's picture into
+        // portrait and stretched a cropped one over the uncropped area.
+        rasterizePage(pdfjsDoc, i, 2, 0.92, (ctx, k) => {
+          const redacts = redactsByPage.get(i) ?? []
+          // The block only — never the editor's "This will be redacted on
+          // export" hint, which is drawn by the annotation layer and has no
+          // counterpart here.
+          for (const r of redacts) {
+            ctx.fillStyle = redactFillHex(r.fill)
+            const x = (r.x / scale) * k
+            const y = (r.y / scale) * k
+            const w = (r.width / scale) * k
+            const h = (r.height / scale) * k
+            if (r.shape === 'stroke' && r.points && r.points.length >= 2) {
+              // Only the freehand stroke, as on screen (the phone's Black
+              // out). The page is rasterised whole either way.
+              ctx.strokeStyle = ctx.fillStyle
+              ctx.lineWidth = ((r.strokeWidth ?? 1) / scale) * k
+              ctx.lineCap = 'round'
+              ctx.lineJoin = 'round'
+              ctx.beginPath()
+              for (let j = 0; j + 1 < r.points.length; j += 2) {
+                const px = x + r.points[j] * w
+                const py = y + r.points[j + 1] * h
+                if (j === 0) ctx.moveTo(px, py)
+                else ctx.lineTo(px, py)
               }
+              if (r.points.length === 2) ctx.lineTo(x + r.points[0] * w + 0.01, y + r.points[1] * h)
+              ctx.stroke()
+            } else if (r.shape === 'ellipse') {
+              // Only the inside of the circle, as on screen. The whole page
+              // is rasterised regardless, so nothing outside it survives as
+              // text either — it just stays visible.
+              ctx.beginPath()
+              ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2)
+              ctx.fill()
+            } else {
+              ctx.fillRect(x, y, w, h)
             }
-          })
-          // ⚠️ Sized to the page AS SEEN — rotation and crop already applied
-          // by the render — and given no /Rotate of its own. Sizing it from
-          // the MediaBox (as this did) squashed a rotated page's picture into
-          // portrait and stretched a cropped one over the uncropped area.
-          const img = await out.embedJpg(jpeg)
-          const newPage = out.addPage([width, height])
-          newPage.drawImage(img, { x: 0, y: 0, width, height })
-        } else {
-          const [copied] = await out.copyPages(sourcePdf, [i])
-          out.addPage(copied)
-        }
-      }
+          }
+        })
+      )
     } finally {
       void pdfjsDoc.destroy()
     }
-    pdf = out
     await drawAnnotations(pdf, over, scale, links)
   } else {
     pdf = sourcePdf

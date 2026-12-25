@@ -58,6 +58,8 @@
     "test:text-link-entry": "node e2e/text-link-entry.e2e.mjs",
     "test:lock": "node e2e/lock-pdf.e2e.mjs",
     "test:preview": "node e2e/export-preview.e2e.mjs",
+    "test:redact-removes": "node e2e/redact-removes.e2e.mjs",
+    "test:redacted": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/pdfRedacted.test.mjs",
     "test:redact-hint": "node e2e/redact-hint-follow.e2e.mjs",
     "test:word-dblclick": "node e2e/word-dblclick.e2e.mjs",
     "test:link-click": "node e2e/link-click.e2e.mjs",

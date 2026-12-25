@@ -1,4 +1,4 @@
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, PDFObjectCopier, PDFPage, type PDFPageLeaf } from 'pdf-lib'
 import { isHeicFile } from './heicSniff'
 import { uprightJpeg } from './jpegOrientation'
 import { openPdf, type PDFDocumentProxy } from './pdfjs'
@@ -19,8 +19,13 @@ export async function mergePdfs(sources: ArrayBuffer[]): Promise<Uint8Array> {
   const out = await PDFDocument.create()
   for (const bytes of sources) {
     const src = await PDFDocument.load(bytes)
-    const copied = await out.copyPages(src, src.getPageIndices())
-    for (const page of copied) out.addPage(page)
+    // By reference, not `copyPages`: that copies a page once for the document
+    // and again for every link that leads to it, and the link gets the spare.
+    const copier = PDFObjectCopier.for(src.context, out.context)
+    for (const page of src.getPages()) {
+      const ref = copier.copy(page.ref)
+      out.addPage(PDFPage.of(out.context.lookup(ref) as PDFPageLeaf, ref, out))
+    }
   }
   return out.save({ useObjectStreams: true })
 }
