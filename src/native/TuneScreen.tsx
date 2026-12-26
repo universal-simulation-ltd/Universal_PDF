@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { LANGUAGE_LABELS, offeredLanguages, resetWelcome, useDefaultView, useLanguage, useResetAppDefaults, useUserPrefs } from '@unisim/sdk'
+import { LANGUAGE_LABELS, offeredLanguages, resetWelcome, useDefaultView, useLanguage, useRateApp, useResetAppDefaults, useUserPrefs } from '@unisim/sdk'
 import { useT, type Language } from '../i18n'
 import { deviceKey } from './deviceWords'
 import { useToolPrefs } from '../stores/toolPrefsStore'
@@ -45,6 +45,8 @@ export default function TuneScreen() {
   const themePref = useThemeStore((s) => s.pref)
   const setThemeOverride = useThemeStore((s) => s.setOverride)
 
+  // The phone's store page for this app, once it has one (SDK rateApp.ts).
+  const rate = useRateApp()
   const resetAll = useResetAppDefaults(() => {
     clearDismissedPrompts()
     // The first-launch welcome card comes back once (NativeApp's Welcome).
@@ -158,6 +160,7 @@ export default function TuneScreen() {
           <LinkRow label={t('phone.howto')} onClick={() => useNav.getState().push('kb')} />
           <LinkRow label={t('phone.privacy')} onClick={() => openExternalUrl(PRIVACY_URL)} />
           <LinkRow label={t('phone.about')} onClick={() => useNav.getState().push('about')} />
+          {rate && <LinkRow label={rate.label} onClick={() => window.location.assign(rate.href)} />}
         </Slip>
 
         <button
