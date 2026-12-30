@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. Recent documents and the signing queue (IndexedDB) stay out of
+     the cloud backup; moving to a new phone by cable or Wi-Fi still takes them. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="app_webview/Default/IndexedDB/" />
+    </cloud-backup>
+</data-extraction-rules>
