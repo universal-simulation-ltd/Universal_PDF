@@ -74,6 +74,9 @@ const universalConfig = {
   // so `isDesktop` covers all three; `isNativeShell()` stays as a second guard
   // for the phone shell.
   openCount: !isDesktop && !isNativeShell(),
+  // The SDK's free Universal ID card after two minutes: the website only, and never on a
+  // signing or certificate link, where somebody came to do one thing for someone else.
+  guestPrompt: () => !isDesktop && !/[?&](sign|signdoc|cert)=/.test(window.location.search),
   // No account features in the phone apps or the extension (James, 2026-10-12):
   // signing and sending for signature need no account there and upload
   // nothing. `noAccounts` drops every account row. From SDK 0.187.0 to 0.210.x
