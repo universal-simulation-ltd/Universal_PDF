@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { readPdfMetadata, type PdfMetadata } from '../../lib/pdfMetadata'
 import { usePdfStore } from '../../stores/pdfStore'
+import DialogPanel from '../DialogPanel'
 import { getT, intlLocale, useT } from '../../i18n'
 import { btnPrimary, btnSecondary } from '../buttons'
 
@@ -78,7 +79,7 @@ export default function MetadataDialog({ sourceBytes, onClose }: Props) {
         if (e.target === e.currentTarget && !busy) onClose()
       }}
     >
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md max-h-[min(100%,100dvh)] flex flex-col">
+      <DialogPanel label={t('tools.metadata.title')} onEscape={busy ? undefined : onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md max-h-[min(100%,100dvh)] flex flex-col">
         <div className="flex items-center justify-between mb-1">
           <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
             <span aria-hidden="true">🏷</span>
@@ -155,7 +156,7 @@ export default function MetadataDialog({ sourceBytes, onClose }: Props) {
                   <dl className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                     {meta.fields.map((f) => (
                       <div key={f.key} className="px-3 py-2 bg-white">
-                        <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium flex items-center gap-1.5">
+                        <dt className="text-[11px] uppercase tracking-wide text-slate-500 font-medium flex items-center gap-1.5">
                           {f.label}
                           {f.identifying && (
                             <span className="text-amber-600 normal-case tracking-normal" title={t('tools.metadata.can_identify')}>
@@ -168,7 +169,7 @@ export default function MetadataDialog({ sourceBytes, onClose }: Props) {
                     ))}
                     {meta.xmpBytes > 0 && (
                       <div className="px-3 py-2 bg-white">
-                        <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">
+                        <dt className="text-[11px] uppercase tracking-wide text-slate-500 font-medium">
                           {t('tools.metadata.xmp_packet')}
                         </dt>
                         <dd className="text-sm text-slate-800">
@@ -212,7 +213,7 @@ export default function MetadataDialog({ sourceBytes, onClose }: Props) {
             </button>
           )}
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

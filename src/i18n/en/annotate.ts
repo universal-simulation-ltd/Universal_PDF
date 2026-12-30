@@ -24,10 +24,10 @@ export default {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Delete',
   'selection.delete_aria': 'Delete selected object',
-  'selection.done_to_select': 'Done — keep this and go back to Select', // "Select" is the name of the pointer tool
-  'selection.done_deselect': 'Done — keep this and deselect',
+  'selection.done_to_select': 'Done: keep this and go back to Select', // "Select" is the name of the pointer tool
+  'selection.done_deselect': 'Done: keep this and deselect',
   'selection.confirm_aria': 'Confirm and deselect',
-  'selection.qr_edit_title': 'Fine-tune this QR code — link, style or branding',
+  'selection.qr_edit_title': 'Fine-tune this QR code: link, style or branding',
   'selection.qr_edit_aria': 'Fine-tune this QR code',
   'selection.every_page': 'Put on every page', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': 'Added to {count} more page', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -65,11 +65,11 @@ export default {
   'image.border_thicker': 'Thicker border',
   'image.qr_background': 'Background',
   'image.qr_transparent': 'Transparent',
-  'image.qr_transparent_title': 'Transparent background — re-draws the code without its white square',
+  'image.qr_transparent_title': 'Transparent background: re-draws the code without its white square',
 
   // AnnotationLayer — line pill
   'line.stroke': 'Stroke', // label for the line thickness slider
-  'line.snap_title': 'Rigid line — snap to horizontal, vertical or diagonal (hold Shift while dragging an end for a one-off snap)',
+  'line.snap_title': 'Rigid line: snap to horizontal, vertical or diagonal (hold Shift while dragging an end for a one-off snap)',
   'line.snap_on': 'Snap On', // toggle button showing snapping is on; keep short
   'line.snap_off': 'Snap Off', // toggle button showing snapping is off; keep short
 
@@ -86,15 +86,15 @@ export default {
   'selection.delete_many_aria_other': 'Delete {count} selected objects',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'Send for signature — share this PDF so someone can sign it',
+  'sigfield.send_title': 'Send for signature: share this PDF so someone can sign it',
   'sigfield.send_aria': 'Send for signature',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Clear fill',
   'shape.fill': 'Fill with active colour',
-  'shape.redact_title': 'Redact — blacks out the area and permanently removes the text on export',
+  'shape.redact_title': 'Redact: blacks out the area and permanently removes the text on export',
   'shape.redact_aria': 'Redact this area',
-  'redact.to_fill_title': 'Turn into a filled shape — the text underneath is NO LONGER removed on export',
+  'redact.to_fill_title': 'Turn into a filled shape: the text underneath is NO LONGER removed on export',
   'redact.to_fill_aria': 'Turn this redaction into a filled shape',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ export default {
 
   // SignatureOptionsModal
   'sig_options.title': 'Signature options',
-  'sig_options.intro_restyle': 'Changes the labels and the pen style — the strokes you drew stay exactly as drawn. Use the pill on the signature to resize or align the labels.',
+  'sig_options.intro_restyle': 'Changes the labels and the pen style: the strokes you drew stay exactly as drawn. Use the pill on the signature to resize or align the labels.',
   'sig_options.intro_typed': "Changes the labels and the ink style. Your typed name stays as you typed it. Use the pill on the signature to resize or align the labels.",
-  'sig_options.intro': 'Changes the name and date only — your signature itself stays exactly as drawn. Use the pill on the signature to resize or align the labels.',
+  'sig_options.intro': 'Changes the name and date only: your signature itself stays exactly as drawn. Use the pill on the signature to resize or align the labels.',
   'sig_options.add_details': 'Add your details',
   'sig_options.details_aria': 'Details to show under the signature',
   'sig_options.add_date': 'Add date',

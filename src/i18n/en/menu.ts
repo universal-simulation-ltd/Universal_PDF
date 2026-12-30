@@ -7,7 +7,7 @@ export default {
   'info_help': 'What does "{label}" do?', // aria-label of the (?) button beside a menu row
   // FileMenu — current file header and rename editor
   'current_file': 'Current file',
-  'current_file_title': '{name} — click to rename', // tooltip on the file name
+  'current_file_title': '{name}: click to rename', // tooltip on the file name
   'current_file_rename': 'Rename {name}', // screen-reader label on the file name
   'rename_pdf': 'Rename PDF',
   'rename_new_name': 'New file name',
@@ -31,9 +31,9 @@ export default {
   'ocr': 'Make searchable (OCR)',
   'ocr_info': 'Read a scanned PDF on-device so you can find & select its text.',
   'merge': 'Merge with another PDF',
-  'merge_info': 'Combine this file with others — reorder before you export.',
+  'merge_info': 'Combine this file with others. Reorder before you export.',
   'compare': 'Compare with another PDF',
-  'compare_info': 'See what changed between two versions — page by page and word by word.',
+  'compare_info': 'See what changed between two versions, page by page and word by word.',
   'convert': 'Convert into images',
   'convert_info': 'Render each page to PNG or JPG (a ZIP for multiple pages).',
   'word': 'Export to Word', // Advanced menu row: make a .docx of the PDF's text
@@ -41,9 +41,9 @@ export default {
   'advanced_export': 'Advanced export',
   'advanced_export_info': 'Flatten the pages into pictures, lock it with a password, keep or strip the metadata.',
   'metadata': 'Document metadata',
-  'metadata_info': 'See who and what this file names — then scrub it.',
+  'metadata_info': 'See who and what this file names, then scrub it.',
   'page_numbers': 'Page numbers', // Advanced menu row: opens the page numbers dialog
-  'page_numbers_info': 'Number every page at the foot — left, centre or right.',
+  'page_numbers_info': 'Number every page at the foot: left, centre or right.',
   'knowledge_base_info': 'How each tool works, with guides to download.', // under the SDK's own "Knowledge base" label
   // FileMenu — Redact
   'redact': 'Redact', // menu section header

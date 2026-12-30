@@ -26,8 +26,8 @@ const lib: Messages['lib'] = {
   'default_app_failed': 'Die Standard-App konnte nicht geändert werden.',
 
   // officeToPdf (Word / OpenDocument import)
-  'import_notice_docx': 'Aus Word umgewandelt – Text und Struktur bleiben erhalten, das ursprüngliche Seitenlayout kann aber abweichen.',
-  'import_notice_odt': 'Aus OpenDocument umgewandelt – Text und Struktur bleiben erhalten, das ursprüngliche Seitenlayout kann aber abweichen.',
+  'import_notice_docx': 'Aus Word umgewandelt. Text und Struktur bleiben erhalten, das ursprüngliche Seitenlayout kann aber abweichen.',
+  'import_notice_odt': 'Aus OpenDocument umgewandelt. Text und Struktur bleiben erhalten, das ursprüngliche Seitenlayout kann aber abweichen.',
   'import_dropped_count_one': '{count} Zeichen, das die Schriften dieses PDFs nicht darstellen können, wurde durch „?“ ersetzt.',
   'import_dropped_count_other': '{count} Zeichen, die die Schriften dieses PDFs nicht darstellen können, wurden durch „?“ ersetzt.',
   'import_dropped_chars_one': 'Das Zeichen {chars} konnte nicht dargestellt werden und erscheint als „?“.',
@@ -36,9 +36,9 @@ const lib: Messages['lib'] = {
   'import_legacy_rtf': 'Rich-Text-Dateien (.rtf) können hier nicht umgewandelt werden. Speichere die Datei als .docx und versuche es erneut.',
   'import_legacy_pages': 'Pages-Dokumente können hier nicht umgewandelt werden. Exportiere das Dokument als Word (.docx) oder PDF und versuche es erneut.',
   'import_not_office': 'Diese Datei ist kein Word- (.docx) oder OpenDocument-Dokument (.odt).',
-  'import_empty': 'Dieses Dokument scheint leer zu sein – es gab keinen Text zum Umwandeln.',
+  'import_empty': 'Dieses Dokument scheint leer zu sein: Es gab keinen Text zum Umwandeln.',
   'import_failed': '{name} konnte nicht umgewandelt werden. Die Datei ist möglicherweise passwortgeschützt oder beschädigt.',
-  'import_libreoffice_notice': 'Mit LibreOffice auf diesem Computer umgewandelt – das Seitenlayout sollte dem Original entsprechen. Schriften, die auf diesem Computer fehlen, werden ersetzt.',
+  'import_libreoffice_notice': 'Mit LibreOffice auf diesem Computer umgewandelt. Das Seitenlayout sollte dem Original entsprechen. Schriften, die auf diesem Computer fehlen, werden ersetzt.',
   'import_wrong_type': 'Bitte wähle eine PDF-, Word- (.docx) oder OpenDocument-Datei (.odt) aus.',
 
   // ocr (progress messages)
@@ -52,7 +52,7 @@ const lib: Messages['lib'] = {
   // pdfBackup
   'backup_not_json': 'Diese Datei ist keine Universal-PDF-Sicherung (kein gültiges JSON).',
   'backup_invalid': 'Diese Datei ist keine Universal-PDF-Sicherung.',
-  'backup_too_new': 'Diese Sicherung wurde mit einer neueren Version von Universal PDF erstellt – aktualisiere die App, um sie zu öffnen.',
+  'backup_too_new': 'Diese Sicherung wurde mit einer neueren Version von Universal PDF erstellt. Aktualisiere die App, um sie zu öffnen.',
 
   // pdfPages
   'pages_keep_one': 'Ein PDF muss mindestens eine Seite behalten',
@@ -97,7 +97,7 @@ const lib: Messages['lib'] = {
   'merge_none': 'Keine PDFs zum Zusammenfügen',
   'images_none': 'Keine Bilder zum Umwandeln',
   'image_decode_failed': '{name} konnte nicht dekodiert werden',
-  'image_decode_failed_why': '{name} konnte nicht dekodiert werden – {reason}',
+  'image_decode_failed_why': '{name} konnte nicht dekodiert werden: {reason}',
 
   // hostedStore
   'hosted_reserve_failed': 'Online-Speicher für dieses PDF konnte nicht reserviert werden.',
@@ -135,12 +135,12 @@ const lib: Messages['lib'] = {
   'lock_strong': 'Stark',
   'lock_too_short': 'Zu kurz',
   'lock_pin_obvious': 'Das ist eine der ersten PINs, die jeder ausprobiert. Wähle Ziffern, die keine Folge und keine Wiederholung sind.',
-  'lock_pin_note_weak': 'Eine {digits}-stellige PIN knackt jemand Entschlossenes in {time}. Gut genug, damit ein Dokument nicht versehentlich in falsche Hände gerät – aber nicht für etwas Wertvolles.',
+  'lock_pin_note_weak': 'Eine {digits}-stellige PIN knackt jemand Entschlossenes in {time}. Gut genug, damit ein Dokument nicht versehentlich in falsche Hände gerät, aber nicht für etwas Wertvolles.',
   'lock_pin_note': 'Eine {digits}-stellige PIN knackt jemand Entschlossenes in {time}. Nimm lieber ein Passwort, wenn der Verlust des Dokuments dir wirklich schaden würde.',
   'lock_password_common': 'Dieses Passwort steht auf jeder Liste zum Passwortraten. Fast alles andere ist besser.',
   'lock_password_short': 'Kurze Passwörter werden vollständig durchprobiert. Nimm besser eine Wortfolge aus drei oder vier Wörtern.',
-  'lock_password_strong': 'Das knackt niemand per Brute Force. Achte nur darauf, dass du es dir merken kannst – ohne es gibt es keinen Weg zurück.',
-  'lock_password_note': 'Per Brute Force in {time} zu erraten – vorausgesetzt, es ist keine Wortfolge, die jemand als Erstes ausprobieren würde.',
+  'lock_password_strong': 'Das knackt niemand per Brute Force. Achte nur darauf, dass du es dir merken kannst: Ohne es gibt es keinen Weg zurück.',
+  'lock_password_note': 'Per Brute Force in {time} zu erraten, vorausgesetzt, es ist keine Wortfolge, die jemand als Erstes ausprobieren würde.',
   'lock_pin_digits_only': 'Eine PIN besteht nur aus Ziffern.',
   'lock_pin_min': 'Eine PIN braucht mindestens {min} Ziffern.',
   'lock_password_min': 'Ein Passwort braucht mindestens {min} Zeichen.',
@@ -152,15 +152,15 @@ const lib: Messages['lib'] = {
   'lock_password_nonlatin': 'Zeichen mit Akzent oder nicht-lateinische Zeichen werden von anderen PDF-Apps womöglich anders eingegeben. Am sichersten ist ein Passwort aus Buchstaben, Ziffern und Satzzeichen.',
   'crypto_insecure': 'Dieser Browser verschlüsselt nicht über eine unsichere Verbindung. Öffne Universal PDF über https:// (oder localhost) und versuche es erneut.',
   'lock_password_required': 'Um ein PDF mit Passwort zu schützen, ist ein Passwort erforderlich.',
-  'lock_check_failed': 'Dieses PDF konnte nicht mit Passwort geschützt werden – die Passwortprüfung ist fehlgeschlagen. Es wurde nichts gespeichert.',
+  'lock_check_failed': 'Dieses PDF konnte nicht mit Passwort geschützt werden: Die Passwortprüfung ist fehlgeschlagen. Es wurde nichts gespeichert.',
   'unlock_not_locked': 'Dieses PDF ist nicht passwortgeschützt.',
   'unlock_old_scheme': 'Dieses PDF verwendet ein älteres Verschlüsselungsverfahren, das Universal PDF nicht öffnen kann. Versuche es mit der App, mit der es geschützt wurde.',
   'unlock_incomplete': 'Dieses PDF gibt an, passwortgeschützt zu sein, aber seine Verschlüsselungsangaben sind unvollständig.',
-  'unlock_damaged': 'Dieses PDF wurde entsperrt, aber ein Teil davon konnte nicht gelesen werden – die Datei scheint beschädigt zu sein.',
+  'unlock_damaged': 'Dieses PDF wurde entsperrt, aber ein Teil davon konnte nicht gelesen werden: Die Datei scheint beschädigt zu sein.',
 
   // heicSniff (adding a picture)
-  'image_empty': '{name} ist leer angekommen – versuche, es erneut hinzuzufügen',
-  'image_unreadable': '{name} konnte auf diesem Gerät nicht gelesen werden – falls es in der Cloud liegt, öffne es zuerst in deiner Fotos-App, damit es heruntergeladen wird',
+  'image_empty': '{name} ist leer angekommen. Versuche, es erneut hinzuzufügen',
+  'image_unreadable': '{name} konnte auf diesem Gerät nicht gelesen werden. Falls es in der Cloud liegt, öffne es zuerst in deiner Fotos-App, damit es heruntergeladen wird',
 
 }
 

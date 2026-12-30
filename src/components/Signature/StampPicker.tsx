@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSignatureStore } from '../../stores/signatureStore'
 import { useAnnotationStore } from '../../stores/annotationStore'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { OWN_COLOURS_SWATCH, STAMPS, STAMP_COLORS, STAMP_H, STAMP_W, presetColor, renderStampDataUrl, stampName, stampWord, type StampShape } from '../../lib/stamps'
 import { btnPrimary, btnQuiet } from '../buttons'
@@ -86,7 +87,7 @@ export default function StampPicker() {
           viewport on iOS. The title row and its Close button are pinned
           OUTSIDE the scrolling body, so a tall dialog can no longer scroll its
           own way out off the top of a 390x844 screen. */}
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg p-6 flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={creating ? t('sign.stamp_new') : t('sign.stamp_choose')} onEscape={closeStampPicker} className="bg-white rounded-xl shadow-2xl w-full max-w-lg p-6 flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-5">
           <h2 className="text-lg font-semibold text-slate-900">
             {creating ? t('sign.stamp_new') : t('sign.stamp_choose')}
@@ -227,7 +228,7 @@ export default function StampPicker() {
 
             {savedStamps.length > 0 && (
               <div className="mt-5">
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
                   {t('sign.stamp_saved')}
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -259,7 +260,7 @@ export default function StampPicker() {
           </>
         )}
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

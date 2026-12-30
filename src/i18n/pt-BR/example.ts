@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – tour pelos recursos',
+  'header': 'Universal PDF: tour pelos recursos',
   'page_of': 'Página {n} de {total}',
   'where_both': 'App do celular: {phone}   ·   Site: {web}',
   'where_web': 'Site e app para computador: {web}',
   'try_here': 'Teste aqui',
 
-  'p1_sub': 'Página 1 do tour – faça anotações',
+  'p1_sub': 'Página 1 do tour: faça anotações',
   'p1_title': 'Boas-vindas',
   'p1_intro': 'Este é um PDF de treino, então teste tudo nele. Desfazer volta tudo ao lugar, e nada sai do seu dispositivo a não ser que você envie. Tudo aqui funciona no app do celular e no site: toque ou clique, o que você usar.',
   'p1_contents': 'Neste tour',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Número da conta',
   'p1_tip': 'Dica: errou? Desfazer resolve.',
 
-  'p2_sub': 'Página 2 do tour – preencha',
+  'p2_sub': 'Página 2 do tour: preencha',
   'p2_title': 'Campos de formulário',
   'p2_intro': 'Toque ou clique em qualquer caixa azul e digite. Suas respostas ficam no arquivo quando você salva ou envia.',
   'form_head': 'Toque ou clique em uma caixa azul para preencher',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Crie um documento Word editável (.docx) com o texto, no seu dispositivo. Títulos, parágrafos e listas vão junto; colunas, tabelas e imagens não.',
   'p2_tip': 'Dica: suas respostas vão para o arquivo quando você salva ou envia.',
 
-  'p3_sub': 'Página 3 do tour – assine e envie',
+  'p3_sub': 'Página 3 do tour: assine e envie',
   'p3_title': 'Assinar, adicionar imagens, ordenar páginas',
   'sign_title': 'Assinaturas',
   'sign_body': 'Desenhe sua assinatura, digite seu nome ou tire uma foto de uma assinatura no papel: o papel some e só a tinta fica. Guarde e ela espera na sua gaveta na próxima vez. Depois toque ou clique na caixa abaixo para colocá-la ali.',

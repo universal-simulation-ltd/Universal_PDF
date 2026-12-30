@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – özellik turu',
+  'header': 'Universal PDF: özellik turu',
   'page_of': 'Sayfa {n} / {total}',
   'where_both': 'Telefon uygulaması: {phone}   ·   Web sitesi: {web}',
   'where_web': 'Web sitesi ve bilgisayar uygulaması: {web}',
   'try_here': 'Burada deneyin',
 
-  'p1_sub': 'Turun 1. sayfası – işaretleyin',
+  'p1_sub': 'Turun 1. sayfası: işaretleyin',
   'p1_title': 'Hoş geldiniz',
   'p1_intro': 'Bu bir alıştırma PDF’i; üzerinde her şeyi deneyin. Geri al her şeyi eski hâline getirir ve siz göndermedikçe hiçbir şey cihazınızdan çıkmaz. Buradaki her şey telefon uygulamasında ve web sitesinde çalışır: hangisini kullanıyorsanız dokunun ya da tıklayın.',
   'p1_contents': 'Bu turda',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Hesap numarası',
   'p1_tip': 'İpucu: bir hata mı yaptınız? Geri al düzeltir.',
 
-  'p2_sub': 'Turun 2. sayfası – doldurun',
+  'p2_sub': 'Turun 2. sayfası: doldurun',
   'p2_title': 'Form alanları',
   'p2_intro': 'Herhangi bir mavi kutuya dokunun ya da tıklayın ve yazın. Yanıtlarınız, dosyayı kaydettiğinizde ya da gönderdiğinizde dosyaya işlenir.',
   'form_head': 'Doldurmak için mavi bir kutuya dokunun ya da tıklayın',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Metinden düzenlenebilir bir Word belgesi (.docx) oluşturun, cihazınızda. Başlıklar, paragraflar ve listeler aktarılır; sütunlar, tablolar ve resimler aktarılmaz.',
   'p2_tip': 'İpucu: yanıtlarınız dosyayı kaydettiğinizde ya da gönderdiğinizde dosyaya girer.',
 
-  'p3_sub': 'Turun 3. sayfası – imzalayın ve gönderin',
+  'p3_sub': 'Turun 3. sayfası: imzalayın ve gönderin',
   'p3_title': 'İmzalayın, resim ekleyin, sayfaları düzenleyin',
   'sign_title': 'İmzalar',
   'sign_body': 'İmzanızı çizin, adınızı yazın ya da kâğıda atılmış bir imzanın fotoğrafını çekin: kâğıt gider, yalnızca mürekkep kalır. Saklayın; bir dahaki sefere çekmecenizde sizi bekler. Sonra oraya koymak için aşağıdaki kutuya dokunun ya da tıklayın.',

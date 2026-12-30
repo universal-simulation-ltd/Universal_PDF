@@ -26,8 +26,8 @@ const lib: Messages['lib'] = {
   'default_app_failed': 'Varsayılan uygulama değiştirilemedi.',
 
   // officeToPdf (Word / OpenDocument import)
-  'import_notice_docx': 'Word’den dönüştürüldü — metin ve yapı korunur, ancak sayfa düzeni orijinalinden farklı olabilir.',
-  'import_notice_odt': 'OpenDocument’tan dönüştürüldü — metin ve yapı korunur, ancak sayfa düzeni orijinalinden farklı olabilir.',
+  'import_notice_docx': 'Word’den dönüştürüldü. Metin ve yapı korunur, ancak sayfa düzeni orijinalinden farklı olabilir.',
+  'import_notice_odt': 'OpenDocument’tan dönüştürüldü. Metin ve yapı korunur, ancak sayfa düzeni orijinalinden farklı olabilir.',
   'import_dropped_count_one': 'Bu PDF’in yazı tiplerinin yazamadığı {count} karakter “?” ile değiştirildi.',
   'import_dropped_count_other': 'Bu PDF’in yazı tiplerinin yazamadığı {count} karakter “?” ile değiştirildi.',
   'import_dropped_chars_one': 'Şu karakter yazılamadı ve “?” olarak görünüyor: {chars}',
@@ -36,9 +36,9 @@ const lib: Messages['lib'] = {
   'import_legacy_rtf': 'Zengin Metin dosyaları (.rtf) burada dönüştürülemez. Dosyayı .docx olarak kaydedin ve yeniden deneyin.',
   'import_legacy_pages': 'Pages belgeleri burada dönüştürülemez. Belgeyi Word (.docx) veya PDF olarak dışa aktarın ve yeniden deneyin.',
   'import_not_office': 'Bu dosya bir Word (.docx) veya OpenDocument (.odt) belgesi değil.',
-  'import_empty': 'Bu belge boş görünüyor — dönüştürülecek metin yoktu.',
+  'import_empty': 'Bu belge boş görünüyor: dönüştürülecek metin yoktu.',
   'import_failed': '“{name}” dönüştürülemedi. Parola korumalı veya hasarlı olabilir.',
-  'import_libreoffice_notice': 'Bu bilgisayardaki LibreOffice ile dönüştürüldü — sayfa düzeni orijinaliyle eşleşmelidir. Bu bilgisayarda bulunmayan yazı tiplerinin yerine başkaları kullanılır.',
+  'import_libreoffice_notice': 'Bu bilgisayardaki LibreOffice ile dönüştürüldü. Sayfa düzeni orijinaliyle eşleşmelidir. Bu bilgisayarda bulunmayan yazı tiplerinin yerine başkaları kullanılır.',
   'import_wrong_type': 'Lütfen bir PDF, Word (.docx) veya OpenDocument (.odt) dosyası seçin.',
 
   // ocr (progress messages)
@@ -52,7 +52,7 @@ const lib: Messages['lib'] = {
   // pdfBackup
   'backup_not_json': 'Bu dosya bir Universal PDF yedeği değil (geçerli JSON değil).',
   'backup_invalid': 'Bu dosya bir Universal PDF yedeği değil.',
-  'backup_too_new': 'Bu yedek, Universal PDF’in daha yeni bir sürümüyle oluşturulmuş — açmak için uygulamayı güncelleyin.',
+  'backup_too_new': 'Bu yedek, Universal PDF’in daha yeni bir sürümüyle oluşturulmuş. Açmak için uygulamayı güncelleyin.',
 
   // pdfPages
   'pages_keep_one': 'Bir PDF’te en az bir sayfa kalmalıdır',
@@ -97,7 +97,7 @@ const lib: Messages['lib'] = {
   'merge_none': 'Birleştirilecek PDF yok',
   'images_none': 'Dönüştürülecek görsel yok',
   'image_decode_failed': '“{name}” çözümlenemedi',
-  'image_decode_failed_why': '“{name}” çözümlenemedi — {reason}',
+  'image_decode_failed_why': '“{name}” çözümlenemedi: {reason}',
 
   // hostedStore
   'hosted_reserve_failed': 'Bu PDF için çevrimiçi depolama alanı ayrılamadı.',
@@ -106,7 +106,7 @@ const lib: Messages['lib'] = {
   // signRequestClient
   'no_response': 'Yanıt yok',
   'sign_mail_subject': 'Lütfen imzalayın: {docName}',
-  'sign_mail_body': 'Merhaba,\n\nİmzalamanız için bir belge gönderdim — {docName}.\n\nÇevrimiçi imzalamak için buraya tıklayın (hesap gerekmez):\n{link}\n\nTeşekkürler.',
+  'sign_mail_body': 'Merhaba,\n\nİmzalamanız için bir belge gönderdim: {docName}.\n\nÇevrimiçi imzalamak için buraya tıklayın (hesap gerekmez):\n{link}\n\nTeşekkürler.',
 
   // qr/render
   'qr_no_canvas': 'Bu tarayıcıda canvas kullanılamıyor.',
@@ -139,8 +139,8 @@ const lib: Messages['lib'] = {
   'lock_pin_note': '{digits} haneli bir PIN, kararlı biri tarafından kırılabilir; gereken süre: {time}. Belgeyi kaybetmek gerçekten zarar verecekse bunun yerine parola kullanın.',
   'lock_password_common': 'Bu, var olan tüm parola tahmin listelerinde yer alıyor. Neredeyse başka her şey daha iyidir.',
   'lock_password_short': 'Kısa parolalar tüm olasılıklar denenerek bulunur. Üç veya dört sözcükten oluşan bir ifade hedefleyin.',
-  'lock_password_strong': 'Bunu kimse kaba kuvvetle kıramaz. Yalnızca hatırlayabildiğinizden emin olun — o olmadan geri girmenin bir yolu yoktur.',
-  'lock_password_note': 'Kaba kuvvetle tahmin süresi: {time} — birinin ilk deneyeceği bir ifade olmadığı varsayılarak.',
+  'lock_password_strong': 'Bunu kimse kaba kuvvetle kıramaz. Yalnızca hatırlayabildiğinizden emin olun: o olmadan geri girmenin bir yolu yoktur.',
+  'lock_password_note': 'Kaba kuvvetle tahmin süresi: {time}, birinin ilk deneyeceği bir ifade olmadığı varsayılarak.',
   'lock_pin_digits_only': 'PIN yalnızca rakamlardan oluşur.',
   'lock_pin_min': 'PIN en az {min} haneli olmalıdır.',
   'lock_password_min': 'Parola en az {min} karakter olmalıdır.',
@@ -152,15 +152,15 @@ const lib: Messages['lib'] = {
   'lock_password_nonlatin': 'Aksanlı veya Latin olmayan karakterler diğer PDF uygulamalarında farklı yazılabilir. Harf, rakam ve noktalama işaretlerinden oluşan bir parola en güvenlisidir.',
   'crypto_insecure': 'Bu tarayıcı güvenli olmayan bir bağlantıda şifreleme yapmaz. Universal PDF’i https:// (veya localhost) üzerinden açın ve yeniden deneyin.',
   'lock_password_required': 'Bir PDF’i kilitlemek için parola gerekir.',
-  'lock_check_failed': 'Bu PDF kilitlenemedi — parola denetimi başarısız oldu. Hiçbir şey kaydedilmedi.',
+  'lock_check_failed': 'Bu PDF kilitlenemedi: parola denetimi başarısız oldu. Hiçbir şey kaydedilmedi.',
   'unlock_not_locked': 'Bu PDF kilitli değil.',
   'unlock_old_scheme': 'Bu PDF, Universal PDF’in açamadığı eski bir şifreleme yöntemi kullanıyor. Kilitleyen uygulamayı deneyin.',
   'unlock_incomplete': 'Bu PDF kilitli olduğunu belirtiyor ancak şifreleme bilgileri eksik.',
-  'unlock_damaged': 'Bu PDF’in kilidi açıldı ancak bir kısmı okunamadı — dosya hasarlı görünüyor.',
+  'unlock_damaged': 'Bu PDF’in kilidi açıldı ancak bir kısmı okunamadı: dosya hasarlı görünüyor.',
 
   // heicSniff (adding a picture)
-  'image_empty': '“{name}” boş geldi — yeniden eklemeyi deneyin',
-  'image_unreadable': '“{name}” bu cihazdan okunamadı — bulutta duruyorsa indirilmesi için önce fotoğraf uygulamanızda açın',
+  'image_empty': '“{name}” boş geldi. Yeniden eklemeyi deneyin',
+  'image_unreadable': '“{name}” bu cihazdan okunamadı. Bulutta duruyorsa indirilmesi için önce fotoğraf uygulamanızda açın',
 
 }
 

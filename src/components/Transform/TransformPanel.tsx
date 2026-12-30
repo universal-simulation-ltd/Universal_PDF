@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePdfStore } from '../../stores/pdfStore'
 import type { Orientation } from '../../lib/markdownToPdf'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { notice } from '../../lib/notice'
 import { btnPrimarySm, btnQuietSm } from '../buttons'
@@ -97,7 +98,8 @@ export default function TransformPanel({ open, onClose }: Props) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]"
       onClick={onClose}
     >
-      <div
+      <DialogPanel
+        label={t('annotate.transform.title')}
         className="relative w-full max-w-3xl max-h-[min(100%,100dvh)] flex flex-col bg-white rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -210,7 +212,7 @@ export default function TransformPanel({ open, onClose }: Props) {
             </button>
           </div>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

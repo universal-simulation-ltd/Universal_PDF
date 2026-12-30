@@ -30,6 +30,7 @@ import QrEnlargeModal from './QrEnlargeModal'
 import PresetGlyph, { QR_PRESET_KEYS } from './PresetGlyph'
 import type { Annotation } from '../../types/annotations'
 import { formatNumber } from '../Export/formatSize'
+import DialogPanel from '../DialogPanel'
 import { getT, intlLocale, useT, type MessageKey } from '../../i18n'
 import { btnPrimary, btnQuiet, btnSecondary, Key } from '../buttons'
 
@@ -418,7 +419,7 @@ export default function QrDialog() {
           viewport on iOS. The title row and its Close button are pinned
           OUTSIDE the scrolling body, so a tall dialog can no longer scroll its
           own way out off the top of a 390x844 screen. */}
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl flex max-h-[min(100%,100dvh)] flex-col overflow-hidden">
+      <DialogPanel label={qrEdit ? t('tools.qr.edit_title') : t('tools.qr.add_title')} className="bg-white rounded-xl shadow-2xl w-full max-w-2xl flex max-h-[min(100%,100dvh)] flex-col overflow-hidden">
         <div className="flex shrink-0 items-center justify-between px-6 pt-5 pb-3">
           <h2 className="text-lg font-semibold text-slate-900">
             {qrEdit ? t('tools.qr.edit_title') : t('tools.qr.add_title')}
@@ -634,7 +635,7 @@ export default function QrDialog() {
           if (saved.length === 0 && accountEntries.length === 0 && dynamic.length === 0) return null
           return (
             <div className="px-6 pb-5 border-t border-slate-100 pt-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
                 {t('tools.qr.your_codes')}
               </div>
               <div className="flex gap-3 overflow-x-auto pb-1">
@@ -755,7 +756,7 @@ export default function QrDialog() {
             </button>
           </div>
         </div>
-      </div>
+      </DialogPanel>
 
       {enlarged && (
         <QrEnlargeModal design={design} initialPng={preview} onClose={() => setEnlarged(false)} />

@@ -6,6 +6,7 @@ import {
   type CompressResult
 } from '../../lib/export'
 import { downloadZip } from '../../lib/zip'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { notice } from '../../lib/notice'
 import { formatNumber, formatSize } from '../Export/formatSize'
@@ -100,7 +101,7 @@ export default function BatchCompressModal({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg max-h-[min(100%,100dvh)] flex flex-col">
+      <DialogPanel label={t.plural('tools.compress.batch_title', files.length)} onEscape={onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg max-h-[min(100%,100dvh)] flex flex-col">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">
             {t.plural('tools.compress.batch_title', files.length)}
@@ -238,7 +239,7 @@ export default function BatchCompressModal({
             {t('tools.compress.download_zip', { count: files.length })}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { mergePdfs } from '../../lib/convert'
 import { downloadPdfBytes } from '../../lib/download'
 import { usePdfStore } from '../../stores/pdfStore'
 import { useExitGuard } from '../../stores/exitGuard'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { formatSize } from '../Export/formatSize'
 import { notice } from '../../lib/notice'
@@ -123,7 +124,7 @@ export default function MergeDialog({ onClose, initialFile }: Props) {
         if (e.target === e.currentTarget && !busy) onClose()
       }}
     >
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg max-h-[min(100%,100dvh)] flex flex-col">
+      <DialogPanel label={t('tools.merge.title')} onEscape={busy ? undefined : onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg max-h-[min(100%,100dvh)] flex flex-col">
         <div className="flex items-center justify-between mb-1">
           <h2 className="text-lg font-semibold text-slate-900">{t('tools.merge.title')}</h2>
           <button
@@ -259,7 +260,7 @@ export default function MergeDialog({ onClose, initialFile }: Props) {
             {busy ? t('tools.merge.merging') : t('tools.merge.merge_download', { count: items.length || '' })}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

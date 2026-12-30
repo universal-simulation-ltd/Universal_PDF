@@ -24,10 +24,10 @@ const annotate: Messages['annotate'] = {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Sil',
   'selection.delete_aria': 'Seçili nesneyi sil',
-  'selection.done_to_select': 'Bitti — bunu koru ve Seç aracına dön',
-  'selection.done_deselect': 'Bitti — bunu koru ve seçimi kaldır',
+  'selection.done_to_select': 'Bitti: bunu koru ve Seç aracına dön',
+  'selection.done_deselect': 'Bitti: bunu koru ve seçimi kaldır',
   'selection.confirm_aria': 'Onayla ve seçimi kaldır',
-  'selection.qr_edit_title': 'Bu QR koduna ince ayar yap — bağlantı, stil veya marka',
+  'selection.qr_edit_title': 'Bu QR koduna ince ayar yap: bağlantı, stil veya marka',
   'selection.qr_edit_aria': 'Bu QR koduna ince ayar yap',
   'selection.every_page': 'Her sayfaya koy', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': '{count} sayfaya daha eklendi', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -65,11 +65,11 @@ const annotate: Messages['annotate'] = {
   'image.border_thicker': 'Daha kalın kenarlık',
   'image.qr_background': 'Arka plan',
   'image.qr_transparent': 'Saydam',
-  'image.qr_transparent_title': 'Saydam arka plan — kodu beyaz karesi olmadan yeniden çizer',
+  'image.qr_transparent_title': 'Saydam arka plan: kodu beyaz karesi olmadan yeniden çizer',
 
   // AnnotationLayer — line pill
   'line.stroke': 'Kalınlık',
-  'line.snap_title': 'Sabit çizgi — yatay, dikey veya çapraz yöne hizala (tek seferlik hizalama için bir ucu sürüklerken Shift tuşunu basılı tutun)',
+  'line.snap_title': 'Sabit çizgi: yatay, dikey veya çapraz yöne hizala (tek seferlik hizalama için bir ucu sürüklerken Shift tuşunu basılı tutun)',
   'line.snap_on': 'Hizalama açık',
   'line.snap_off': 'Hizalama kapalı',
 
@@ -86,15 +86,15 @@ const annotate: Messages['annotate'] = {
   'selection.delete_many_aria_other': '{count} seçili nesneyi sil',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'İmzaya gönder — birinin imzalaması için bu PDF’i paylaşın',
+  'sigfield.send_title': 'İmzaya gönder: birinin imzalaması için bu PDF’i paylaşın',
   'sigfield.send_aria': 'İmzaya gönder',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Dolguyu temizle',
   'shape.fill': 'Etkin renkle doldur',
-  'shape.redact_title': 'Karart — alanı siyahla kapatır ve dışa aktarımda metni kalıcı olarak kaldırır',
+  'shape.redact_title': 'Karart: alanı siyahla kapatır ve dışa aktarımda metni kalıcı olarak kaldırır',
   'shape.redact_aria': 'Bu alanı karart',
-  'redact.to_fill_title': 'Dolgulu şekle dönüştür — alttaki metin dışa aktarımda ARTIK kaldırılMAZ',
+  'redact.to_fill_title': 'Dolgulu şekle dönüştür: alttaki metin dışa aktarımda ARTIK kaldırılMAZ',
   'redact.to_fill_aria': 'Bu karartmayı dolgulu şekle dönüştür',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ const annotate: Messages['annotate'] = {
 
   // SignatureOptionsModal
   'sig_options.title': 'İmza seçenekleri',
-  'sig_options.intro_restyle': 'Etiketleri ve kalem stilini değiştirir — çizdiğiniz çizgiler tam olarak çizildiği gibi kalır. Etiketleri yeniden boyutlandırmak veya hizalamak için imzanın üzerindeki kontrolü kullanın.',
+  'sig_options.intro_restyle': 'Etiketleri ve kalem stilini değiştirir: çizdiğiniz çizgiler tam olarak çizildiği gibi kalır. Etiketleri yeniden boyutlandırmak veya hizalamak için imzanın üzerindeki kontrolü kullanın.',
   'sig_options.intro_typed': "Etiketleri ve mürekkep stilini değiştirir. Yazdığınız ad yazdığınız gibi kalır. Etiketleri yeniden boyutlandırmak veya hizalamak için imzanın üzerindeki kontrolü kullanın.",
-  'sig_options.intro': 'Yalnızca adı ve tarihi değiştirir — imzanızın kendisi tam olarak çizildiği gibi kalır. Etiketleri yeniden boyutlandırmak veya hizalamak için imzanın üzerindeki kontrolü kullanın.',
+  'sig_options.intro': 'Yalnızca adı ve tarihi değiştirir: imzanızın kendisi tam olarak çizildiği gibi kalır. Etiketleri yeniden boyutlandırmak veya hizalamak için imzanın üzerindeki kontrolü kullanın.',
   'sig_options.add_details': 'Bilgilerinizi ekleyin',
   'sig_options.details_aria': 'İmzanın altında gösterilecek bilgiler',
   'sig_options.add_date': 'Tarih ekle',

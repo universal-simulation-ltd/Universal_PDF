@@ -24,10 +24,10 @@ const annotate: Messages['annotate'] = {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Löschen',
   'selection.delete_aria': 'Ausgewähltes Objekt löschen',
-  'selection.done_to_select': 'Fertig – behalten und zurück zu „Auswählen“',
-  'selection.done_deselect': 'Fertig – behalten und Auswahl aufheben',
+  'selection.done_to_select': 'Fertig: behalten und zurück zu „Auswählen“',
+  'selection.done_deselect': 'Fertig: behalten und Auswahl aufheben',
   'selection.confirm_aria': 'Bestätigen und Auswahl aufheben',
-  'selection.qr_edit_title': 'Diesen QR-Code feinjustieren – Link, Stil oder Branding',
+  'selection.qr_edit_title': 'Diesen QR-Code feinjustieren: Link, Stil oder Branding',
   'selection.qr_edit_aria': 'Diesen QR-Code feinjustieren',
   'selection.every_page': 'Auf jede Seite setzen', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': 'Auf {count} weitere Seite gesetzt', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -65,11 +65,11 @@ const annotate: Messages['annotate'] = {
   'image.border_thicker': 'Dickerer Rahmen',
   'image.qr_background': 'Hintergrund',
   'image.qr_transparent': 'Transparent',
-  'image.qr_transparent_title': 'Transparenter Hintergrund – zeichnet den Code ohne weißes Quadrat neu',
+  'image.qr_transparent_title': 'Transparenter Hintergrund: zeichnet den Code ohne weißes Quadrat neu',
 
   // AnnotationLayer — line pill
   'line.stroke': 'Strichstärke',
-  'line.snap_title': 'Gerade Linie – rastet horizontal, vertikal oder diagonal ein (halte beim Ziehen eines Endpunkts die Umschalttaste gedrückt, um einmalig einzurasten)',
+  'line.snap_title': 'Gerade Linie: rastet horizontal, vertikal oder diagonal ein (halte beim Ziehen eines Endpunkts die Umschalttaste gedrückt, um einmalig einzurasten)',
   'line.snap_on': 'Raster an',
   'line.snap_off': 'Raster aus',
 
@@ -86,15 +86,15 @@ const annotate: Messages['annotate'] = {
   'selection.delete_many_aria_other': '{count} ausgewählte Objekte löschen',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'Zum Unterschreiben senden – dieses PDF teilen, damit jemand unterschreibt',
+  'sigfield.send_title': 'Zum Unterschreiben senden: Dieses PDF teilen, damit jemand unterschreibt',
   'sigfield.send_aria': 'Zum Unterschreiben senden',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Füllung entfernen',
   'shape.fill': 'Mit aktiver Farbe füllen',
-  'shape.redact_title': 'Schwärzen – deckt den Bereich schwarz ab und entfernt den Text beim Export endgültig',
+  'shape.redact_title': 'Schwärzen: deckt den Bereich schwarz ab und entfernt den Text beim Export endgültig',
   'shape.redact_aria': 'Diesen Bereich schwärzen',
-  'redact.to_fill_title': 'In gefüllte Form umwandeln – der Text darunter wird beim Export NICHT MEHR entfernt',
+  'redact.to_fill_title': 'In gefüllte Form umwandeln: Der Text darunter wird beim Export NICHT MEHR entfernt',
   'redact.to_fill_aria': 'Diese Schwärzung in eine gefüllte Form umwandeln',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ const annotate: Messages['annotate'] = {
 
   // SignatureOptionsModal
   'sig_options.title': 'Unterschriftsoptionen',
-  'sig_options.intro_restyle': 'Ändert die Beschriftung und den Stiftstil – deine gezeichneten Striche bleiben genau so, wie du sie gezeichnet hast. Mit der Leiste an der Unterschrift kannst du die Beschriftung skalieren oder ausrichten.',
+  'sig_options.intro_restyle': 'Ändert die Beschriftung und den Stiftstil: Deine gezeichneten Striche bleiben genau so, wie du sie gezeichnet hast. Mit der Leiste an der Unterschrift kannst du die Beschriftung skalieren oder ausrichten.',
   'sig_options.intro_typed': "Ändert die Beschriftung und den Tintenstil. Dein getippter Name bleibt so, wie du ihn getippt hast. Mit der Leiste an der Unterschrift kannst du die Beschriftung skalieren oder ausrichten.",
-  'sig_options.intro': 'Ändert nur Name und Datum – deine Unterschrift selbst bleibt genau so, wie du sie gezeichnet hast. Mit der Leiste an der Unterschrift kannst du die Beschriftung skalieren oder ausrichten.',
+  'sig_options.intro': 'Ändert nur Name und Datum: Deine Unterschrift selbst bleibt genau so, wie du sie gezeichnet hast. Mit der Leiste an der Unterschrift kannst du die Beschriftung skalieren oder ausrichten.',
   'sig_options.add_details': 'Deine Angaben hinzufügen',
   'sig_options.details_aria': 'Angaben, die unter der Unterschrift stehen',
   'sig_options.add_date': 'Datum hinzufügen',

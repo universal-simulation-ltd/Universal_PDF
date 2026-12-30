@@ -5,6 +5,7 @@ import {
   type CompressQuality,
   type CompressResult
 } from '../../lib/export'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { notice } from '../../lib/notice'
 import { formatNumber, formatSize } from '../Export/formatSize'
@@ -86,7 +87,7 @@ export default function CompressResultModal({
             everything below it scrolls. `min(100%,100dvh)` rather than a `vh`
             cap — `vh` is the LARGE viewport on iOS, so a `vh`-capped box can
             still overrun the visible area once the browser chrome shows. */}
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={t('tools.compress.result_title')} onEscape={onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">{t('tools.compress.result_title')}</h2>
           <button
@@ -188,7 +189,7 @@ export default function CompressResultModal({
             {t('tools.compress.download')}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

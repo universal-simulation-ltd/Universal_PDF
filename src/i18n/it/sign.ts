@@ -206,7 +206,7 @@ const sign: Messages['sign'] = {
   'request_uid_recorded': 'Hai effettuato l’accesso con la Universal ID a cui è stato inviato, quindi la tua firma viene registrata come verificata da essa.',
   'offline_banner': 'Sei offline. Puoi firmare comunque: verrà rimandato appena torni online.',
   'offline_not_cached': 'Sei offline e questo documento non è mai stato aperto su questo dispositivo. Connettiti a internet e riapri il link.',
-  'offline_queued_title': 'Firmato — in attesa di invio',
+  'offline_queued_title': 'Firmato, in attesa di invio',
   'offline_queued_body': 'La tua copia firmata di {doc} è salvata su questo dispositivo e verrà rimandata automaticamente appena sarai online. Tieni aperta questa pagina, oppure riapri più tardi il link o Universal PDF.',
   'offline_send_now': 'Invia ora',
   'offline_sending': 'Invio…',

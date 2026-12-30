@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSignatureStore } from '../../stores/signatureStore'
 import { useAnnotationStore } from '../../stores/annotationStore'
 import { importImageAsSignature, type ImportedSignature } from '../../lib/imageSignature'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { btnPrimary, btnSecondary } from '../buttons'
 
@@ -122,7 +123,7 @@ export default function SignatureImport() {
           everything below it scrolls. `min(100%,100dvh)` rather than a `vh`
           cap — `vh` is the LARGE viewport on iOS, so a `vh`-capped box can
           still overrun the visible area once the browser chrome shows. */}
-      <div className="bg-white rounded-lg shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={isStamp ? t('sign.import_title_stamp') : t('sign.import_title_signature')} onEscape={closeImport} className="bg-white rounded-lg shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">
             {isStamp ? t('sign.import_title_stamp') : t('sign.import_title_signature')}
@@ -218,7 +219,7 @@ export default function SignatureImport() {
             {t('sign.save')}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

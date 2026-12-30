@@ -362,3 +362,9 @@ body {
   color: inherit;
   text-decoration: underline;
 }
+
+/* A dialog takes the focus itself on open (DialogPanel), so that its title is
+   read out; the ring belongs on its controls, not round the whole panel. */
+[data-dialog-panel]:focus {
+  outline: none;
+}

@@ -465,7 +465,7 @@ export default function FileMenu({ variant = 'toolbar' }: Props) {
               width; shortenFileName keeps the tail readable inside it. */}
           {doc && fileName && (
             <div className="px-3 py-2 border-b border-slate-100 bg-slate-50/60">
-              <div className="text-[10px] uppercase tracking-wide text-slate-400 font-medium">{t('menu.current_file')}</div>
+              <div className="text-[10px] uppercase tracking-wide text-slate-500 font-medium">{t('menu.current_file')}</div>
               {canRename && renameOpen && renameInHeader ? (
                 renameEditor('mt-1', false)
               ) : (
@@ -585,7 +585,7 @@ export default function FileMenu({ variant = 'toolbar' }: Props) {
                     >
                       <span aria-hidden="true">☰</span>
                       <span className="flex-1 text-left">{t('menu.pages')}</span>
-                      <span className="text-[11px] text-slate-400 tabular-nums">{numPages}</span>
+                      <span className="text-[11px] text-slate-500 tabular-nums">{numPages}</span>
                     </button>
                   )}
                   {showPresent && (

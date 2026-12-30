@@ -7,7 +7,7 @@ const menu: Messages['menu'] = {
   'info_help': '“{label}” ne işe yarar?',
   // FileMenu — current file header and rename editor
   'current_file': 'Geçerli dosya',
-  'current_file_title': '{name} — yeniden adlandırmak için tıklayın',
+  'current_file_title': '{name}: yeniden adlandırmak için tıklayın',
   'current_file_rename': 'Yeniden adlandır: {name}',
   'rename_pdf': 'PDF’i yeniden adlandır',
   'rename_new_name': 'Yeni dosya adı',
@@ -31,7 +31,7 @@ const menu: Messages['menu'] = {
   'ocr': 'Aranabilir hale getir (OCR)',
   'ocr_info': 'Taranmış bir PDF’i cihazda okuyun; böylece metnini bulup seçebilirsiniz.',
   'merge': 'Başka bir PDF ile birleştir',
-  'merge_info': 'Bu dosyayı başkalarıyla birleştirin — dışa aktarmadan önce sıralayın.',
+  'merge_info': 'Bu dosyayı başkalarıyla birleştirin. Dışa aktarmadan önce sıralayın.',
   'compare': 'Başka bir PDF ile karşılaştır',
   'compare_info': 'İki sürüm arasında neyin değiştiğini sayfa sayfa ve kelime kelime görün.',
   'convert': 'Görsellere dönüştür',
@@ -41,7 +41,7 @@ const menu: Messages['menu'] = {
   'advanced_export': 'Gelişmiş dışa aktarma',
   'advanced_export_info': 'Sayfaları resimlere dönüştürerek düzleştirin, parolayla kilitleyin, meta verileri koruyun veya kaldırın.',
   'metadata': 'Belge meta verileri',
-  'metadata_info': 'Bu dosyada kimin ve neyin adı geçtiğini görün — sonra temizleyin.',
+  'metadata_info': 'Bu dosyada kimin ve neyin adı geçtiğini görün, sonra temizleyin.',
   'page_numbers': 'Sayfa numaraları', // Advanced menu row: opens the page numbers dialog
   'page_numbers_info': 'Her sayfayı altta numaralandırın: solda, ortada veya sağda.',
   'knowledge_base_info': 'Her aracın nasıl çalıştığı, indirilebilir kılavuzlarla.', // under the SDK's own "Knowledge base" label

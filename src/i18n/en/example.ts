@@ -6,14 +6,14 @@
 // Only Latin-1 characters plus “ ” ‘ ’ — … · › are safe without the fallback font.
 // English is the source of truth: add a key here first, then to every other language.
 export default {
-  'header': 'Universal PDF — feature tour', // in the dark band at the top of every page
+  'header': 'Universal PDF: feature tour', // in the dark band at the top of every page
   'page_of': 'Page {n} of {total}', // bottom right of every page
   'where_both': 'Phone app: {phone}   ·   Website: {web}', // small grey line under a section: where to find the tool; {phone}/{web} are button names
   'where_web': 'Website and computer app: {web}', // as above, for a tool the phone app does not have yet
   'try_here': 'Try it here', // small label on a practice area of the page
 
   // Page 1
-  'p1_sub': 'Page 1 of the tour — mark it up', // under the header
+  'p1_sub': 'Page 1 of the tour: mark it up', // under the header
   'p1_title': 'Welcome',
   'p1_intro': 'This is a practice PDF, so try anything on it. Undo puts things back, and nothing leaves your device unless you send it. Everything here works in the phone app and on the website: tap or click, whichever you use.',
   'p1_contents': 'In this tour',
@@ -34,7 +34,7 @@ export default {
   'p1_tip': 'Tip: made a mistake? Undo puts it back.', // footer, bottom left
 
   // Page 2
-  'p2_sub': 'Page 2 of the tour — fill it in',
+  'p2_sub': 'Page 2 of the tour: fill it in',
   'p2_title': 'Form fields',
   'p2_intro': 'Tap or click any blue box and type. Your answers are saved in the file when you save or send it.',
   'form_head': 'Tap or click a blue box to fill it in',
@@ -55,7 +55,7 @@ export default {
   'p2_tip': 'Tip: your answers go into the file when you save or send it.',
 
   // Page 3
-  'p3_sub': 'Page 3 of the tour — sign it and send it',
+  'p3_sub': 'Page 3 of the tour: sign it and send it',
   'p3_title': 'Sign, add pictures, sort the pages',
   'sign_title': 'Signatures',
   'sign_body': 'Draw your signature, type your name, or take a photo of one signed on paper: the paper goes and only the ink is kept. Keep it, and it waits in your drawer for next time. Then tap or click the box below to put it there.',

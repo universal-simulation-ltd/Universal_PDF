@@ -19,23 +19,23 @@ export default {
   'compress.maximum': 'Maximum', // compression level
   'compress.maximum_hint': 'Smallest · lower quality',
   'compress.kept_lossless_some': 'Kept the lossless version where turning pages into images would have made the file bigger.',
-  'compress.already_optimised_try': 'Already optimised — try Balanced or Maximum for image-heavy PDFs.',
-  'compress.already_optimised_many': 'Already optimised — these PDFs are as small as they go.',
+  'compress.already_optimised_try': 'Already optimised. Try Balanced or Maximum for image-heavy PDFs.',
+  'compress.already_optimised_many': 'Already optimised: these PDFs are as small as they go.',
   'compress.failed': 'Compression failed: {message}',
   'compress.batch_title_one': 'Compress {count} file',
   'compress.batch_title_other': 'Compress {count} files',
-  'compress.applied_to_all': 'Compression — applied to all files',
+  'compress.applied_to_all': 'Compression, applied to all files',
   'compress.total_original': 'Total original',
   'compress.total_compressed': 'Total compressed',
-  'compress.batch_progress': 'Compressing {current}/{total} — {pct}%',
+  'compress.batch_progress': 'Compressing {current}/{total}: {pct}%',
   'compress.batch_saved_one': 'Saved {size} ({pct}%) across {count} file',
   'compress.batch_saved_other': 'Saved {size} ({pct}%) across {count} files',
   'compress.save': '⬇ Save', // download one file
   'compress.discard': 'Discard',
   'compress.download_zip': '⬇ Download all ({count}) as ZIP',
   // CompressResultModal
-  'compress.kept_lossless': 'Kept the lossless version — turning these pages into images would have made the file bigger.',
-  'compress.already_optimised_one': 'Already optimised — this PDF is as small as it goes.',
+  'compress.kept_lossless': 'Kept the lossless version: turning these pages into images would have made the file bigger.',
+  'compress.already_optimised_one': 'Already optimised: this PDF is as small as it goes.',
   'compress.result_title': 'Compression result',
   // The key tab on the result panel (the suite's Key box); shown in capitals
   'compress.result_key': 'Result · PDF',
@@ -65,16 +65,16 @@ export default {
   'convert.images_selected_one': '{count} image selected',
   'convert.images_selected_other': '{count} images selected',
   'convert.choose_images': 'Choose images…',
-  'convert.images_hint': 'PNG, JPG, WebP, HEIC — one page each, in the order picked',
+  'convert.images_hint': 'PNG, JPG, WebP, HEIC: one page each, in the order picked',
   'convert.convert_open': 'Convert & open',
 
   // MergeDialog
   'merge.failed': 'Merge failed: {message}',
   'merge.title': 'Merge PDFs',
-  'merge.intro': 'Combine files into one PDF. Drag to add, reorder, then merge — nothing leaves your device.',
+  'merge.intro': 'Combine files into one PDF. Drag to add, reorder, then merge. Nothing leaves your device.',
   'merge.drop': 'Drop PDFs to add',
   'merge.add': 'Add PDFs…',
-  'merge.empty': 'No files yet — add two or more PDFs to merge.',
+  'merge.empty': 'No files yet. Add two or more PDFs to merge.',
   'merge.move_up': 'Move {name} up',
   'merge.move_down': 'Move {name} down',
   'merge.remove': 'Remove {name}',
@@ -97,7 +97,7 @@ export default {
   'export.failed_fallback': 'Export failed',
   'export.compression_failed_fallback': 'Compression failed',
   // ExportModal
-  'export.already_small': 'Already as small as it sensibly goes — compressing or flattening would barely change it.',
+  'export.already_small': 'Already as small as it sensibly goes: compressing or flattening would barely change it.',
   'export.title': 'Export PDF',
   'export.xfa_body': "Your entries are saved into the form. Compression and baked-in annotations aren't available for XFA documents.",
   'export.building_short': 'Building…',
@@ -112,11 +112,11 @@ export default {
   'export.pages_to_print': 'Pages to print',
   'export.percent_less': '−{pct}%', // size reduction, e.g. −12%
   'export.compressing': 'Compressing…',
-  'export.no_images': 'Already as small as it goes — there are no images here to compress.',
+  'export.no_images': 'Already as small as it goes: there are no images here to compress.',
   'export.object_stream': 'object-stream re-save', // technical description of the lossless compression
   'export.download_compressed': 'Download Compressed',
   'export.flattened': 'Flattened', // tab: every page turned into a picture
-  'export.flattened_note': 'pages turned into images — text can no longer be selected or searched',
+  'export.flattened_note': 'pages turned into images: text can no longer be selected or searched',
   'export.download_flattened': 'Download Flattened',
   'export.preview': 'Preview', // button: open print preview
   'export.need_advanced': 'Need to flatten the pages or lock it with a password?',
@@ -130,13 +130,13 @@ export default {
   'advanced.xfa_body': "Flattening and locking aren't available for XFA documents. Use Export to download the filled form.",
   'advanced.flatten': 'Flatten pages to images',
   'advanced.flatten_saving': '≈ {size} smaller',
-  'advanced.flatten_hint': 'Every page becomes a picture, so nobody can select, copy, search or edit the text — useful for a document you have signed.',
+  'advanced.flatten_hint': 'Every page becomes a picture, so nobody can select, copy, search or edit the text. Useful for a document you have signed.',
   'advanced.image_quality': 'Image quality',
-  'advanced.flatten_note': 'Your open document keeps its text layer — only the downloaded copy is flattened. Export again from the toolbar if you need the text back.',
+  'advanced.flatten_note': 'Your open document keeps its text layer: only the downloaded copy is flattened. Export again from the toolbar if you need the text back.',
   'advanced.keep_metadata': 'Keep metadata',
   'advanced.keep_metadata_on': 'The author, title, dates and producing app travel with the downloaded copy.',
   'advanced.keep_metadata_off': 'The author, title, dates and producing app are removed from the downloaded copy. Your open document keeps its own.',
-  'advanced.keep_metadata_warning': 'Tick this for an archival (PDF/A), accessible (PDF/UA) or licensed document — their conformance and licence live in the metadata.',
+  'advanced.keep_metadata_warning': 'Tick this for an archival (PDF/A), accessible (PDF/UA) or licensed document: their conformance and licence live in the metadata.',
   'advanced.flattening': 'Flattening pages…',
   'advanced.smaller': '{size} smaller',
   'advanced.bigger': '{size} bigger',
@@ -155,13 +155,13 @@ export default {
   'lock.password': 'Password',
   'lock.password_hint': 'Letters, digits and punctuation',
   'lock.pin': 'PIN',
-  'lock.pin_hint': 'Digits only — at least {min}',
+  'lock.pin_hint': 'Digits only, at least {min}',
   'lock.title': 'Lock with a password',
-  'lock.send_hint': 'The signer is asked for it before they can open the document. Tell them separately — not in the same message.',
+  'lock.send_hint': 'The signer is asked for it before they can open the document. Tell them separately, not in the same message.',
   'lock.export_hint': 'Nobody can open the file without it, in any PDF app. Real encryption, not a "no printing" flag.',
   'lock.confirm_pin': 'Confirm PIN',
   'lock.confirm_password': 'Confirm password',
-  'lock.warning': 'Write it down somewhere safe. A locked PDF cannot be opened without its password — not by us, not by anyone. There is no reset.',
+  'lock.warning': 'Write it down somewhere safe. A locked PDF cannot be opened without its password: not by us, not by anyone. There is no reset.',
 
   // LockedFilePrompt
   'locked.title': 'This PDF is locked',
@@ -181,9 +181,9 @@ export default {
   'metadata.strip_failed': 'Could not strip the metadata',
   'metadata.title': 'Document metadata',
   'metadata.what_is': 'What is metadata?',
-  'metadata.explainer': 'Metadata is the hidden description a PDF carries about itself — who wrote it, which program made it, and when it was created and last edited. It travels with the file, so whoever you send it to can read it. Stripping it changes nothing you can see on the page.',
+  'metadata.explainer': 'Metadata is the hidden description a PDF carries about itself: who wrote it, which program made it, and when it was created and last edited. It travels with the file, so whoever you send it to can read it. Stripping it changes nothing you can see on the page.',
   'metadata.reading': 'Reading metadata…',
-  'metadata.stripped': 'Metadata stripped — this document no longer names an author, a program or a date.',
+  'metadata.stripped': 'Metadata stripped: this document no longer names an author, a program or a date.',
   'metadata.none': 'This PDF carries no metadata. Nothing to strip.',
   'metadata.identifying_one': '{count} of these field could identify you, your organisation or your computer.',
   'metadata.identifying_other': '{count} of these fields could identify you, your organisation or your computer.',
@@ -191,7 +191,7 @@ export default {
   'metadata.xmp_packet': 'XMP packet',
   'metadata.xmp_bytes_one': '{count} bytes of embedded XML',
   'metadata.xmp_bytes_other': '{count} bytes of embedded XML',
-  'metadata.xmp_hint': 'An extra metadata block — often repeats the author and tool, and can carry edit history.',
+  'metadata.xmp_hint': 'An extra metadata block. Often repeats the author and tool, and can carry edit history.',
   'metadata.encrypted': 'This PDF is encrypted, so its metadata can be read but not rewritten.',
   'metadata.stripping': 'Stripping…',
   'metadata.scrub': 'Scrub metadata', // button: remove the metadata
@@ -222,8 +222,8 @@ export default {
   'ocr.preparing': 'Preparing OCR engine…',
   'ocr.failed_fallback': 'OCR failed',
   'ocr.title': 'Make searchable (OCR)',
-  'ocr.intro': 'Runs entirely on your device — nothing is uploaded. The first run downloads the OCR model (~15 MB) once, then works offline.',
-  'ocr.intro_offline': 'Runs entirely on your device — nothing is uploaded, and it works offline.', // the phone apps, which ship every OCR model
+  'ocr.intro': 'Runs entirely on your device: nothing is uploaded. The first run downloads the OCR model (~15 MB) once, then works offline.',
+  'ocr.intro_offline': 'Runs entirely on your device: nothing is uploaded, and it works offline.', // the phone apps, which ship every OCR model
   'ocr.language': 'Language of the scan', // label over a list of languages to read a scanned document in
   'ocr.language_hint': 'Each language downloads its own OCR model (up to 3 MB) the first time it is used.',
   'ocr.start': 'Make searchable', // button that starts OCR
@@ -268,11 +268,11 @@ export default {
 
   // ScanDialog + CropEditor
   'scan.title': 'Scan to PDF',
-  'scan.intro_photo': 'Take or choose a photo of each page. The page is found and straightened on this device — nothing is uploaded — and you can drag the corners if it gets them wrong.',
-  'scan.intro_camera': 'Scanned with your camera, on this device — nothing is uploaded.',
+  'scan.intro_photo': 'Take or choose a photo of each page. The page is found and straightened on this device (nothing is uploaded) and you can drag the corners if it gets them wrong.',
+  'scan.intro_camera': 'Scanned with your camera, on this device: nothing is uploaded.',
   'scan.choose_photo': 'Add a photo of a page…',
   'scan.opening_photo': 'Opening photo…',
-  'scan.photo_hint': 'JPG, PNG, HEIC — one page per photo',
+  'scan.photo_hint': 'JPG, PNG, HEIC: one page per photo',
   'scan.scan_more': 'Scan more pages',
   'scan.crop_title': 'Line up the corners',
   'scan.crop_hint': 'Drag each circle onto a corner of the page.',
@@ -329,7 +329,7 @@ export default {
   'qr.custom_branding': 'Custom branding',
   'qr.branding_on': 'Your mark and colour on the code',
   'qr.branding_off': 'UNI·SIM mark in the centre',
-  'qr.branding_off_org': "UNI·SIM mark in the centre — switch on for {org}'s", // {org} is the company name; the switch gives the code that company's branding
+  'qr.branding_off_org': "UNI·SIM mark in the centre: switch on for {org}'s", // {org} is the company name; the switch gives the code that company's branding
   'qr.mark_preview': 'Brand mark preview',
   'qr.org_mark': "{org}'s mark", // {org} is the company name; "mark" = logo
   'qr.your_mark': 'Your mark', // "mark" = logo
@@ -349,11 +349,11 @@ export default {
   'qr.click_dismiss': 'Click to dismiss',
   'qr.code_for': 'QR code for {name}',
   'qr.point_camera': "Point another phone's camera at this code",
-  'qr.struggling': "Struggling? Turn your screen brightness up to max, and make sure the camera isn't in close-up (macro) mode — pull back a little so the whole code is in frame.",
+  'qr.struggling': "Struggling? Turn your screen brightness up to max, and make sure the camera isn't in close-up (macro) mode. Pull back a little so the whole code is in frame.",
 
   // QrDialog
   'qr.draw_failed': 'Could not draw that code.',
-  'qr.no_longer_on_page': 'That code is no longer on the page — close this and add a new one.',
+  'qr.no_longer_on_page': 'That code is no longer on the page. Close this and add a new one.',
   'qr.save_failed': 'Could not save that code.',
   'qr.edit_title': 'Fine-tune this QR code',
   'qr.add_title': 'Add a QR code',
@@ -365,23 +365,23 @@ export default {
   'qr.preparing': 'Preparing…',
   'qr.download_png': 'Download PNG',
   'qr.copied': '✓ Copied to clipboard',
-  'qr.copy_unsupported': 'Copy not supported — use Download',
+  'qr.copy_unsupported': 'Copy not supported. Use Download',
   'qr.copy_png': 'Copy PNG to clipboard',
   'qr.link_or_text': 'Link or text',
   'qr.style': 'Style',
-  'qr.inverted': 'These colours make an inverted code (light on dark). Some scanners refuse those — try a preset.',
-  'qr.low_contrast': 'Low contrast on the {where} ({ratio}:1). It may scan on screen and fail in print — try a preset.', // {where} is a qr.where_* word, {ratio} a contrast ratio
+  'qr.inverted': 'These colours make an inverted code (light on dark). Some scanners refuse those. Try a preset.',
+  'qr.low_contrast': 'Low contrast on the {where} ({ratio}:1). It may scan on screen and fail in print. Try a preset.', // {where} is a qr.where_* word, {ratio} a contrast ratio
   'qr.where_modules': 'modules', // the small squares of the code
   'qr.where_corners': 'corners', // the three corner eyes
   'qr.where_star': 'star', // the star-shaped frame
   'qr.your_codes': 'Your Universal QR codes',
   'qr.dynamic_code': 'Dynamic code',
-  'qr.dynamic_title_one': '{name} — dynamic: currently sends people to {url}, and you can change that later without reprinting. {count} scan so far.',
-  'qr.dynamic_title_other': '{name} — dynamic: currently sends people to {url}, and you can change that later without reprinting. {count} scans so far.',
-  'qr.dynamic_badge': 'Dynamic code — re-pointable, scans counted',
+  'qr.dynamic_title_one': '{name}, dynamic: currently sends people to {url}, and you can change that later without reprinting. {count} scan so far.',
+  'qr.dynamic_title_other': '{name}, dynamic: currently sends people to {url}, and you can change that later without reprinting. {count} scans so far.',
+  'qr.dynamic_badge': 'Dynamic code: re-pointable, scans counted',
   'qr.saved_code': 'Saved code',
-  'qr.hosted_title': '{name} — {data} (saved to your account)', // {data} is the code's link or text
-  'qr.hosted_png_title': '{name} — saved to your account (places as an image)',
+  'qr.hosted_title': '{name}: {data} (saved to your account)', // {data} is the code's link or text
+  'qr.hosted_png_title': '{name}, saved to your account (places as an image)',
   'qr.saved_to_account': 'Saved to your account',
   'qr.replaced_in_place': 'The code on the page is replaced where it sits.',
   'qr.click_to_place': 'Then click the page to place it.',

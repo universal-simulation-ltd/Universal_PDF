@@ -60,6 +60,9 @@ export default function LockedFilePrompt() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <form
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('tools.locked.title')}
         onSubmit={submit}
         className="w-full max-w-sm rounded-xl bg-white p-5 shadow-2xl"
       >

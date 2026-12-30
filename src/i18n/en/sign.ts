@@ -19,7 +19,7 @@ export default {
   'sfs_save': 'Save PDF…',
   'sfs_done': 'Done. Now send the file to the person who needs to sign it.',
   'sfs_failed': 'The PDF could not be prepared: {error}',
-  'sfs_redact_body': 'The shared copy is flattened — the text under each black box is removed for good. Type {word} to confirm.',
+  'sfs_redact_body': 'The shared copy is flattened: the text under each black box is removed for good. Type {word} to confirm.',
   'sfs_certified_title': 'Need proof? Get a certified signature',
   'sfs_certified_body': 'We keep a copy, email the signer a link, and give you both a certificate with an audit trail, kept for 7 years. You need a free Universal ID; the signer doesn’t.',
   'sfs_certified_button': 'Certified signature…',
@@ -38,7 +38,7 @@ export default {
   // SignaturePad
   'pad_title_draw': 'Draw signature',
   'pad_mode_draw': 'Draw', // tab: draw the signature with the mouse/finger here
-  'pad_requires_live': 'This box asks to be signed here rather than with an uploaded image. Drawing it on your phone counts — that is drawn ink too.',
+  'pad_requires_live': 'This box asks to be signed here rather than with an uploaded image. Drawing it on your phone counts: that is drawn ink too.',
   'pad_qr_label': 'signing on your phone', // read after "QR code for …" by screen readers
   'pad_qr_title': "Point your phone's camera at this code",
   'pad_qr_hint': 'Then enter this PIN on your phone:',
@@ -60,7 +60,7 @@ export default {
   // SignatureMenu
   'menu_sign': 'Sign', // toolbar button / menu name (verb)
   'menu_sign_short': 'Sign', // phone tool bar label, one short word
-  'menu_sign_title': 'Sign — place a signature, a stamp, or a “Sign here” box',
+  'menu_sign_title': 'Sign: place a signature, a stamp, or a “Sign here” box',
   'menu_tab_signatures': 'Signatures',
   'menu_tab_stamps': 'Stamps',
   'menu_tab_request': 'Request', // tab for requesting a signature from someone
@@ -70,7 +70,7 @@ export default {
   'menu_request_details': 'Request name and date', // one switch: Name: and Date: fill-in fields under the box
   'menu_request_label': '“Please sign here” label', // one switch: a label above the box
   'menu_require_live': 'Require live signature',
-  'menu_require_live_tooltip': 'This stops the user from uploading an image of their signature. Signing on a phone is still allowed — that is drawn ink too.',
+  'menu_require_live_tooltip': 'This stops the user from uploading an image of their signature. Signing on a phone is still allowed: that is drawn ink too.',
   'menu_draw_box': 'Draw the box on the page…',
   'menu_place_box': 'Place signature box',
   'menu_drag_hint': 'Then drag a rectangle where the signature should go.',
@@ -134,7 +134,7 @@ export default {
 
   // SignMobilePage
   'mobile_sent': 'Signature sent',
-  'mobile_sent_body': 'You can return to Universal PDF — the signature has been applied there.',
+  'mobile_sent_body': 'You can return to Universal PDF: the signature has been applied there.',
   'mobile_intro': 'Draw your signature, enter the PIN shown in Universal PDF, then send.',
   'mobile_pin': 'PIN',
   'mobile_error': 'Draw a signature and enter the 6-digit PIN shown in Universal PDF.',
@@ -174,8 +174,8 @@ export default {
 
   // SignRequestPage
   'request_expired': 'This signing link has expired. Ask the sender for a fresh one.',
-  'request_already_signed_nothing': 'You have already signed this document — nothing left to do.',
-  'request_completed_nothing': 'This document is now fully signed by everyone — nothing left to do.',
+  'request_already_signed_nothing': 'You have already signed this document: nothing left to do.',
+  'request_completed_nothing': 'This document is now fully signed by everyone: nothing left to do.',
   'request_deleted': 'The sender has removed this document, so it can no longer be signed.',
   'request_invalid': 'This signing link is invalid.',
   'request_download_failed': 'Could not download the document ({status}).', // status = HTTP status code
@@ -188,7 +188,7 @@ export default {
   'request_cant_open': "Can't open this document",
   'request_fully_signed': 'Fully signed',
   'request_signature_in': 'Your signature is in',
-  'request_done_completed': "Every party has now signed {doc} — everyone's been notified.",
+  'request_done_completed': "Every party has now signed {doc}. Everyone's been notified.",
   'request_done_partial': "Your signature on {doc} is recorded. It now goes to the other party to counter-sign; everyone's notified once it's complete.",
   'request_kept_until': 'We keep the signed copy and its certificate until {date} (7 years), then delete them. Download your copy to keep it for longer.', // {date} = the date the copy is deleted
   'request_kept_after': 'Once everyone has signed, the signed copy and its certificate are kept for 7 years, then deleted.',
@@ -202,22 +202,22 @@ export default {
   'request_sending_back': 'Sending back…',
   'request_finish_send': 'Finish & send back to sender',
   'request_finish_signing': 'Finish signing →',
-  'request_uid_verified': 'Verified by your Universal ID — no emailed code needed.',
+  'request_uid_verified': 'Verified by your Universal ID, no emailed code needed.',
   'request_uid_recorded': 'You’re signed in with the Universal ID this was sent to, so your signature is recorded as verified by it.',
-  'offline_banner': 'You’re offline. You can still sign — it will be sent back as soon as you’re online.',
+  'offline_banner': 'You’re offline. You can still sign. It will be sent back as soon as you’re online.',
   'offline_not_cached': 'You’re offline, and this document hasn’t been opened on this device before. Connect to the internet and open the link again.',
-  'offline_queued_title': 'Signed — waiting to send',
+  'offline_queued_title': 'Signed, waiting to send',
   'offline_queued_body': 'Your signed copy of {doc} is saved on this device and will be sent back automatically as soon as you’re online. Keep this page open, or open the link or Universal PDF again later.', // {doc} is the document name, shown in bold
   'offline_send_now': 'Send now',
   'offline_sending': 'Sending…',
-  'offline_still_offline': 'Still offline — it will be sent when the connection is back.',
+  'offline_still_offline': 'Still offline. It will be sent when the connection is back.',
   'offline_needs_verification': 'Confirm your email address to send your signed copy of {doc}.',
   'offline_confirm_send': 'Confirm and send',
-  'offline_stale': 'Someone else signed {doc} after you opened it, so your copy can’t be sent back as it is: it would erase their signature. Open the latest version and sign again — your copy is still here to download.',
+  'offline_stale': 'Someone else signed {doc} after you opened it, so your copy can’t be sent back as it is: it would erase their signature. Open the latest version and sign again. Your copy is still here to download.',
   'offline_open_latest': 'Open the latest version',
   'offline_failed': 'Your signed copy of {doc} couldn’t be sent back: {error}',
   'offline_sent_toast': 'Your signed copy of {name} was sent back.',
-  'gate_offline': 'You’re offline. Connect to the internet to get and check your code — nothing you try offline uses up any of your tries.',
+  'gate_offline': 'You’re offline. Connect to the internet to get and check your code: nothing you try offline uses up any of your tries.',
 
   // SignCertificatePage
   'cert_action_opened': 'Opened the document',
@@ -226,7 +226,7 @@ export default {
   'cert_action_highlight': 'Highlight added',
   'cert_action_text': 'Text added',
   'cert_action_other': 'Other edit',
-  'cert_action_completed': 'Completed — all parties signed',
+  'cert_action_completed': 'Completed: all parties signed',
   'cert_action_verified': 'Confirmed their email address',
   'cert_method_universal_id': 'Verified by Universal ID', // how the signer proved who they are, on the certificate (platform 0338)
   'cert_method_universal_id_pin': 'Verified by Universal ID and PIN',
@@ -257,46 +257,46 @@ export default {
   'cert_no_activity': 'No activity recorded yet.',
   'cert_original_sha': 'Original SHA-256',
   'cert_final_sha': 'Final SHA-256',
-  'cert_footer': 'Universal PDF · Universal Simulation. A tamper-evident record of an electronic signature — legally binding to the extent your jurisdiction and local laws allow. This is not legal advice.',
+  'cert_footer': 'Universal PDF · Universal Simulation. A tamper-evident record of an electronic signature, legally binding to the extent your jurisdiction and local laws allow. This is not legal advice.',
 
   // SendToSignDialog
   'send_status_pending': 'Awaiting signatures',
   'send_status_partial': 'Partly signed',
   'send_status_completed': 'Completed',
   'send_confirmation_resent': 'Confirmation email re-sent to {email}.',
-  'send_not_verified': 'Not verified yet — click the link in your email first.',
-  'send_protect_needs_email': 'Enter the recipient’s email address — a protected link is checked against it.',
+  'send_not_verified': 'Not verified yet. Click the link in your email first.',
+  'send_protect_needs_email': 'Enter the recipient’s email address: a protected link is checked against it.',
   'send_could_not_create': 'Could not create the signing link.',
   'send_could_not_protect': 'Could not protect this link ({error}), so it has not been shared. Nothing was sent.',
   'send_unknown_error': 'unknown error',
-  'send_could_not_copy': 'Could not copy — select the link text and copy it manually.',
+  'send_could_not_copy': 'Could not copy. Select the link text and copy it manually.',
   'send_locked_to': 'This link is locked to {email}. Create a new link to send it to a different address.',
   'send_invalid_email': 'Enter a valid email address.',
   'send_could_not_email': 'Could not send the email.',
   'send_could_not_revoke': 'Could not revoke the link.',
-  'send_intro': 'Store this PDF online and get a link that opens it ready to sign — no account needed on their side. Both you and your recipient sign (in any order); every action is logged to a tamper-evident certificate.',
+  'send_intro': 'Store this PDF online and get a link that opens it ready to sign. No account needed on their side. Both you and your recipient sign (in any order); every action is logged to a tamper-evident certificate.',
   'send_legal': 'Signatures are legally binding to the extent your jurisdiction and local laws allow.',
   'send_needs_id': "Create a {id} to send PDFs for signing for FREE. It keeps the document in your account and tells you when it's been signed.", // id = "Universal ID" in bold
   'send_create_id': 'Create a free Universal ID →',
   'send_verify_title': 'Verify your email to send for signature',
   'send_verify_body': 'We emailed a confirmation link to {email}. Documents are sent in your name, so your address must be verified first.',
   'send_resend': 'Resend confirmation email',
-  'send_recheck': "I've verified — check again",
+  'send_recheck': "I've verified. Check again",
   'send_step1': '1 · Save online & create the link',
   'send_open_pdf_first': 'Open a PDF first.',
   'send_add_box_first': 'Add a “Sign here” box first',
   'send_add_box_body': 'Every sign request needs at least one signature box so the signer knows where to sign. Open the {menu} menu → {item} and drop one where each person should sign, then come back here.', // menu = "Sign ▾", item = "Place signature box", both in bold
-  'send_only_recipient': 'Only {email} can open and sign {doc} — they must confirm a code sent to that address (expires in 30 days, or when you delete the stored copy):',
+  'send_only_recipient': 'Only {email} can open and sign {doc}. They must confirm a code sent to that address (expires in 30 days, or when you delete the stored copy):',
   'send_anyone': 'Anyone with this link can open and sign {doc} (expires in 30 days, or when you delete the stored copy):',
-  'send_pin_title': 'Read this PIN to them by phone or text — not by email',
-  'send_pin_body': 'Write it down now. It is not stored, so it cannot be shown again — if it is lost you will need to send a new link.',
+  'send_pin_title': 'Read this PIN to them by phone or text, not by email',
+  'send_pin_body': 'Write it down now. It is not stored, so it cannot be shown again. If it is lost you will need to send a new link.',
   'send_copied': '✓ Copied',
   'send_copy_link': 'Copy link',
   'send_sign_your_part': '✍ Sign your part →',
   'send_view_cert': '🔏 View certificate',
   'send_redactions_one': '{count} redaction will be applied permanently',
   'send_redactions_other': '{count} redactions will be applied permanently',
-  'send_redact_body': 'The stored copy is flattened — the text under each black box is removed for good. Type {word} to confirm.', // word = REDACT, which must be typed exactly and is not translated
+  'send_redact_body': 'The stored copy is flattened: the text under each black box is removed for good. Type {word} to confirm.', // word = REDACT, which must be typed exactly and is not translated
   'send_who_can_open': 'Who can open it',
   'send_anyone_label': 'Anyone with the link',
   'send_anyone_hint': 'Simplest. If the email is forwarded, whoever receives it can sign.',
@@ -310,8 +310,8 @@ export default {
   'send_store_create': 'Store online & create sign link',
   'send_step2': '2 · Email it to someone',
   'send_step2_hint': "They'll get the PDF attached plus a button to sign it online. You'll be emailed when it's signed.",
-  'send_sent_to': "✓ Sent to {to} — we'll email you at {email} once it's signed.",
-  'send_mailto': 'Opened a draft in your email app with the signing link — send it from there.',
+  'send_sent_to': "✓ Sent to {to}. We'll email you at {email} once it's signed.",
+  'send_mailto': 'Opened a draft in your email app with the signing link. Send it from there.',
   'send_send': 'Send',
   'send_your_requests': 'Your sign requests',
   'send_to_recipient': 'to {email}', // "sent to" someone, before the date in the request list
@@ -342,11 +342,11 @@ export default {
   'hosted_browser_body_locked': 'Not for this PDF. It was locked when you opened it, so no copy is kept on this device.',
   'hosted_desktop': 'Save to desktop',
   'hosted_desktop_chip': 'Re-import later',
-  'hosted_desktop_body': 'Download this PDF and your annotations as one backup file. Import it any time — on any device — to carry on editing exactly where you left off.',
+  'hosted_desktop_body': 'Download this PDF and your annotations as one backup file. Import it any time, on any device, to carry on editing exactly where you left off.',
   'hosted_download_backup': 'Download backup',
   'hosted_importing': 'Importing…',
   'hosted_import_backup': 'Import a backup',
-  'hosted_open_to_backup_or_import': 'Open a PDF to back it up — or import a backup to restore one.',
+  'hosted_open_to_backup_or_import': 'Open a PDF to back it up, or import a backup to restore one.',
 
   // saved stamp names (SignatureMenu, StampPicker)
   'stamp_named': '{name} Stamp', // {name} is the stamp's own word, e.g. APPROVED

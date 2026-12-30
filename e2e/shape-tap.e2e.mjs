@@ -470,7 +470,7 @@ check(
 
 // ── Stamp resolution ────────────────────────────────────────────────────────
 console.log('\na preset stamp is rasterised well above its placed size')
-await page.locator('button[title^="Sign — place"]:visible').first().click()
+await page.locator('button[title^="Sign: place"]:visible').first().click()
 await page.waitForTimeout(400)
 await page.locator('button:has-text("STAMPS")').first().click()
 await page.waitForTimeout(400)

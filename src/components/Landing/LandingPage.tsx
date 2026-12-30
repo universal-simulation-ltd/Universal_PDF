@@ -508,7 +508,7 @@ export default function LandingPage() {
                     {/* Word and OpenDocument files are converted here rather
                         than turned away, so the circle has to say so — nobody
                         drops a .docx on a thing labelled "PDF" to find out. */}
-                    <span className="mt-1 text-[11px] text-slate-400">
+                    <span className="mt-1 text-[11px] text-slate-500">
                       {t(touch ? 'app.landing_tap_to_browse' : 'app.landing_click_to_browse', { types: '.pdf, .docx, .odt' })}
                     </span>
                   </DropRing>
@@ -693,7 +693,7 @@ export default function LandingPage() {
                 {/* The other tools wear the same pill as the two above, so
                     expanding this doesn't drop a stack of chunky cards into a
                     box of slim buttons. Each label carries its old subtitle
-                    after an em dash — "what it is — what it does" — which is
+                    after a colon ("what it is: what it does"), which is
                     the shape Images uses on its Convert pill. */}
                 <button
                   type="button"

@@ -24,10 +24,10 @@ const annotate: Messages['annotate'] = {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Eliminar',
   'selection.delete_aria': 'Eliminar objeto selecionado',
-  'selection.done_to_select': 'Concluído — manter e voltar a Selecionar',
-  'selection.done_deselect': 'Concluído — manter e desselecionar',
+  'selection.done_to_select': 'Concluído: manter e voltar a Selecionar',
+  'selection.done_deselect': 'Concluído: manter e desselecionar',
   'selection.confirm_aria': 'Confirmar e desselecionar',
-  'selection.qr_edit_title': 'Afinar este código QR — ligação, estilo ou marca',
+  'selection.qr_edit_title': 'Afinar este código QR: ligação, estilo ou marca',
   'selection.qr_edit_aria': 'Afinar este código QR',
   'selection.every_page': 'Colocar em todas as páginas', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': 'Adicionado a mais {count} página', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -69,7 +69,7 @@ const annotate: Messages['annotate'] = {
 
   // AnnotationLayer — line pill
   'line.stroke': 'Traço',
-  'line.snap_title': 'Linha rígida — ajustar à horizontal, vertical ou diagonal (manter Shift premido ao arrastar uma extremidade para um ajuste pontual)',
+  'line.snap_title': 'Linha rígida: ajustar à horizontal, vertical ou diagonal (manter Shift premido ao arrastar uma extremidade para um ajuste pontual)',
   'line.snap_on': 'Ajuste ativo',
   'line.snap_off': 'Ajuste inativo',
 
@@ -86,15 +86,15 @@ const annotate: Messages['annotate'] = {
   'selection.delete_many_aria_other': 'Eliminar {count} objetos selecionados',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'Enviar para assinatura — partilhar este PDF para alguém o assinar',
+  'sigfield.send_title': 'Enviar para assinatura: partilhar este PDF para alguém o assinar',
   'sigfield.send_aria': 'Enviar para assinatura',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Remover preenchimento',
   'shape.fill': 'Preencher com a cor ativa',
-  'shape.redact_title': 'Rasurar — tapa a área a negro e remove permanentemente o texto ao exportar',
+  'shape.redact_title': 'Rasurar: tapa a área a negro e remove permanentemente o texto ao exportar',
   'shape.redact_aria': 'Rasurar esta área',
-  'redact.to_fill_title': 'Converter numa forma preenchida — o texto por baixo DEIXA de ser removido ao exportar',
+  'redact.to_fill_title': 'Converter numa forma preenchida: o texto por baixo DEIXA de ser removido ao exportar',
   'redact.to_fill_aria': 'Converter esta rasura numa forma preenchida',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ const annotate: Messages['annotate'] = {
 
   // SignatureOptionsModal
   'sig_options.title': 'Opções de assinatura',
-  'sig_options.intro_restyle': 'Altera as etiquetas e o estilo da caneta — os traços desenhados ficam exatamente como foram desenhados. Use a barra sobre a assinatura para redimensionar ou alinhar as etiquetas.',
+  'sig_options.intro_restyle': 'Altera as etiquetas e o estilo da caneta: os traços desenhados ficam exatamente como foram desenhados. Use a barra sobre a assinatura para redimensionar ou alinhar as etiquetas.',
   'sig_options.intro_typed': "Altera as etiquetas e o estilo da tinta. O nome escrito fica tal como o escreveu. Use a barra sobre a assinatura para redimensionar ou alinhar as etiquetas.",
-  'sig_options.intro': 'Altera apenas o nome e a data — a assinatura em si fica exatamente como foi desenhada. Use a barra sobre a assinatura para redimensionar ou alinhar as etiquetas.',
+  'sig_options.intro': 'Altera apenas o nome e a data: a assinatura em si fica exatamente como foi desenhada. Use a barra sobre a assinatura para redimensionar ou alinhar as etiquetas.',
   'sig_options.add_details': 'Adicionar os seus dados',
   'sig_options.details_aria': 'Dados a mostrar por baixo da assinatura',
   'sig_options.add_date': 'Adicionar data',

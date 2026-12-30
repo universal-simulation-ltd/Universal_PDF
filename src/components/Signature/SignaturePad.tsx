@@ -26,6 +26,7 @@ import {
   randomToken,
   type MobileSignPayload
 } from '../../lib/mobileSign'
+import DialogPanel from '../DialogPanel'
 import { useT, intlLocale } from '../../i18n'
 import { formatAttestLocal, verifyPhoneAttestation, type PhoneAttestation } from '../../lib/phoneAttest'
 import { usePhoneAttestStore } from '../../stores/phoneAttestStore'
@@ -619,8 +620,9 @@ export default function SignaturePad() {
           `min(100%,100dvh)` rather than a `vh` cap — `vh` is the LARGE
           viewport on iOS, so a `vh`-capped box can still overrun the visible
           area once the browser chrome shows. */}
-      <div
-        ref={cardRef}
+      <DialogPanel
+        label={mode === 'phone' ? t('sign.send_to_sign') : t('sign.pad_title_draw')} onEscape={cancel}
+        panelRef={cardRef}
         className="bg-white rounded-lg shadow-2xl p-5 max-w-full flex max-h-[min(100%,100dvh)] flex-col"
         style={pinnedTop === null ? undefined : { alignSelf: 'flex-start', marginTop: pinnedTop, maxHeight: `calc(100% - ${pinnedTop}px)` }}
       >
@@ -936,7 +938,7 @@ export default function SignaturePad() {
         </>
         )}
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

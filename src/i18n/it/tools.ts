@@ -27,7 +27,7 @@ const tools: Messages['tools'] = {
   'compress.applied_to_all': 'Compressione: applicata a tutti i file',
   'compress.total_original': 'Totale originale',
   'compress.total_compressed': 'Totale compresso',
-  'compress.batch_progress': 'Compressione {current}/{total} — {pct}%',
+  'compress.batch_progress': 'Compressione {current}/{total}: {pct}%',
   'compress.batch_saved_one': 'Risparmiati {size} ({pct}%) su {count} file',
   'compress.batch_saved_other': 'Risparmiati {size} ({pct}%) su {count} file',
   'compress.save': '⬇ Salva',

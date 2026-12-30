@@ -24,10 +24,10 @@ const annotate: Messages['annotate'] = {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Supprimer',
   'selection.delete_aria': 'Supprimer l’objet sélectionné',
-  'selection.done_to_select': 'Terminé — conserver et revenir à Sélectionner',
-  'selection.done_deselect': 'Terminé — conserver et désélectionner',
+  'selection.done_to_select': 'Terminé : conserver et revenir à Sélectionner',
+  'selection.done_deselect': 'Terminé : conserver et désélectionner',
   'selection.confirm_aria': 'Confirmer et désélectionner',
-  'selection.qr_edit_title': 'Peaufiner ce code QR — lien, style ou identité visuelle',
+  'selection.qr_edit_title': 'Peaufiner ce code QR : lien, style ou identité visuelle',
   'selection.qr_edit_aria': 'Peaufiner ce code QR',
   'selection.every_page': 'Placer sur chaque page', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': 'Ajouté sur {count} autre page', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -69,7 +69,7 @@ const annotate: Messages['annotate'] = {
 
   // AnnotationLayer — line pill
   'line.stroke': 'Épaisseur',
-  'line.snap_title': 'Ligne rigide — aligner à l’horizontale, à la verticale ou en diagonale (maintenez Shift en faisant glisser une extrémité pour un alignement ponctuel)',
+  'line.snap_title': 'Ligne rigide : aligner à l’horizontale, à la verticale ou en diagonale (maintenez Shift en faisant glisser une extrémité pour un alignement ponctuel)',
   'line.snap_on': 'Aligner : oui',
   'line.snap_off': 'Aligner : non',
 
@@ -86,15 +86,15 @@ const annotate: Messages['annotate'] = {
   'selection.delete_many_aria_other': 'Supprimer {count} objets sélectionnés',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'Envoyer pour signature — partager ce PDF pour qu’une personne le signe',
+  'sigfield.send_title': 'Envoyer pour signature : partager ce PDF pour qu’une personne le signe',
   'sigfield.send_aria': 'Envoyer pour signature',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Supprimer le remplissage',
   'shape.fill': 'Remplir avec la couleur active',
-  'shape.redact_title': 'Caviarder — masque la zone en noir et supprime définitivement le texte à l’exportation',
+  'shape.redact_title': 'Caviarder : masque la zone en noir et supprime définitivement le texte à l’exportation',
   'shape.redact_aria': 'Caviarder cette zone',
-  'redact.to_fill_title': 'Transformer en forme remplie — le texte en dessous ne sera PLUS supprimé à l’exportation',
+  'redact.to_fill_title': 'Transformer en forme remplie : le texte en dessous ne sera PLUS supprimé à l’exportation',
   'redact.to_fill_aria': 'Transformer ce caviardage en forme remplie',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ const annotate: Messages['annotate'] = {
 
   // SignatureOptionsModal
   'sig_options.title': 'Options de signature',
-  'sig_options.intro_restyle': 'Modifie les libellés et le style du stylo — les traits que vous avez dessinés restent exactement tels quels. Utilisez la pastille sur la signature pour redimensionner ou aligner les libellés.',
+  'sig_options.intro_restyle': 'Modifie les libellés et le style du stylo : les traits que vous avez dessinés restent exactement tels quels. Utilisez la pastille sur la signature pour redimensionner ou aligner les libellés.',
   'sig_options.intro_typed': "Modifie les libellés et le style de l’encre. Le nom saisi reste tel que vous l’avez tapé. Utilisez la pastille sur la signature pour redimensionner ou aligner les libellés.",
-  'sig_options.intro': 'Modifie uniquement le nom et la date — votre signature elle-même reste exactement telle que dessinée. Utilisez la pastille sur la signature pour redimensionner ou aligner les libellés.',
+  'sig_options.intro': 'Modifie uniquement le nom et la date : votre signature elle-même reste exactement telle que dessinée. Utilisez la pastille sur la signature pour redimensionner ou aligner les libellés.',
   'sig_options.add_details': 'Ajouter vos coordonnées',
   'sig_options.details_aria': 'Coordonnées à afficher sous la signature',
   'sig_options.add_date': 'Ajouter la date',

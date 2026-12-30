@@ -162,7 +162,7 @@ export default function FindBar() {
           placeholder={t('viewer.find.placeholder')}
           className="flex-1 min-w-0 text-sm outline-none placeholder:text-slate-400"
         />
-        <span className="text-[11px] text-slate-400 tabular-nums shrink-0 min-w-[44px] text-right">
+        <span className="text-[11px] text-slate-500 tabular-nums shrink-0 min-w-[44px] text-right">
           {indexing ? '…' : hasQuery ? (count ? `${activeIndex + 1} / ${count}` : '0 / 0') : ''}
         </span>
         <div className="flex items-center shrink-0">

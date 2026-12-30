@@ -26,8 +26,8 @@ export default {
   'default_app_failed': 'Could not change the default.', // making this app the default PDF app failed
 
   // officeToPdf (Word / OpenDocument import)
-  'import_notice_docx': 'Converted from Word — text and structure are preserved, but the original page layout may differ.',
-  'import_notice_odt': 'Converted from OpenDocument — text and structure are preserved, but the original page layout may differ.',
+  'import_notice_docx': 'Converted from Word. Text and structure are preserved, but the original page layout may differ.',
+  'import_notice_odt': 'Converted from OpenDocument. Text and structure are preserved, but the original page layout may differ.',
   'import_dropped_count_one': '{count} character this PDF\'s fonts can\'t write was replaced with “?”.',
   'import_dropped_count_other': '{count} characters this PDF\'s fonts can\'t write were replaced with “?”.',
   'import_dropped_chars_one': 'The character {chars} couldn\'t be written and appears as “?”.',
@@ -36,9 +36,9 @@ export default {
   'import_legacy_rtf': 'Rich Text files (.rtf) can’t be converted here. Save it as .docx and try again.',
   'import_legacy_pages': 'Pages documents can’t be converted here. Export it as Word (.docx) or PDF and try again.', // "Pages" is Apple's word processor
   'import_not_office': 'That file isn’t a Word (.docx) or OpenDocument (.odt) document.',
-  'import_empty': 'That document appears to be empty — there was no text to convert.',
+  'import_empty': 'That document appears to be empty: there was no text to convert.',
   'import_failed': 'Could not convert {name}. It may be password-protected or damaged.',
-  'import_libreoffice_notice': 'Converted with LibreOffice on this computer — the page layout should match the original. Fonts this computer doesn’t have are substituted.',
+  'import_libreoffice_notice': 'Converted with LibreOffice on this computer. The page layout should match the original. Fonts this computer doesn’t have are substituted.',
   'import_wrong_type': 'Please choose a PDF, Word (.docx) or OpenDocument (.odt) file.',
 
   // ocr (progress messages)
@@ -52,7 +52,7 @@ export default {
   // pdfBackup
   'backup_not_json': 'That file isn\'t a Universal PDF backup (it isn\'t valid JSON).',
   'backup_invalid': 'That file isn\'t a Universal PDF backup.',
-  'backup_too_new': 'This backup was made by a newer version of Universal PDF — update the app to open it.',
+  'backup_too_new': 'This backup was made by a newer version of Universal PDF. Update the app to open it.',
 
   // pdfPages
   'pages_keep_one': 'A PDF must keep at least one page',
@@ -97,7 +97,7 @@ export default {
   'merge_none': 'No PDFs to merge',
   'images_none': 'No images to convert',
   'image_decode_failed': 'Could not decode {name}',
-  'image_decode_failed_why': 'Could not decode {name} — {reason}',
+  'image_decode_failed_why': 'Could not decode {name}: {reason}',
 
   // hostedStore
   'hosted_reserve_failed': 'Could not reserve online storage for this PDF.',
@@ -106,7 +106,7 @@ export default {
   // signRequestClient
   'no_response': 'No response', // a server call returned nothing
   'sign_mail_subject': 'Please sign: {docName}',
-  'sign_mail_body': 'Hi,\n\nI\'ve sent you a document to sign — {docName}.\n\nClick here to sign it online (no account needed):\n{link}\n\nThanks!',
+  'sign_mail_body': 'Hi,\n\nI\'ve sent you a document to sign: {docName}.\n\nClick here to sign it online (no account needed):\n{link}\n\nThanks!',
 
   // qr/render
   'qr_no_canvas': 'Canvas is not available in this browser.',
@@ -139,8 +139,8 @@ export default {
   'lock_pin_note': 'A {digits}-digit PIN falls to someone determined in {time}. Use a password instead if the document would genuinely hurt to lose.',
   'lock_password_common': 'This is on every password-guessing list there is. Almost anything else is better.',
   'lock_password_short': 'Short passwords are searched exhaustively. Aim for a phrase of three or four words.',
-  'lock_password_strong': 'Nobody is brute-forcing this. Just make sure you can remember it — there is no way back in without it.',
-  'lock_password_note': 'Roughly {time} to guess by brute force — assuming it is not a phrase somebody would try first.',
+  'lock_password_strong': 'Nobody is brute-forcing this. Just make sure you can remember it: there is no way back in without it.',
+  'lock_password_note': 'Roughly {time} to guess by brute force, assuming it is not a phrase somebody would try first.',
   'lock_pin_digits_only': 'A PIN is digits only.',
   'lock_pin_min': 'A PIN needs at least {min} digits.',
   'lock_password_min': 'A password needs at least {min} characters.',
@@ -152,13 +152,13 @@ export default {
   'lock_password_nonlatin': 'Accented or non-Latin characters can be typed differently by other PDF apps. A password of letters, digits and punctuation is safest.',
   'crypto_insecure': 'This browser will not do encryption on an insecure connection. Open Universal PDF over https:// (or localhost) and try again.',
   'lock_password_required': 'A password is required to lock a PDF.',
-  'lock_check_failed': 'Could not lock this PDF — the password check failed. Nothing has been saved.',
+  'lock_check_failed': 'Could not lock this PDF: the password check failed. Nothing has been saved.',
   'unlock_not_locked': 'This PDF is not locked.',
   'unlock_old_scheme': 'This PDF uses an older encryption scheme Universal PDF cannot open. Try the app that locked it.',
   'unlock_incomplete': 'This PDF says it is locked but its encryption details are incomplete.',
-  'unlock_damaged': 'This PDF was unlocked but part of it could not be read — the file looks damaged.',
+  'unlock_damaged': 'This PDF was unlocked but part of it could not be read: the file looks damaged.',
 
   // heicSniff (adding a picture)
-  'image_empty': '{name} came through empty — try adding it again',
-  'image_unreadable': '{name} could not be read from this device — if it lives in the cloud, open it in your photos app first so it downloads',
+  'image_empty': '{name} came through empty. Try adding it again',
+  'image_unreadable': '{name} could not be read from this device. If it lives in the cloud, open it in your photos app first so it downloads',
 }

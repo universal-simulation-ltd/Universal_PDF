@@ -14,6 +14,7 @@ import { RedactIcon } from '../icons/RedactIcon'
 import { useExportBuild } from './useExportBuild'
 import { SigningRecordNote } from './SigningRecordNote'
 import { FLATTEN_BAR, worthOffering } from './worthOffering'
+import DialogPanel from '../DialogPanel'
 import { useT, type Translator } from '../../i18n'
 import { formatSize } from './formatSize'
 import PagesPicker from './PagesPicker'
@@ -273,7 +274,7 @@ export default function AdvancedExportDialog({ open, onClose }: Props) {
     >
       {/* Same viewport-capped column as the export dialog — see ExportModal for
           why `max-h-[min(100%,100dvh)]` rather than a `vh` cap. */}
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={t('tools.advanced.title')} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">{t('tools.advanced.title')}</h2>
           <button
@@ -560,7 +561,7 @@ export default function AdvancedExportDialog({ open, onClose }: Props) {
             {t('tools.common.cancel')}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – tour delle funzioni',
+  'header': 'Universal PDF: tour delle funzioni',
   'page_of': 'Pagina {n} di {total}',
   'where_both': 'App per telefono: {phone}   ·   Sito web: {web}',
   'where_web': 'Sito web e app per computer: {web}',
   'try_here': 'Prova qui',
 
-  'p1_sub': 'Pagina 1 del tour – annota',
+  'p1_sub': 'Pagina 1 del tour: annota',
   'p1_title': 'Benvenuto',
   'p1_intro': 'Questo è un PDF per fare pratica: prova tutto quello che vuoi. Annulla rimette le cose a posto e niente lascia il tuo dispositivo finché non lo invii. Tutto funziona nell’app per telefono e sul sito web: tocca o fai clic, come preferisci.',
   'p1_contents': 'In questo tour',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Numero di conto',
   'p1_tip': 'Suggerimento: un errore? Annulla rimedia.',
 
-  'p2_sub': 'Pagina 2 del tour – compila',
+  'p2_sub': 'Pagina 2 del tour: compila',
   'p2_title': 'Campi modulo',
   'p2_intro': 'Tocca o fai clic su una casella blu e scrivi. Le tue risposte vengono salvate nel file quando lo salvi o lo invii.',
   'form_head': 'Tocca o fai clic su una casella blu per compilarla',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Crea un documento Word modificabile (.docx) dal testo, sul tuo dispositivo. Titoli, paragrafi ed elenchi passano; colonne, tabelle e immagini no.',
   'p2_tip': 'Suggerimento: le tue risposte finiscono nel file quando lo salvi o lo invii.',
 
-  'p3_sub': 'Pagina 3 del tour – firma e invia',
+  'p3_sub': 'Pagina 3 del tour: firma e invia',
   'p3_title': 'Firma, aggiungi immagini, ordina le pagine',
   'sign_title': 'Firme',
   'sign_body': 'Disegna la tua firma, scrivi il tuo nome o fotografa una firma su carta: la carta sparisce e resta solo l’inchiostro. Tienila e la prossima volta ti aspetta nel tuo cassetto. Poi tocca o fai clic sul riquadro qui sotto per metterla lì.',

@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – visita às funcionalidades',
+  'header': 'Universal PDF: visita às funcionalidades',
   'page_of': 'Página {n} de {total}',
   'where_both': 'App do telemóvel: {phone}   ·   Site: {web}',
   'where_web': 'Site e app para computador: {web}',
   'try_here': 'Experimente aqui',
 
-  'p1_sub': 'Página 1 da visita – anote',
+  'p1_sub': 'Página 1 da visita: anote',
   'p1_title': 'Bem-vindo',
   'p1_intro': 'Este é um PDF para treinar, por isso experimente tudo nele. Anular repõe as coisas e nada sai do seu dispositivo a menos que o envie. Tudo aqui funciona na app do telemóvel e no site: toque ou clique, conforme o que usar.',
   'p1_contents': 'Nesta visita',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Número de conta',
   'p1_tip': 'Dica: enganou-se? Anular resolve.',
 
-  'p2_sub': 'Página 2 da visita – preencha',
+  'p2_sub': 'Página 2 da visita: preencha',
   'p2_title': 'Campos de formulário',
   'p2_intro': 'Toque ou clique numa caixa azul e escreva. As suas respostas ficam no ficheiro quando o guarda ou envia.',
   'form_head': 'Toque ou clique numa caixa azul para a preencher',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Crie um documento Word editável (.docx) com o texto, no seu dispositivo. Títulos, parágrafos e listas passam; colunas, tabelas e imagens não.',
   'p2_tip': 'Dica: as suas respostas vão para o ficheiro quando o guarda ou envia.',
 
-  'p3_sub': 'Página 3 da visita – assine e envie',
+  'p3_sub': 'Página 3 da visita: assine e envie',
   'p3_title': 'Assinar, juntar imagens, ordenar páginas',
   'sign_title': 'Assinaturas',
   'sign_body': 'Desenhe a sua assinatura, escreva o seu nome ou tire uma fotografia a uma assinatura em papel: o papel desaparece e só fica a tinta. Guarde-a e ela espera por si na gaveta da próxima vez. Depois toque ou clique na caixa abaixo para a pôr lá.',

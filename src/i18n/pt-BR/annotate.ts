@@ -24,10 +24,10 @@ const annotate: Messages['annotate'] = {
   // AnnotationLayer — Delete / Confirm / Edit buttons beside a selected object
   'selection.delete': 'Excluir',
   'selection.delete_aria': 'Excluir o objeto selecionado',
-  'selection.done_to_select': 'Concluído — manter e voltar para Selecionar',
-  'selection.done_deselect': 'Concluído — manter e desmarcar',
+  'selection.done_to_select': 'Concluído: manter e voltar para Selecionar',
+  'selection.done_deselect': 'Concluído: manter e desmarcar',
   'selection.confirm_aria': 'Confirmar e desmarcar',
-  'selection.qr_edit_title': 'Afinar este código QR — link, estilo ou marca',
+  'selection.qr_edit_title': 'Afinar este código QR: link, estilo ou marca',
   'selection.qr_edit_aria': 'Afinar este código QR',
   'selection.every_page': 'Colocar em todas as páginas', // button on a selected signature, stamp or picture: copy it onto every other page
   'selection.every_page_done_one': 'Adicionado a mais {count} página', // shown for a moment after Put on every page; {count} = pages it was added to
@@ -69,7 +69,7 @@ const annotate: Messages['annotate'] = {
 
   // AnnotationLayer — line pill
   'line.stroke': 'Traço',
-  'line.snap_title': 'Linha rígida — alinha na horizontal, vertical ou diagonal (segure Shift ao arrastar uma ponta para alinhar só uma vez)',
+  'line.snap_title': 'Linha rígida: alinha na horizontal, vertical ou diagonal (segure Shift ao arrastar uma ponta para alinhar só uma vez)',
   'line.snap_on': 'Alinhar: sim',
   'line.snap_off': 'Alinhar: não',
 
@@ -86,15 +86,15 @@ const annotate: Messages['annotate'] = {
   'selection.delete_many_aria_other': 'Excluir {count} objetos selecionados',
 
   // AnnotationLayer — Send to sign on a selected "Sign here" box
-  'sigfield.send_title': 'Enviar para assinatura — compartilhe este PDF para alguém assinar',
+  'sigfield.send_title': 'Enviar para assinatura: compartilhe este PDF para alguém assinar',
   'sigfield.send_aria': 'Enviar para assinatura',
 
   // AnnotationLayer — Fill / Redact toggles on a box or circle
   'shape.fill_clear': 'Remover preenchimento',
   'shape.fill': 'Preencher com a cor ativa',
-  'shape.redact_title': 'Tarjar — cobre a área de preto e remove o texto permanentemente ao exportar',
+  'shape.redact_title': 'Tarjar: cobre a área de preto e remove o texto permanentemente ao exportar',
   'shape.redact_aria': 'Tarjar esta área',
-  'redact.to_fill_title': 'Transformar em forma preenchida — o texto embaixo NÃO será mais removido ao exportar',
+  'redact.to_fill_title': 'Transformar em forma preenchida: o texto embaixo NÃO será mais removido ao exportar',
   'redact.to_fill_aria': 'Transformar esta tarja em uma forma preenchida',
 
   // AnnotationLayer — fill-vs-redact warning dialog
@@ -116,9 +116,9 @@ const annotate: Messages['annotate'] = {
 
   // SignatureOptionsModal
   'sig_options.title': 'Opções da assinatura',
-  'sig_options.intro_restyle': 'Altera os rótulos e o estilo da caneta — os traços que você desenhou ficam exatamente como estão. Use a barra na assinatura para redimensionar ou alinhar os rótulos.',
+  'sig_options.intro_restyle': 'Altera os rótulos e o estilo da caneta: os traços que você desenhou ficam exatamente como estão. Use a barra na assinatura para redimensionar ou alinhar os rótulos.',
   'sig_options.intro_typed': "Altera os rótulos e o estilo da tinta. O nome digitado fica exatamente como você o digitou. Use a barra na assinatura para redimensionar ou alinhar os rótulos.",
-  'sig_options.intro': 'Altera só o nome e a data — sua assinatura fica exatamente como foi desenhada. Use a barra na assinatura para redimensionar ou alinhar os rótulos.',
+  'sig_options.intro': 'Altera só o nome e a data: sua assinatura fica exatamente como foi desenhada. Use a barra na assinatura para redimensionar ou alinhar os rótulos.',
   'sig_options.add_details': 'Adicionar seus dados',
   'sig_options.details_aria': 'Dados a mostrar abaixo da assinatura',
   'sig_options.add_date': 'Adicionar data',

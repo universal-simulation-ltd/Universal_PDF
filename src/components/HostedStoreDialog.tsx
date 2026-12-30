@@ -4,6 +4,7 @@ import { Chip } from '@unisim/sdk'
 import { usePdfStore } from '../stores/pdfStore'
 import LockedOriginNote from './Lock/LockedOriginNote'
 import { downloadBackup, importBackup } from '../lib/pdfBackup'
+import DialogPanel from './DialogPanel'
 import { useT } from '../i18n'
 import { btnPrimary, btnSecondary, DownloadIcon, Key, UploadIcon } from './buttons'
 
@@ -65,7 +66,7 @@ export default function HostedStoreDialog() {
           100dvh shrinks with iOS's browser chrome, so min() takes whichever is
           actually visible — a `vh` cap does not, because `vh` is the LARGE
           viewport on iOS. */}
-      <div className="flex w-full max-w-lg max-h-[min(100%,100dvh)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+      <DialogPanel label={t('sign.hosted_title')} onEscape={close} className="flex w-full max-w-lg max-h-[min(100%,100dvh)] flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
         <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
           <h2 className="text-base font-bold text-slate-900">{t('sign.hosted_title')}</h2>
           <button onClick={close} aria-label={t('sign.close')} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
@@ -127,7 +128,7 @@ export default function HostedStoreDialog() {
             {importErr && <p className="mt-2 text-sm text-rose-600">{importErr}</p>}
           </div>
         </div>
-      </div>
+      </DialogPanel>
     </div>,
     document.body,
   )

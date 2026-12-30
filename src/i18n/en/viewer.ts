@@ -23,19 +23,19 @@ export default {
   'toolbar.tool_select_help': 'Click to move, resize or edit. On desktop, drag empty space to select many',
   'toolbar.tool_select_area': 'Select area',
   'toolbar.tool_select_area_help': 'Drag a box to select many edits, then move/resize/rotate them together',
-  'toolbar.tool_select_area_touch_help': 'Press and hold, then drag a box to select many edits — a plain swipe still scrolls the document',
+  'toolbar.tool_select_area_touch_help': 'Press and hold, then drag a box to select many edits. A plain swipe still scrolls the document',
   'toolbar.tool_select_area_gesture': 'hold, then drag', // very short hint under a phone button
   'toolbar.tool_select_text': 'Select text',
   'toolbar.tool_select_text_help': "Drag over the PDF's own text to select it, then copy (Ctrl/⌘C)",
   'toolbar.tool_hand': 'Hand', // the pan tool
   'toolbar.tool_hand_help': 'Drag to pan around the PDF without selecting',
   // Toolbar — desktop tool buttons (tooltips)
-  'toolbar.select_group_hand': 'Hand — drag to pan',
-  'toolbar.select_group_area': 'Select area — drag a box',
-  'toolbar.select_group_text': 'Select text — drag to copy the PDF text',
+  'toolbar.select_group_hand': 'Hand: drag to pan',
+  'toolbar.select_group_area': 'Select area: drag a box',
+  'toolbar.select_group_text': 'Select text: drag to copy the PDF text',
   'toolbar.select_group_select': 'Select / move',
-  'toolbar.tool_with_options': '{tool} — tap again or long-press for options', // {tool} is a tool name such as "Free draw"
-  'toolbar.swatch_more_colours': '{colour} — click again for more colours', // {colour} is a colour name such as "Black"
+  'toolbar.tool_with_options': '{tool}: tap again or long-press for options', // {tool} is a tool name such as "Free draw"
+  'toolbar.swatch_more_colours': '{colour}: click again for more colours', // {colour} is a colour name such as "Black"
   'toolbar.custom_colour': 'Custom colour',
   'toolbar.add_colour': 'Add a colour to the toolbar (two at most)', // the rainbow in the colour bar: the colour picked becomes a shortcut
   'toolbar.highlight_size': 'Highlighter size',
@@ -102,15 +102,15 @@ export default {
   'find.fill_white': 'White redaction',
   'find.current_colour': 'Current colour {color}', // {color} is a hex code like #dc2626
   'find.redact_one': 'Redact this 1 match',
-  'find.redact_one_detail': 'Just match {n} of {count} — then jump to the next',
-  'find.redact_one_detail_none': 'The highlighted match — then jump to the next',
-  'find.redact_all_warning': '{title} Automatic search may miss some instances — different spellings, formatting, or scanned text won\'t be caught. Please review the document manually after redacting.', // {title} is the bold sentence below
+  'find.redact_one_detail': 'Just match {n} of {count}, then jump to the next',
+  'find.redact_one_detail_none': 'The highlighted match, then jump to the next',
+  'find.redact_all_warning': '{title} Automatic search may miss some instances: different spellings, formatting, or scanned text won\'t be caught. Please review the document manually after redacting.', // {title} is the bold sentence below
   'find.redact_all_warning_title': 'Double-check before proceeding.',
   'find.redact_all_none': 'Redact all matches',
   'find.redact_all_one': 'Redact all {count} match',
   'find.redact_all_other': 'Redact all {count} matches',
-  'find.redact_all_detail_black': 'Blocks out every match — text is removed on export',
-  'find.redact_all_detail_white': 'Whites out every match — text is removed on export',
+  'find.redact_all_detail_black': 'Blocks out every match: text is removed on export',
+  'find.redact_all_detail_white': 'Whites out every match: text is removed on export',
 
   // FormFieldLayer
   'form.click_to_fill': 'Click to fill: {name}', // {name} is the form field's own name from the PDF
@@ -174,8 +174,8 @@ export default {
   'placement.tap_date': 'Tap where the date should go',
   'placement.click_date': 'Click where the date should go',
   'placement.extra_detail': '“{text}”', // {text} is the name/details/date about to be placed; use your language's quote marks
-  'placement.extra_detail_more_one': '“{text}” — {count} more after this',
-  'placement.extra_detail_more_other': '“{text}” — {count} more after this',
+  'placement.extra_detail_more_one': '“{text}”, {count} more after this',
+  'placement.extra_detail_more_other': '“{text}”, {count} more after this',
   'placement.tap_stamp': 'Tap the page to place your stamp',
   'placement.click_stamp': 'Click the page to place your stamp',
   'placement.tap_signature': 'Tap the page to place your signature',

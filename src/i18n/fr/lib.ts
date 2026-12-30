@@ -26,8 +26,8 @@ const lib: Messages['lib'] = {
   'default_app_failed': 'Impossible de modifier l’application par défaut.',
 
   // officeToPdf (Word / OpenDocument import)
-  'import_notice_docx': 'Converti depuis Word — le texte et la structure sont conservés, mais la mise en page d’origine peut différer.',
-  'import_notice_odt': 'Converti depuis OpenDocument — le texte et la structure sont conservés, mais la mise en page d’origine peut différer.',
+  'import_notice_docx': 'Converti depuis Word. Le texte et la structure sont conservés, mais la mise en page d’origine peut différer.',
+  'import_notice_odt': 'Converti depuis OpenDocument. Le texte et la structure sont conservés, mais la mise en page d’origine peut différer.',
   'import_dropped_count_one': '{count} caractère que les polices de ce PDF ne peuvent pas écrire a été remplacé par « ? ».',
   'import_dropped_count_other': '{count} caractères que les polices de ce PDF ne peuvent pas écrire ont été remplacés par « ? ».',
   'import_dropped_chars_one': 'Le caractère {chars} n’a pas pu être écrit et apparaît sous la forme « ? ».',
@@ -36,9 +36,9 @@ const lib: Messages['lib'] = {
   'import_legacy_rtf': 'Les fichiers texte enrichi (.rtf) ne peuvent pas être convertis ici. Enregistrez-le au format .docx, puis réessayez.',
   'import_legacy_pages': 'Les documents Pages ne peuvent pas être convertis ici. Exportez-le au format Word (.docx) ou PDF, puis réessayez.',
   'import_not_office': 'Ce fichier n’est pas un document Word (.docx) ou OpenDocument (.odt).',
-  'import_empty': 'Ce document semble vide — il n’y avait aucun texte à convertir.',
+  'import_empty': 'Ce document semble vide : il n’y avait aucun texte à convertir.',
   'import_failed': 'Impossible de convertir {name}. Il est peut-être protégé par un mot de passe ou endommagé.',
-  'import_libreoffice_notice': 'Converti avec LibreOffice sur cet ordinateur — la mise en page devrait correspondre à l’original. Les polices absentes de cet ordinateur sont remplacées.',
+  'import_libreoffice_notice': 'Converti avec LibreOffice sur cet ordinateur. La mise en page devrait correspondre à l’original. Les polices absentes de cet ordinateur sont remplacées.',
   'import_wrong_type': 'Veuillez choisir un fichier PDF, Word (.docx) ou OpenDocument (.odt).',
 
   // ocr (progress messages)
@@ -52,7 +52,7 @@ const lib: Messages['lib'] = {
   // pdfBackup
   'backup_not_json': 'Ce fichier n’est pas une sauvegarde Universal PDF (ce n’est pas du JSON valide).',
   'backup_invalid': 'Ce fichier n’est pas une sauvegarde Universal PDF.',
-  'backup_too_new': 'Cette sauvegarde a été créée par une version plus récente d’Universal PDF — mettez l’application à jour pour l’ouvrir.',
+  'backup_too_new': 'Cette sauvegarde a été créée par une version plus récente d’Universal PDF. Mettez l’application à jour pour l’ouvrir.',
 
   // pdfPages
   'pages_keep_one': 'Un PDF doit conserver au moins une page',
@@ -97,7 +97,7 @@ const lib: Messages['lib'] = {
   'merge_none': 'Aucun PDF à fusionner',
   'images_none': 'Aucune image à convertir',
   'image_decode_failed': 'Impossible de décoder {name}',
-  'image_decode_failed_why': 'Impossible de décoder {name} — {reason}',
+  'image_decode_failed_why': 'Impossible de décoder {name} : {reason}',
 
   // hostedStore
   'hosted_reserve_failed': 'Impossible de réserver le stockage en ligne pour ce PDF.',
@@ -139,8 +139,8 @@ const lib: Messages['lib'] = {
   'lock_pin_note': 'Un code PIN à {digits} chiffres cède face à une personne déterminée en {time}. Utilisez plutôt un mot de passe si la perte du document vous porterait vraiment préjudice.',
   'lock_password_common': 'Ce mot de passe figure dans toutes les listes de mots de passe à deviner. Presque n’importe quoi d’autre serait mieux.',
   'lock_password_short': 'Les mots de passe courts sont testés de manière exhaustive. Visez une phrase de trois ou quatre mots.',
-  'lock_password_strong': 'Personne ne le trouvera par force brute. Assurez-vous simplement de pouvoir vous en souvenir — sans lui, impossible de rouvrir le fichier.',
-  'lock_password_note': 'Environ {time} pour le deviner par force brute — à condition que ce ne soit pas une phrase que quelqu’un essaierait en premier.',
+  'lock_password_strong': 'Personne ne le trouvera par force brute. Assurez-vous simplement de pouvoir vous en souvenir : sans lui, impossible de rouvrir le fichier.',
+  'lock_password_note': 'Environ {time} pour le deviner par force brute, à condition que ce ne soit pas une phrase que quelqu’un essaierait en premier.',
   'lock_pin_digits_only': 'Un code PIN ne contient que des chiffres.',
   'lock_pin_min': 'Un code PIN doit comporter au moins {min} chiffres.',
   'lock_password_min': 'Un mot de passe doit comporter au moins {min} caractères.',
@@ -152,15 +152,15 @@ const lib: Messages['lib'] = {
   'lock_password_nonlatin': 'Les caractères accentués ou non latins peuvent être saisis différemment par d’autres applications PDF. Un mot de passe composé de lettres non accentuées, de chiffres et de ponctuation est le plus sûr.',
   'crypto_insecure': 'Ce navigateur refuse le chiffrement sur une connexion non sécurisée. Ouvrez Universal PDF via https:// (ou localhost) et réessayez.',
   'lock_password_required': 'Un mot de passe est nécessaire pour verrouiller un PDF.',
-  'lock_check_failed': 'Impossible de verrouiller ce PDF — la vérification du mot de passe a échoué. Rien n’a été enregistré.',
+  'lock_check_failed': 'Impossible de verrouiller ce PDF : la vérification du mot de passe a échoué. Rien n’a été enregistré.',
   'unlock_not_locked': 'Ce PDF n’est pas verrouillé.',
   'unlock_old_scheme': 'Ce PDF utilise un ancien système de chiffrement qu’Universal PDF ne peut pas ouvrir. Essayez l’application qui l’a verrouillé.',
   'unlock_incomplete': 'Ce PDF indique être verrouillé, mais ses informations de chiffrement sont incomplètes.',
-  'unlock_damaged': 'Ce PDF a été déverrouillé, mais une partie n’a pas pu être lue — le fichier semble endommagé.',
+  'unlock_damaged': 'Ce PDF a été déverrouillé, mais une partie n’a pas pu être lue : le fichier semble endommagé.',
 
   // heicSniff (adding a picture)
-  'image_empty': '{name} est arrivé vide — essayez de l’ajouter à nouveau',
-  'image_unreadable': 'Impossible de lire {name} depuis cet appareil — s’il est stocké dans le cloud, ouvrez-le d’abord dans votre application Photos pour qu’il soit téléchargé',
+  'image_empty': '{name} est arrivé vide. Essayez de l’ajouter à nouveau',
+  'image_unreadable': 'Impossible de lire {name} depuis cet appareil. S’il est stocké dans le cloud, ouvrez-le d’abord dans votre application Photos pour qu’il soit téléchargé',
 
 }
 

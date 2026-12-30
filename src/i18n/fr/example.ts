@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – visite des fonctions',
+  'header': 'Universal PDF : visite des fonctions',
   'page_of': 'Page {n} sur {total}',
   'where_both': 'Appli mobile : {phone}   ·   Site web : {web}',
   'where_web': 'Site web et appli pour ordinateur : {web}',
   'try_here': 'Essayez ici',
 
-  'p1_sub': 'Page 1 de la visite – annotez',
+  'p1_sub': 'Page 1 de la visite : annotez',
   'p1_title': 'Bienvenue',
   'p1_intro': 'Ceci est un PDF d’entraînement : essayez-y tout ce que vous voulez. Annuler remet les choses en place, et rien ne quitte votre appareil tant que vous ne l’envoyez pas. Tout fonctionne dans l’appli mobile et sur le site web : touchez ou cliquez, selon ce que vous utilisez.',
   'p1_contents': 'Dans cette visite',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Numéro de compte',
   'p1_tip': 'Astuce : une erreur ? Annuler la répare.',
 
-  'p2_sub': 'Page 2 de la visite – remplissez',
+  'p2_sub': 'Page 2 de la visite : remplissez',
   'p2_title': 'Champs de formulaire',
   'p2_intro': 'Touchez ou cliquez sur une case bleue et écrivez. Vos réponses sont gardées dans le fichier quand vous l’enregistrez ou l’envoyez.',
   'form_head': 'Touchez ou cliquez sur une case bleue pour la remplir',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Créez un document Word modifiable (.docx) à partir du texte, sur votre appareil. Titres, paragraphes et listes sont repris ; colonnes, tableaux et images ne le sont pas.',
   'p2_tip': 'Astuce : vos réponses vont dans le fichier quand vous l’enregistrez ou l’envoyez.',
 
-  'p3_sub': 'Page 3 de la visite – signez et envoyez',
+  'p3_sub': 'Page 3 de la visite : signez et envoyez',
   'p3_title': 'Signer, ajouter des images, trier les pages',
   'sign_title': 'Signatures',
   'sign_body': 'Dessinez votre signature, tapez votre nom ou prenez en photo une signature sur papier : le papier disparaît, seule l’encre est gardée. Gardez-la, et elle vous attend dans votre tiroir la prochaine fois. Touchez ou cliquez ensuite sur le cadre ci-dessous pour l’y placer.',

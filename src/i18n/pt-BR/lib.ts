@@ -26,8 +26,8 @@ const lib: Messages['lib'] = {
   'default_app_failed': 'Não foi possível alterar o app padrão.',
 
   // officeToPdf (Word / OpenDocument import)
-  'import_notice_docx': 'Convertido do Word — o texto e a estrutura são preservados, mas o layout original das páginas pode ser diferente.',
-  'import_notice_odt': 'Convertido do OpenDocument — o texto e a estrutura são preservados, mas o layout original das páginas pode ser diferente.',
+  'import_notice_docx': 'Convertido do Word. O texto e a estrutura são preservados, mas o layout original das páginas pode ser diferente.',
+  'import_notice_odt': 'Convertido do OpenDocument. O texto e a estrutura são preservados, mas o layout original das páginas pode ser diferente.',
   'import_dropped_count_one': '{count} caractere que as fontes deste PDF não conseguem escrever foi substituído por “?”.',
   'import_dropped_count_other': '{count} caracteres que as fontes deste PDF não conseguem escrever foram substituídos por “?”.',
   'import_dropped_chars_one': 'Não foi possível escrever o caractere {chars}, que aparece como “?”.',
@@ -36,9 +36,9 @@ const lib: Messages['lib'] = {
   'import_legacy_rtf': 'Arquivos Rich Text (.rtf) não podem ser convertidos aqui. Salve como .docx e tente novamente.',
   'import_legacy_pages': 'Documentos do Pages não podem ser convertidos aqui. Exporte como Word (.docx) ou PDF e tente novamente.',
   'import_not_office': 'Esse arquivo não é um documento Word (.docx) nem OpenDocument (.odt).',
-  'import_empty': 'Esse documento parece estar vazio — não havia texto para converter.',
+  'import_empty': 'Esse documento parece estar vazio: não havia texto para converter.',
   'import_failed': 'Não foi possível converter {name}. Ele pode estar protegido com senha ou danificado.',
-  'import_libreoffice_notice': 'Convertido com o LibreOffice neste computador — o layout das páginas deve corresponder ao original. As fontes que este computador não tem são substituídas.',
+  'import_libreoffice_notice': 'Convertido com o LibreOffice neste computador. O layout das páginas deve corresponder ao original. As fontes que este computador não tem são substituídas.',
   'import_wrong_type': 'Escolha um arquivo PDF, Word (.docx) ou OpenDocument (.odt).',
 
   // ocr (progress messages)
@@ -52,7 +52,7 @@ const lib: Messages['lib'] = {
   // pdfBackup
   'backup_not_json': 'Esse arquivo não é um backup do Universal PDF (não é um JSON válido).',
   'backup_invalid': 'Esse arquivo não é um backup do Universal PDF.',
-  'backup_too_new': 'Este backup foi criado por uma versão mais recente do Universal PDF — atualize o app para abri-lo.',
+  'backup_too_new': 'Este backup foi criado por uma versão mais recente do Universal PDF. Atualize o app para abri-lo.',
 
   // pdfPages
   'pages_keep_one': 'Um PDF precisa ter pelo menos uma página',
@@ -97,7 +97,7 @@ const lib: Messages['lib'] = {
   'merge_none': 'Nenhum PDF para juntar',
   'images_none': 'Nenhuma imagem para converter',
   'image_decode_failed': 'Não foi possível decodificar {name}',
-  'image_decode_failed_why': 'Não foi possível decodificar {name} — {reason}',
+  'image_decode_failed_why': 'Não foi possível decodificar {name}: {reason}',
 
   // hostedStore
   'hosted_reserve_failed': 'Não foi possível reservar armazenamento on-line para este PDF.',
@@ -106,7 +106,7 @@ const lib: Messages['lib'] = {
   // signRequestClient
   'no_response': 'Sem resposta',
   'sign_mail_subject': 'Assinatura pendente: {docName}',
-  'sign_mail_body': 'Olá,\n\nEnviei um documento para você assinar — {docName}.\n\nClique aqui para assinar on-line (não precisa de conta):\n{link}\n\nObrigado.',
+  'sign_mail_body': 'Olá,\n\nEnviei um documento para você assinar: {docName}.\n\nClique aqui para assinar on-line (não precisa de conta):\n{link}\n\nObrigado.',
 
   // qr/render
   'qr_no_canvas': 'O canvas não está disponível neste navegador.',
@@ -139,8 +139,8 @@ const lib: Messages['lib'] = {
   'lock_pin_note': 'Um PIN de {digits} dígitos é descoberto por alguém determinado em {time}. Use uma senha se perder o documento puder causar um prejuízo real.',
   'lock_password_common': 'Esta senha está em todas as listas de senhas comuns. Quase qualquer outra é melhor.',
   'lock_password_short': 'Senhas curtas são testadas por completo. Prefira uma frase de três ou quatro palavras.',
-  'lock_password_strong': 'Ninguém vai quebrar esta senha por força bruta. Só garanta que você vai lembrar dela — sem ela não há como entrar.',
-  'lock_password_note': 'Cerca de {time} para adivinhar por força bruta — desde que não seja uma frase que alguém tentaria primeiro.',
+  'lock_password_strong': 'Ninguém vai quebrar esta senha por força bruta. Só garanta que você vai lembrar dela: sem ela não há como entrar.',
+  'lock_password_note': 'Cerca de {time} para adivinhar por força bruta, desde que não seja uma frase que alguém tentaria primeiro.',
   'lock_pin_digits_only': 'Um PIN tem somente dígitos.',
   'lock_pin_min': 'Um PIN precisa ter pelo menos {min} dígitos.',
   'lock_password_min': 'Uma senha precisa ter pelo menos {min} caracteres.',
@@ -152,15 +152,15 @@ const lib: Messages['lib'] = {
   'lock_password_nonlatin': 'Caracteres acentuados ou não latinos podem ser digitados de forma diferente em outros apps de PDF. Uma senha com letras, dígitos e pontuação é mais segura.',
   'crypto_insecure': 'Este navegador não faz criptografia em uma conexão não segura. Abra o Universal PDF via https:// (ou localhost) e tente novamente.',
   'lock_password_required': 'É preciso uma senha para proteger um PDF.',
-  'lock_check_failed': 'Não foi possível proteger este PDF — a verificação da senha falhou. Nada foi salvo.',
+  'lock_check_failed': 'Não foi possível proteger este PDF: a verificação da senha falhou. Nada foi salvo.',
   'unlock_not_locked': 'Este PDF não está protegido.',
   'unlock_old_scheme': 'Este PDF usa um esquema de criptografia antigo que o Universal PDF não consegue abrir. Tente o app que o protegeu.',
   'unlock_incomplete': 'Este PDF diz estar protegido, mas os dados da criptografia estão incompletos.',
-  'unlock_damaged': 'Este PDF foi desbloqueado, mas parte dele não pôde ser lida — o arquivo parece danificado.',
+  'unlock_damaged': 'Este PDF foi desbloqueado, mas parte dele não pôde ser lida: o arquivo parece danificado.',
 
   // heicSniff (adding a picture)
-  'image_empty': '{name} chegou vazio — tente adicionar de novo',
-  'image_unreadable': 'Não foi possível ler {name} neste aparelho — se ele estiver na nuvem, abra-o primeiro no app de fotos para que seja baixado',
+  'image_empty': '{name} chegou vazio. Tente adicionar de novo',
+  'image_unreadable': 'Não foi possível ler {name} neste aparelho. Se ele estiver na nuvem, abra-o primeiro no app de fotos para que seja baixado',
 
 }
 

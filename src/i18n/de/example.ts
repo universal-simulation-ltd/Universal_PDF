@@ -1,11 +1,11 @@
 export default {
-  'header': 'Universal PDF – Funktionstour',
+  'header': 'Universal PDF: Funktionstour',
   'page_of': 'Seite {n} von {total}',
   'where_both': 'Handy-App: {phone}   ·   Website: {web}',
   'where_web': 'Website und Computer-App: {web}',
   'try_here': 'Hier ausprobieren',
 
-  'p1_sub': 'Seite 1 der Tour – markieren und kommentieren',
+  'p1_sub': 'Seite 1 der Tour: markieren und kommentieren',
   'p1_title': 'Willkommen',
   'p1_intro': 'Das ist ein Übungs-PDF, probier also alles daran aus. Rückgängig macht alles wieder gut, und nichts verlässt dein Gerät, solange du es nicht sendest. Alles hier funktioniert in der Handy-App und auf der Website: tippen oder klicken, wie du es gewohnt bist.',
   'p1_contents': 'In dieser Tour',
@@ -25,7 +25,7 @@ export default {
   'bo_account': 'Kontonummer',
   'p1_tip': 'Tipp: Vertan? Rückgängig macht es wieder gut.',
 
-  'p2_sub': 'Seite 2 der Tour – ausfüllen',
+  'p2_sub': 'Seite 2 der Tour: ausfüllen',
   'p2_title': 'Formularfelder',
   'p2_intro': 'Tippe oder klicke auf ein blaues Feld und schreib los. Deine Antworten landen in der Datei, wenn du sie speicherst oder sendest.',
   'form_head': 'Tippe oder klicke auf ein blaues Feld, um es auszufüllen',
@@ -45,7 +45,7 @@ export default {
   'word_body': 'Mach aus dem Text ein bearbeitbares Word-Dokument (.docx), direkt auf deinem Gerät. Überschriften, Absätze und Listen kommen mit; Spalten, Tabellen und Bilder nicht.',
   'p2_tip': 'Tipp: Deine Antworten kommen in die Datei, wenn du sie speicherst oder sendest.',
 
-  'p3_sub': 'Seite 3 der Tour – unterschreiben und senden',
+  'p3_sub': 'Seite 3 der Tour: unterschreiben und senden',
   'p3_title': 'Unterschreiben, Bilder, Seiten ordnen',
   'sign_title': 'Unterschriften',
   'sign_body': 'Zeichne deine Unterschrift, tippe deinen Namen oder fotografiere eine Unterschrift auf Papier: Das Papier verschwindet, nur die Tinte bleibt. Behalte sie, dann wartet sie beim nächsten Mal in deiner Schublade. Tippe oder klicke dann auf das Feld unten, um sie dort hinzusetzen.',

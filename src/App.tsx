@@ -834,7 +834,7 @@ export default function App() {
                   entries. Diagnosing a stale install otherwise means Windows
                   Settings or the exe's properties — see how long it took to
                   establish which build was installed on 2026-08-27. */}
-              <span className="text-slate-400 tabular-nums" title={APP_BUILD_LABEL}>
+              <span className="text-slate-500 tabular-nums" title={APP_BUILD_LABEL}>
                 v{__APP_VERSION__}
               </span>
             </div>

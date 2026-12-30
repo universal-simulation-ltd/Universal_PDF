@@ -5,6 +5,7 @@ import { downloadZip } from '../../lib/zip'
 import { usePdfStore } from '../../stores/pdfStore'
 import { useExitGuard } from '../../stores/exitGuard'
 import { saveBlob } from '@unisim/media/save'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { formatSize } from '../Export/formatSize'
 import { notice } from '../../lib/notice'
@@ -112,7 +113,7 @@ export default function ConvertDialog({ initialMode, onClose, initialPdf }: Prop
           everything below it scrolls. `min(100%,100dvh)` rather than a `vh`
           cap — `vh` is the LARGE viewport on iOS, so a `vh`-capped box can
           still overrun the visible area once the browser chrome shows. */}
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={t('tools.convert.title')} onEscape={busy ? undefined : onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">{t('tools.convert.title')}</h2>
           <button
@@ -260,9 +261,9 @@ export default function ConvertDialog({ initialMode, onClose, initialPdf }: Prop
               <div className="mt-3 max-h-40 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
                 {images.map((f, i) => (
                   <div key={i} className="flex items-center gap-2 px-3 py-1.5 text-sm">
-                    <span className="w-5 text-right tabular-nums text-slate-400">{i + 1}</span>
+                    <span className="w-5 text-right tabular-nums text-slate-500">{i + 1}</span>
                     <span className="truncate flex-1 text-slate-700" title={f.name}>{f.name}</span>
-                    <span className="text-xs text-slate-400 tabular-nums shrink-0">{formatSize(t, f.size)}</span>
+                    <span className="text-xs text-slate-500 tabular-nums shrink-0">{formatSize(t, f.size)}</span>
                   </div>
                 ))}
               </div>
@@ -294,7 +295,7 @@ export default function ConvertDialog({ initialMode, onClose, initialPdf }: Prop
           </>
         )}
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

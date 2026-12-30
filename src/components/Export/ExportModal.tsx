@@ -10,6 +10,7 @@ import { useExportBuild } from './useExportBuild'
 import { SigningRecordNote } from './SigningRecordNote'
 import { useFlattenedCopy } from './useFlattenedCopy'
 import { FLATTEN_BAR, LOSSLESS_BAR, worthOffering } from './worthOffering'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { formatNumber, formatSize } from './formatSize'
 import LockedOriginNote from '../Lock/LockedOriginNote'
@@ -195,7 +196,7 @@ export default function ExportModal({ open, onClose }: Props) {
           does not, because `vh` is the LARGE viewport on iOS. The title row
           and the Cancel row sit OUTSIDE the scrolling middle, so neither can
           be scrolled off a 390x844 screen. */}
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={t('tools.export.title')} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-lg flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900">{t('tools.export.title')}</h2>
           <button
@@ -258,7 +259,7 @@ export default function ExportModal({ open, onClose }: Props) {
               {showVariantTabs && (
               <div className="u-tabs m-2" role="tablist">
                 <VariantTab selected={effectiveTab === 'original'} onSelect={() => setTab('original')} label={t('tools.compress.original')}>
-                  <span className="text-[11px] text-slate-400 tabular-nums font-normal">{formatSize(t, origSize)}</span>
+                  <span className="text-[11px] text-slate-500 tabular-nums font-normal">{formatSize(t, origSize)}</span>
                 </VariantTab>
                 {didShrink && (
                   <VariantTab selected={effectiveTab === 'compressed'} onSelect={() => setTab('compressed')} label={t('tools.compress.compressed')}>
@@ -457,7 +458,7 @@ export default function ExportModal({ open, onClose }: Props) {
             {t('tools.common.cancel')}
           </button>
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

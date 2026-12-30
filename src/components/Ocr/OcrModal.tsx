@@ -1,6 +1,7 @@
 import { ocrModelsBundled } from '../../lib/ocr'
 import { OCR_LANGUAGES } from '../../lib/ocrLanguages'
 import { downloadPdfBytes } from '../../lib/download'
+import DialogPanel from '../DialogPanel'
 import { useT } from '../../i18n'
 import { useOcr } from './useOcr'
 import { btnPrimary, btnSecondary } from '../buttons'
@@ -47,7 +48,7 @@ export default function OcrModal({ sourceBytes, fileName, onClose, onOpen }: Pro
           everything below it scrolls. `min(100%,100dvh)` rather than a `vh`
           cap — `vh` is the LARGE viewport on iOS, so a `vh`-capped box can
           still overrun the visible area once the browser chrome shows. */}
-      <div className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md flex max-h-[min(100%,100dvh)] flex-col">
+      <DialogPanel label={t('tools.ocr.title')} onEscape={phase === 'running' ? undefined : onClose} className="bg-white rounded-xl shadow-2xl p-5 w-full max-w-md flex max-h-[min(100%,100dvh)] flex-col">
         <div className="flex shrink-0 items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
             <span aria-hidden="true">🔎</span>
@@ -121,7 +122,7 @@ export default function OcrModal({ sourceBytes, fileName, onClose, onOpen }: Pro
             </div>
             <div className="mt-2 flex items-center justify-between text-sm">
               <span className="text-slate-600">{progress.message}</span>
-              <span className="text-slate-400 tabular-nums">{pct}%</span>
+              <span className="text-slate-500 tabular-nums">{pct}%</span>
             </div>
           </div>
         )}
@@ -200,7 +201,7 @@ export default function OcrModal({ sourceBytes, fileName, onClose, onOpen }: Pro
           </div>
         )}
         </div>
-      </div>
+      </DialogPanel>
     </div>
   )
 }

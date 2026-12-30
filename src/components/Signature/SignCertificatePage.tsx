@@ -127,7 +127,7 @@ export default function SignCertificatePage({ certId }: { certId: string }) {
             {parties.map((p, i) => (
               <div key={i} className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                 <span className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400">{p.role === 'requester' ? t('sign.cert_requester') : t('sign.cert_recipient')}</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-500">{p.role === 'requester' ? t('sign.cert_requester') : t('sign.cert_recipient')}</span>
                   <span className="block truncate text-sm text-slate-700">{p.email || '—'}</span>
                 </span>
                 <span className={`shrink-0 text-xs font-semibold ${p.status === 'signed' ? 'text-emerald-700' : 'text-slate-400'}`}>
@@ -174,7 +174,7 @@ export default function SignCertificatePage({ certId }: { certId: string }) {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wide text-slate-500">
                   <th className="py-2 pr-3">{t('sign.cert_col_when')}</th>
                   <th className="py-2 pr-3">{t('sign.cert_col_who')}</th>
                   <th className="py-2 pr-3">{t('sign.cert_col_action')}</th>

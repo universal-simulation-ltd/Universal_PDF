@@ -57,7 +57,7 @@ export default function JobRow({ cards, busy }: { cards: JobCard[]; busy: string
 
   return (
     <section aria-labelledby="pdf-landing-jobs" className="mt-10 lg:mt-12 min-w-0">
-      <h2 id="pdf-landing-jobs" className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+      <h2 id="pdf-landing-jobs" className="text-sm font-semibold uppercase tracking-wide text-slate-600">
         {t('app.landing_jobs_title')}
       </h2>
       <div className="relative mt-3">
@@ -99,7 +99,7 @@ export default function JobRow({ cards, busy }: { cards: JobCard[]; busy: string
                 </span>
                 <span className="flex flex-col gap-0.5 min-w-0">
                   <span className={`text-[14px] font-bold leading-tight ${c.primary ? 'text-cobalt-deep' : 'text-slate-900'}`}>{mine && c.busyLabel ? c.busyLabel : c.label}</span>
-                  <span className="text-[12px] leading-snug text-slate-500">{c.note}</span>
+                  <span className="text-[12px] leading-snug text-slate-600">{c.note}</span>
                 </span>
               </button>
             )

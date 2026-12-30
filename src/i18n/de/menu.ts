@@ -7,7 +7,7 @@ const menu: Messages['menu'] = {
   'info_help': 'Was bewirkt „{label}“?',
   // FileMenu — current file header and rename editor
   'current_file': 'Aktuelle Datei',
-  'current_file_title': '{name} – zum Umbenennen klicken',
+  'current_file_title': '{name}: zum Umbenennen klicken',
   'current_file_rename': '{name} umbenennen',
   'rename_pdf': 'PDF umbenennen',
   'rename_new_name': 'Neuer Dateiname',
@@ -31,9 +31,9 @@ const menu: Messages['menu'] = {
   'ocr': 'Durchsuchbar machen (OCR)',
   'ocr_info': 'Liest ein gescanntes PDF direkt auf dem Gerät, damit du seinen Text suchen und markieren kannst.',
   'merge': 'Mit anderem PDF zusammenfügen',
-  'merge_info': 'Füge diese Datei mit anderen zusammen – und ändere vor dem Exportieren die Reihenfolge.',
+  'merge_info': 'Füge diese Datei mit anderen zusammen. Ändere vor dem Exportieren die Reihenfolge.',
   'compare': 'Mit einem anderen PDF vergleichen',
-  'compare_info': 'Sieh, was sich zwischen zwei Versionen geändert hat – Seite für Seite und Wort für Wort.',
+  'compare_info': 'Sieh, was sich zwischen zwei Versionen geändert hat, Seite für Seite und Wort für Wort.',
   'convert': 'In Bilder umwandeln',
   'convert_info': 'Wandelt jede Seite in PNG oder JPG um (bei mehreren Seiten als ZIP).',
   'word': 'Als Word exportieren', // Advanced menu row: make a .docx of the PDF's text
@@ -41,9 +41,9 @@ const menu: Messages['menu'] = {
   'advanced_export': 'Erweiterter Export',
   'advanced_export_info': 'Seiten zu Bildern reduzieren, mit einem Passwort schützen, Metadaten behalten oder entfernen.',
   'metadata': 'Dokument-Metadaten',
-  'metadata_info': 'Sieh nach, wen und was diese Datei nennt – und entferne es.',
+  'metadata_info': 'Sieh nach, wen und was diese Datei nennt, und entferne es.',
   'page_numbers': 'Seitenzahlen', // Advanced menu row: opens the page numbers dialog
-  'page_numbers_info': 'Jede Seite unten nummerieren – links, mittig oder rechts.',
+  'page_numbers_info': 'Jede Seite unten nummerieren: links, mittig oder rechts.',
   'knowledge_base_info': 'Wie jedes Werkzeug funktioniert, mit Anleitungen zum Herunterladen.', // under the SDK's own "Knowledge base" label
   // FileMenu — Redact
   'redact': 'Schwärzen',
