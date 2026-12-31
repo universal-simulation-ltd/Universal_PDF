@@ -1486,7 +1486,7 @@ export default function AnnotationLayer({ pageIndex, width, height, scale }: Pro
   // Listened for only by a page that HOLDS part of the selection, so the
   // twenty-odd stages in the band aren't all answering every keypress. And not
   // while a text box on this page is being edited: there Escape belongs to the
-  // editor, which discards the edit (see the rich-text editor's onKeyDown).
+  // editor, which ends the edit (see the rich-text editor's onKeyDown).
   //
   // ⚠️ `defaultPrevented` and the target check are both needed. The editor's
   // own Escape unmounts it, so by the time this window listener runs the focus
@@ -5957,6 +5957,13 @@ function TextEditor({
           commit()
         } else if (e.key === 'Escape') {
           e.preventDefault()
+          // A box being typed for the first time has nothing to go back to:
+          // Escape finishes it and keeps the words. On one that already had
+          // words it still puts those back.
+          if (!annotation.text.trim() && ref.current?.textContent?.trim()) {
+            commit()
+            return
+          }
           // Block the trailing blur (fired as we unmount) from committing the
           // discarded edits over the original annotation.
           committedRef.current = true

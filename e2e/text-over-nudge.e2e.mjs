@@ -138,7 +138,7 @@ check(
 check('the signature was not selected', afterClick.selectedId !== 'sig-1', afterClick.selectedId)
 check('the Text tool is still in hand', afterClick.tool === 'text', afterClick.tool)
 
-// Type something, then Enter to keep it (Escape would cancel the edit).
+// Type something, then Enter to keep it (Escape keeps it too when the box is new).
 await page.keyboard.type('Jo Bloggs')
 await page.keyboard.press('Enter')
 await page.waitForTimeout(300)
@@ -157,6 +157,33 @@ check(
   JSON.stringify(onText.annotations)
 )
 check('the text is selected', onText.selectedId === typed.id, onText.selectedId)
+
+console.log('\nEscape in a new text box keeps the words; in an old one it puts them back')
+{
+  const words = () => page.evaluate(() => window.__stores.ann.getState().annotations.filter((a) => a.type === 'text').map((a) => a.text))
+  const at = (x, y) => [Math.round(pageBox.x + x * k), Math.round(pageBox.y + y * k)]
+  await page.evaluate(() => { const s = window.__stores.ann.getState(); s.setSelected(null); s.setTool('text') })
+  await page.mouse.click(...at(300, 420))
+  await page.waitForTimeout(500)
+  await page.keyboard.type('Keep me')
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  check('new box: the words stay', (await words()).includes('Keep me'), JSON.stringify(await words()))
+  await page.evaluate(() => { const s = window.__stores.ann.getState(); s.setSelected(null); s.setTool('select') })
+  await page.mouse.dblclick(...at(308, 426))
+  await page.waitForTimeout(500)
+  await page.keyboard.type('changed')
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  check('old box: its words come back', (await words()).includes('Keep me') && !(await words()).some((w) => /changed/.test(w)), JSON.stringify(await words()))
+  await page.evaluate(() => { const s = window.__stores.ann.getState(); s.setSelected(null); s.setTool('text') })
+  const n = (await words()).length
+  await page.mouse.click(...at(300, 560))
+  await page.waitForTimeout(500)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  check('an empty new box still goes', (await words()).length === n, JSON.stringify(await words()))
+}
 
 console.log('\narrow keys move the selection one screen pixel')
 await page.evaluate(() => {
