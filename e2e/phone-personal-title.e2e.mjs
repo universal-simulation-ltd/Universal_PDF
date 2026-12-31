@@ -214,7 +214,7 @@ console.log('\na guest gets the product, not a stranger’s name')
 {
   const { context, page } = await phone(360, null)
   const bar = await readBar(page)
-  check('the bar says "Universal PDF"', bar.title === 'Universal PDF', JSON.stringify(bar))
+  check('the bar says "PDF", the short name a phone has room for', bar.title === 'PDF', JSON.stringify(bar))
   check('there is no profile pill', bar.pill === null, JSON.stringify(bar.pill))
   check('Tune this app is there instead', bar.tune === true)
   await context.close()
