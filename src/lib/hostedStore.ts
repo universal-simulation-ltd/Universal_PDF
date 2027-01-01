@@ -94,35 +94,42 @@ export async function storeForSignRequest(
   return { ok: true, uploadId: consumed.upload_id, storagePath: path, fileName }
 }
 
-/** Remove what a revoked sign request had stored: the copy it was sent with
- *  and, if one party had already signed, the signed copy. Best-effort and
- *  called AFTER the request row is gone — a leftover file is a tidy-up miss,
- *  but a request whose document vanished first would greet its recipient with
- *  "no longer stored".
+/** Remove what a deleted sign request had stored from this browser: the copy
+ *  it was sent with, and its ledger row. Best-effort and called AFTER the
+ *  request row is gone: a leftover file is a tidy-up miss, but a request whose
+ *  document vanished first would greet its recipient with "no longer stored".
  *
- *  `signedCopyPath` must be read before the request row is deleted; the
- *  upload's ledger row outlives it (the foreign key only nulls). */
+ *  The SIGNED copies are not removed here. A browser may not delete under
+ *  `<org>/pdf/signed/` or `personal/<user>/pdf_sign/signed/` (platform 0439):
+ *  deleting the request's row queues them, and the nightly clean-up removes
+ *  them. None of the paths below is in a signed folder. */
 export async function removeSignRequestFiles(
   supabase: Supabase,
   uploadId: string | null,
-  signedCopyPath: string | null,
 ): Promise<void> {
+  if (!uploadId) return
   const paths: string[] = []
-  if (signedCopyPath) paths.push(signedCopyPath)
-  if (uploadId) {
-    const { data: row } = await supabase
-      .from('hosted_uploads')
-      .select('id, org_id, storage_path, file_name')
-      .eq('id', uploadId)
-      .maybeSingle()
-    // Every path the bytes could be under: requests made before 0227 were
-    // stored as `pdf`, and the oldest of those were filed as `pending`. A
-    // personal row (no company, 0228) has only ever had its recorded path.
-    if (row?.org_id) paths.push(...hostedPdfPathCandidates(row))
-    else if (row?.storage_path) paths.push(row.storage_path)
+  const { data: row } = await supabase
+    .from('hosted_uploads')
+    .select('id, org_id, storage_path, file_name')
+    .eq('id', uploadId)
+    .maybeSingle()
+  // Every path the bytes could be under: requests made before 0227 were
+  // stored as `pdf`, and the oldest of those were filed as `pending`. A
+  // personal row (no company, 0228) has only ever had its recorded path.
+  if (row?.org_id) paths.push(...hostedPdfPathCandidates(row))
+  else if (row?.storage_path) paths.push(row.storage_path)
+  // One remove() for all of them: storage skips a path that is missing or
+  // refused and still removes the rest, and a failure here must not stop the
+  // ledger row below being handed back.
+  if (paths.length > 0) {
+    try {
+      await supabase.storage.from(HOSTED_BUCKET).remove(paths)
+    } catch {
+      /* the ledger row is still refunded */
+    }
   }
-  if (paths.length > 0) await supabase.storage.from(HOSTED_BUCKET).remove(paths)
-  if (uploadId) await refundHostedUpload(supabase, uploadId)
+  await refundHostedUpload(supabase, uploadId)
 }
 
 /** Open a signed copy filed by a sign-request recipient (it lives under

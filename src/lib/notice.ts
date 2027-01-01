@@ -12,11 +12,15 @@
 type Notifier = (message: string) => void
 type TextAsker = (question: string, value: string) => Promise<string | null>
 export interface ConfirmQuestion {
+  /** A short heading over the message, for a question that needs one. */
+  title?: string
   message: string
   /** The confirming button's words: say what it does. */
   confirmLabel: string
   /** A destructive action: the button is red. */
   danger?: boolean
+  /** The other button's words, where "Cancel" would be the wrong answer to the question. */
+  cancelLabel?: string
 }
 type Confirmer = (question: ConfirmQuestion) => Promise<boolean>
 
@@ -63,5 +67,5 @@ export function askText(question: string, value = ''): Promise<string | null> {
 /** Ask yes or no. Resolves with false when the question is dismissed. */
 export function askConfirm(question: ConfirmQuestion): Promise<boolean> {
   if (confirmer) return confirmer(question)
-  return Promise.resolve(window.confirm(question.message))
+  return Promise.resolve(window.confirm(question.title ? `${question.title}\n\n${question.message}` : question.message))
 }

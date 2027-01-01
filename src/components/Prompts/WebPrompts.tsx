@@ -141,6 +141,8 @@ function QuestionBox({ question, onAnswer }: { question: Question; onAnswer: (ye
   }, [])
 
   const message = question.kind === 'text' ? question.message : question.q.message
+  const title = question.kind === 'confirm' ? question.q.title : undefined
+  const cancelLabel = (question.kind === 'confirm' ? question.q.cancelLabel : undefined) ?? t('tools.common.cancel')
   return (
     <div
       className="fixed inset-0 z-[130] flex items-center justify-center bg-black/40 p-4"
@@ -152,7 +154,8 @@ function QuestionBox({ question, onAnswer }: { question: Question; onAnswer: (ye
         ref={box}
         role={question.kind === 'text' ? 'dialog' : 'alertdialog'}
         aria-modal="true"
-        aria-labelledby={id}
+        aria-labelledby={title ? `${id}-title` : id}
+        aria-describedby={title ? id : undefined}
         data-question={question.kind}
         className="w-full max-w-sm rounded-xl bg-white p-5 shadow-2xl"
         onSubmit={(e) => {
@@ -160,6 +163,11 @@ function QuestionBox({ question, onAnswer }: { question: Question; onAnswer: (ye
           onAnswer(true, text)
         }}
       >
+        {title && (
+          <h2 id={`${id}-title`} data-question-title className="mb-2 text-base font-bold text-slate-900">
+            {title}
+          </h2>
+        )}
         <label id={id} htmlFor={question.kind === 'text' ? `${id}-text` : undefined} className="block whitespace-pre-line text-sm text-slate-800">
           {message}
         </label>
@@ -178,7 +186,7 @@ function QuestionBox({ question, onAnswer }: { question: Question; onAnswer: (ye
         )}
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <button type="button" onClick={() => onAnswer(false)} className={btnSecondary}>
-            {t('tools.common.cancel')}
+            {cancelLabel}
           </button>
           <button type="submit" data-first={question.kind === 'confirm' ? '' : undefined} className={danger ? btnDanger : btnPrimary}>
             {!danger && <Key><CheckIcon /></Key>}

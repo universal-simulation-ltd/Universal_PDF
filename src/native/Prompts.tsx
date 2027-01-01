@@ -22,7 +22,7 @@ export function usePhonePrompts() {
       const t = getT()
       return phonePrompt({ message: question, value, inputMode: 'url', confirmLabel: t('phone.done'), cancelLabel: t('phone.cancel') })
     })
-    const offConfirm = setConfirmer((q) => phoneConfirm({ ...q, cancelLabel: getT()('phone.cancel') }))
+    const offConfirm = setConfirmer((q) => phoneConfirm({ ...q, cancelLabel: q.cancelLabel ?? getT()('phone.cancel') }))
     return () => {
       offNotice()
       offConfirm()

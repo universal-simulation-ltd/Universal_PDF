@@ -4,10 +4,10 @@ import {
   useUniversal,
   useUser,
   useOrg,
+  useOrgRole,
   useSignRequests,
   createSignRequest,
   updateSignRequestRecipient,
-  deleteSignRequest,
   SignInDialog,
   Chip,
   ValueChip,
@@ -33,6 +33,7 @@ import {
 import DialogPanel from './DialogPanel'
 import { useT, intlLocale, type MessageKey } from '../i18n'
 import { askConfirm } from '../lib/notice'
+import { canDeleteFinishedSignRequest, deleteSignRequestRow, isFinishedSignRequest } from '../lib/signDelete'
 import { btnPrimary, btnSecondary, btnSecondarySm } from './buttons'
 
 // Human labels for a request's signing state (either-order two-party flow).
@@ -140,10 +141,23 @@ export default function SendToSignDialog() {
   // Delete selected and Clear. Delete, not Remove: each one goes for good —
   // its links stop working and its stored copy is deleted, exactly what the
   // row's own Revoke does. A finished request has no tick box (and no Revoke):
-  // its certificate is the record of the signing. Above the early return, like
-  // every hook here.
-  const isDone = (r: SignRequest) => r.status === 'completed' || r.status === 'signed'
+  // its certificate is the record of the signing, kept until the date on it.
+  // Above the early return, like every hook here.
+  const isDone = isFinishedSignRequest
   const sel = useSelection(requests.filter((r) => !isDone(r)).map((r) => r.id))
+  // A finished request can still be deleted early, one at a time and after a
+  // warning, by an owner or admin of its company, or by the sender of a
+  // personal one (the owner's decision, 2027-01-01; the platform enforces it,
+  // 0439). A member is shown no Delete, and neither is anyone while the role
+  // read is out or failed.
+  const orgRole = useOrgRole()
+  const canDeleteDone = (r: SignRequest) =>
+    canDeleteFinishedSignRequest(r, {
+      userId,
+      activeOrgId,
+      role: orgRole.role,
+      roleUnknown: orgRole.loading || !!orgRole.error,
+    })
   if (!open) return null
 
   const signedIn = !!session?.user && session.user.is_anonymous !== true
@@ -353,19 +367,22 @@ export default function SendToSignDialog() {
     if (res.code === 'completed' || res.code === 'expired') refreshList()
   }
 
-  /** Revoke one request: the row goes (every party link with it) and so does its stored copy. Null, or what went wrong. */
+  /** Delete one request: the row goes first (every party link with it), then
+   *  the copy it was sent with. Its signed copies are the platform's to remove:
+   *  deleting the row queues them for the nightly clean-up, and a browser may
+   *  not delete them. Null, or what went wrong, in the app's words when the
+   *  platform refused (only an owner or admin deletes a signed document). */
   async function revokeOne(req: SignRequest): Promise<string | null> {
-    // Read before the row goes: the signed copy's path lives only on it.
-    const { data: row } = await supabase
-      .from('pdf_sign_requests')
-      .select('latest_storage_path')
-      .eq('id', req.id)
-      .maybeSingle()
-    const res = await deleteSignRequest(supabase, req.id)
-    if (!res.ok) return res.error ?? t('sign.send_could_not_revoke')
+    const res = await deleteSignRequestRow(supabase, req.id)
+    if (!res.ok) {
+      if (!res.refused) return res.error || t('sign.send_could_not_revoke')
+      // The list on screen was out of date (a role changed, say): read it again.
+      orgRole.refresh()
+      return t('sign.send_delete_signed_refused')
+    }
     if (minted?.id === req.id) setMinted(null)
-    // A revoked request's document is not kept: nothing else stores PDFs.
-    removeSignRequestFiles(supabase, req.upload_id, (row?.latest_storage_path as string | null) ?? null).catch(() => {})
+    // A deleted request's document is not kept: nothing else stores PDFs.
+    removeSignRequestFiles(supabase, req.upload_id).catch(() => {})
     return null
   }
 
@@ -380,6 +397,19 @@ export default function SendToSignDialog() {
     } finally {
       setBusy(false)
     }
+  }
+
+  /** Delete a fully signed request early: asked first, in the app's own dialog. */
+  async function onDeleteSigned(req: SignRequest) {
+    if (busy) return
+    const yes = await askConfirm({
+      title: t('sign.send_delete_signed_title'),
+      message: t('sign.send_delete_signed_body'),
+      confirmLabel: t('sign.send_delete_many_button'),
+      cancelLabel: t('sign.send_delete_signed_keep'),
+      danger: true,
+    })
+    if (yes) await onRevoke(req)
   }
 
   // Delete selected: each ticked request the way its own Revoke goes, one
@@ -724,7 +754,7 @@ export default function SendToSignDialog() {
                       const reminder = reminders[r.id]
                       return (
                         <li key={r.id} className="rounded-lg border border-slate-200 bg-slate-50 p-2" data-sign-request={r.id}>
-                         <div className="flex items-center gap-3">
+                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                           {done ? (
                             // Lines the names up with the rows that have a tick box.
                             <span className="w-5 shrink-0" aria-hidden="true" />
@@ -736,7 +766,7 @@ export default function SendToSignDialog() {
                               className="shrink-0"
                             />
                           )}
-                          <span className="min-w-0 flex-1">
+                          <span className="min-w-[7rem] flex-1">
                             <span className="block truncate text-xs font-medium text-slate-700">{r.doc_name || 'document.pdf'}</span>
                             <span className="block text-[10px] text-slate-400">
                               {r.recipient_email ? `${t('sign.send_to_recipient', { email: r.recipient_email })} · ` : ''}{new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
@@ -776,6 +806,17 @@ export default function SendToSignDialog() {
                               title={t('sign.send_revoke_title')}
                             >
                               {t('sign.send_revoke')}
+                            </button>
+                          )}
+                          {done && canDeleteDone(r) && (
+                            <button
+                              type="button"
+                              onClick={() => void onDeleteSigned(r)}
+                              disabled={busy}
+                              className="shrink-0 rounded-md px-2 py-1.5 text-xs font-medium text-slate-400 hover:text-rose-600 disabled:opacity-50"
+                              data-testid="delete-signed"
+                            >
+                              {t('sign.send_delete_many_button')}
                             </button>
                           )}
                          </div>

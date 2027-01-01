@@ -11,7 +11,9 @@
 //
 // What is pinned:
 //   • a tick box on each request that can still be revoked; the completed one
-//     has none (its certificate is the record); with nothing ticked the bar is
+//     has none (its certificate is the record; its sender, as here, deletes
+//     it early on its own, after a warning: e2e/delete-signed.e2e.mjs); with
+//     nothing ticked the bar is
 //     an empty strip — no Select all (SDK 0.256.0: Select all only once a row
 //     is ticked, James's 2026-11-30 global rule);
 //   • ticking shows Select all, the count, Delete selected (the danger rank:

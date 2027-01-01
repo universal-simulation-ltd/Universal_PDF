@@ -326,6 +326,10 @@ export default {
   'send_delete_many_other': 'Delete {count} sign requests? Their links stop working and the copies stored online are deleted. This cannot be undone.',
   'send_delete_many_button': 'Delete',
   'send_delete_many_failed': '{count} could not be deleted: {error}', // after Delete selected, when some failed
+  'send_delete_signed_title': 'Delete this signed document?', // heading of the confirm shown before a fully signed request is deleted early (owners and admins of the company, or the sender of a personal one)
+  'send_delete_signed_body': 'It is fully signed. Deleting it removes the signed copies and the signing record, and its certificate link will stop working. The files are removed overnight. This cannot be undone.', // that confirm: the certificate link is the public page that proves the signing
+  'send_delete_signed_keep': 'Keep', // the button that leaves the signed document where it is
+  'send_delete_signed_refused': 'Only an owner or admin of the company can delete a signed document.', // shown when the server refuses the delete of a fully signed request
   'send_remind': 'Remind',
   'send_reminding': 'Sending…',
   'send_reminded': 'Reminder sent',

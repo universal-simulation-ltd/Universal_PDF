@@ -78,6 +78,8 @@
     "test:pdf-settings": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/pdfSettings.test.mjs",
     "test:tune-sync": "node e2e/tune-sync.e2e.mjs",
     "test:signature-vault": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/signatureVault.test.mjs",
+    "test:sign-delete": "node --experimental-strip-types --test scripts/signDelete.test.mjs",
+    "test:delete-signed": "node e2e/delete-signed.e2e.mjs",
     "test:sign-access": "node --experimental-strip-types scripts/signAccessSecret.test.mjs",
     "test:encrypt": "node --experimental-strip-types --import ./scripts/ts-resolve.mjs scripts/pdfEncrypt.test.mjs",
     "test:leftovers": "node --experimental-strip-types scripts/pdfLeftovers.test.mjs",
