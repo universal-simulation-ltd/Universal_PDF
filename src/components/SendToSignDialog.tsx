@@ -136,6 +136,10 @@ export default function SendToSignDialog() {
   // dialog rendered one hook fewer and React took the whole page down
   // ("Rendered fewer hooks than expected", e2e/send-for-signature).
   const [reminders, setReminders] = useState<Record<string, { busy?: boolean; text?: string; ok?: boolean }>>({})
+  // Per request: why its Revoke or Delete did not go through. Shown in the row,
+  // where the person is looking: the dialog's own error line sits above the
+  // list and is off screen once there are more than a few requests.
+  const [rowErrors, setRowErrors] = useState<Record<string, string>>({})
   // Select several, then act (new-universal-app.md §2; SDK 0.227): a tick box
   // on every request that can still be revoked, Select all, then the count,
   // Delete selected and Clear. Delete, not Remove: each one goes for good —
@@ -390,9 +394,16 @@ export default function SendToSignDialog() {
     if (busy) return
     setBusy(true)
     setError(null)
+    setRowErrors({})
     try {
       const failed = await revokeOne(req)
-      if (failed) setError(failed)
+      if (failed) {
+        setRowErrors({ [req.id]: failed })
+        // The line is added under the row: bring it on screen if that put it below the fold.
+        window.setTimeout(() => {
+          document.querySelector(`[data-sign-request="${CSS.escape(req.id)}"] [role="alert"]`)?.scrollIntoView({ block: 'nearest' })
+        }, 0)
+      }
       else refreshList()
     } finally {
       setBusy(false)
@@ -417,6 +428,7 @@ export default function SendToSignDialog() {
   async function onRevokeMany(ids: string[]) {
     setBusy(true)
     setError(null)
+    setRowErrors({})
     const failed: string[] = []
     try {
       for (const id of ids) {
@@ -823,6 +835,11 @@ export default function SendToSignDialog() {
                           {reminder?.text && (
                             <p role="status" className={`mt-1 text-[11px] ${reminder.ok ? 'text-emerald-700' : 'text-amber-800'}`}>
                               {reminder.text}
+                            </p>
+                          )}
+                          {rowErrors[r.id] && (
+                            <p role="alert" data-testid="request-error" className="mt-1 text-[11px] text-rose-600">
+                              {rowErrors[r.id]}
                             </p>
                           )}
                         </li>

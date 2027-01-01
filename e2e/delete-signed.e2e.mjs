@@ -130,7 +130,7 @@ const browser = await playwright.chromium.launch()
  * company (a function, so it can change between reads), or undefined for an
  * account with no company. `refuse` makes the platform refuse every DELETE.
  */
-async function visit({ rows, role, refuse = false, lang = 'en', width = 1280, height = 900, roleFails = false }) {
+async function visit({ rows, role, refuse = false, lang = 'en', width = 1280, height = 900, roleFails = false, expectDelete = false }) {
   const state = { rows: [...rows], deletes: [], removed: [], roleReads: 0 }
   const context = await browser.newContext({ viewport: { width, height }, locale: lang === 'de' ? 'de-DE' : 'en-GB' })
   await keepAppModuleUrls(context)
@@ -212,8 +212,14 @@ async function visit({ rows, role, refuse = false, lang = 'en', width = 1280, he
     usePdfStore.getState().setSendToSignOpen(true)
   })
   await page.waitForSelector('[data-sign-request]', { timeout: 15000 }).catch(() => {})
-  // The role read answers a moment after the list does.
-  await page.waitForTimeout(700)
+  // The role read answers a moment after the list does: wait for what it
+  // brings, or (where no Delete is expected) for the read itself and a beat.
+  if (expectDelete) await page.waitForSelector('[data-testid="delete-signed"]', { timeout: 15000 }).catch(() => {})
+  else {
+    const until = Date.now() + 15000
+    while (role && state.roleReads === 0 && Date.now() < until) await page.waitForTimeout(100)
+    await page.waitForTimeout(500)
+  }
 
   const read = () =>
     page.evaluate(() =>
@@ -245,7 +251,7 @@ const companyRows = () => [request('c1', 'Contract.pdf', 'completed'), request('
 // ── An admin ────────────────────────────────────────────────────────────────
 for (const [label, width, height] of [['desktop', 1280, 900], ['390', 390, 844]]) {
   console.log(`\nan admin of the company (${label})`)
-  const v = await visit({ rows: companyRows(), role: () => 'admin', width, height })
+  const v = await visit({ rows: companyRows(), role: () => 'admin', width, height, expectDelete: true })
   let rows = await v.read()
   check('Delete on the completed request, and no tick box on it', byId(rows, 'c1')?.del && !byId(rows, 'c1')?.box, json(rows))
   check('the unfinished one keeps its tick box and Revoke, with no such Delete', byId(rows, 'p1')?.box && !byId(rows, 'p1')?.del && byId(rows, 'p1')?.buttons.includes('Revoke'), json(rows))
@@ -320,7 +326,10 @@ console.log('\nnegative control: the role read fails')
 for (const [lang, width, height, label] of [['en', 1280, 900, 'desktop'], ['en', 390, 844, '390'], ['de', 1280, 900, 'desktop-de']]) {
   console.log(`\na member whose list still shows Delete (${label})`)
   // Admin when the list was drawn; a member from the delete on.
-  const v = await visit({ rows: companyRows(), role: (s) => (s.deletes.length ? 'member' : 'admin'), refuse: true, lang, width, height })
+  // Eight requests, the signed one last: the dialog's top is scrolled away
+  // by the time its Delete is pressed.
+  const many = [...Array.from({ length: 7 }, (_, i) => request(`p${i + 1}`, `Lease ${i + 1}.pdf`, 'pending')), request('c1', 'Contract.pdf', 'completed')]
+  const v = await visit({ rows: many, role: (s) => (s.deletes.length ? 'member' : 'admin'), refuse: true, lang, width, height, expectDelete: true })
   const words = WORDS[lang]
   check('Delete is there (the list is out of date)', byId(await v.read(), 'c1')?.del)
   await v.page.click('li[data-sign-request="c1"] [data-testid="delete-signed"]')
@@ -334,21 +343,30 @@ for (const [lang, width, height, label] of [['en', 1280, 900, 'desktop'], ['en',
     await v.shot('confirm-desktop-de')
   }
   await v.question.locator('.u-btn--danger').click()
-  const shown = v.page.locator('p.text-rose-600')
+  const shown = v.page.locator('li[data-sign-request="c1"] [data-testid="request-error"]')
   await shown.waitFor({ timeout: 5000 }).catch(() => {})
   const text = (await shown.textContent().catch(() => '')) ?? ''
+  // Where the person is looking, with no scrolling: inside the window and
+  // inside the dialog's scrolling body.
+  const inView = await shown
+    .evaluate((el) => {
+      const a = el.getBoundingClientRect()
+      const body = el.closest('.overflow-y-auto').getBoundingClientRect()
+      return a.height > 0 && a.top >= body.top && a.bottom <= body.bottom && a.bottom <= window.innerHeight && a.left >= 0 && a.right <= window.innerWidth
+    })
+    .catch(() => false)
+  await v.shot(`member-refused-${label}`)
   const all = await v.page.evaluate(() => document.body.innerText)
   check('the delete was asked of the platform', json(v.state.deletes) === json(['c1']), json(v.state.deletes))
-  check('the app’s own sentence is shown', text === words.send_delete_signed_refused, json(text))
+  check('the app’s own sentence is shown, in the request’s own row', text === words.send_delete_signed_refused, json(text))
+  check('and it is on screen without scrolling', inView)
   if (lang === 'en') check('which is: only an owner or admin of the company can delete a signed document', text === 'Only an owner or admin of the company can delete a signed document.', json(text))
   check('the database’s English sentence is nowhere on the page', !all.includes('kept with its certificate') && !all.includes('delete it early'))
   await v.page.waitForTimeout(600)
   const rows = await v.read()
-  check('the request is still listed', rows.length === 2 && !!byId(rows, 'c1'), json(rows))
+  check('the request is still listed', rows.length === 8 && !!byId(rows, 'c1'), json(rows))
   check('nothing was removed from storage', v.state.removed.length === 0, json(v.state.removed))
   check('the role is read again and the Delete goes', v.state.roleReads >= 2 && !byId(rows, 'c1')?.del, json({ reads: v.state.roleReads, rows }))
-  await v.page.evaluate(() => document.querySelector('p.text-rose-600')?.scrollIntoView({ block: 'center' }))
-  await v.shot(`member-refused-${label}`)
   await v.context.close()
 }
 
@@ -359,6 +377,7 @@ for (const [label, width, height] of [['desktop', 1280, 900], ['390', 390, 844]]
     rows: [request('s1', 'My agreement.pdf', 'completed', { org_id: null, created_by_id: UID }), request('s2', 'Old form.pdf', 'signed', { org_id: null, created_by_id: UID, cert_id: null })],
     width,
     height,
+    expectDelete: true,
   })
   let rows = await v.read()
   check('Delete on their completed request, and on one with the older word "signed"', byId(rows, 's1')?.del && byId(rows, 's2')?.del, json(rows))
