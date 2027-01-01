@@ -191,7 +191,7 @@ Une demande certifiée compte deux signataires : vous et la personne à qui vous
 
 ## Le certificat
 
-Chaque demande certifiée a une page de certificat. Elle montre le document, l’adresse e-mail de chaque signataire, si chacun a signé, et le journal d’activité : quand le document a été ouvert, ce qui a été ajouté, de quel pays venait la demande, et une empreinte du document à chaque étape. Vous pouvez y télécharger le PDF signé final tant que la copie stockée existe. Une demande terminée est conservée 7 ans.
+Chaque demande certifiée a une page de certificat. Elle montre le document, l’adresse e-mail de chaque signataire, si chacun a signé, et le journal d’activité : quand le document a été ouvert, ce qui a été ajouté, de quel pays venait la demande, et une empreinte du document à chaque étape. Vous pouvez y télécharger le PDF signé final tant que la copie stockée existe. Une demande terminée est conservée 7 ans. Un propriétaire ou un administrateur de l’entreprise (pour une demande sans entreprise, la personne qui l’a envoyée) peut supprimer plus tôt une demande terminée ; ses copies signées sont alors supprimées dans la nuit.
 
 ## Limites
 

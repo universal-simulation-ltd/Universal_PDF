@@ -56,7 +56,10 @@ the signer a link (with the PDF attached on an open link) and keeps a copy so
 the link works, and both of you get a certificate with an audit trail. It is
 free, and it needs a Universal ID — for you, the sender, only; the signer
 signs from the link with no account. A completed request and its record are
-kept for 7 years.
+kept for 7 years. An owner or admin of the company (for a request with no
+company, the person who sent it) can delete a completed request sooner, after
+a warning: the signing record goes at once, the certificate link stops
+working, and the signed copies are removed overnight.
 
 **The iPhone, iPad and Android apps and the browser extension don't offer it
 at all** — see `certifiedSignatureHere` in
@@ -65,7 +68,10 @@ at all** — see `certifiedSignatureHere` in
 - The code: [`src/lib/signRequestClient.ts`](src/lib/signRequestClient.ts),
   and the stored copy in [`src/lib/hostedStore.ts`](src/lib/hostedStore.ts)
 - The dialog that asks you (website and desktop app): [`src/components/SendToSignDialog.tsx`](src/components/SendToSignDialog.tsx)
-- Revoking a request deletes the stored copy and any signed copy.
+- Revoking a request that is not fully signed deletes the stored copy and any
+  signed copy. A fully signed one is kept for 7 years, and only an owner or
+  admin of the company (for a request with no company, the person who sent it)
+  can delete it sooner.
 - About the signer, the audit trail records when they opened and signed, their
   IP address, its country and their browser. The country comes from a
   short-lived token the signing page fetches from

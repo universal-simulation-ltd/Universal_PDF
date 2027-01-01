@@ -191,7 +191,7 @@ Eine zertifizierte Anfrage hat zwei Unterzeichnende: dich und die Person, an die
 
 ## Das Zertifikat
 
-Jede zertifizierte Anfrage hat eine Zertifikatsseite. Sie zeigt das Dokument, die E-Mail-Adresse jeder unterzeichnenden Person, ob sie unterschrieben hat, und das Aktivitätsprotokoll: wann das Dokument geöffnet wurde, was hinzugefügt wurde, aus welchem Land die Anfrage kam und einen Fingerabdruck des Dokuments bei jedem Schritt. Dort kannst du das endgültige unterschriebene PDF herunterladen, solange die gespeicherte Kopie existiert. Eine abgeschlossene Anfrage wird 7 Jahre aufbewahrt.
+Jede zertifizierte Anfrage hat eine Zertifikatsseite. Sie zeigt das Dokument, die E-Mail-Adresse jeder unterzeichnenden Person, ob sie unterschrieben hat, und das Aktivitätsprotokoll: wann das Dokument geöffnet wurde, was hinzugefügt wurde, aus welchem Land die Anfrage kam und einen Fingerabdruck des Dokuments bei jedem Schritt. Dort kannst du das endgültige unterschriebene PDF herunterladen, solange die gespeicherte Kopie existiert. Eine abgeschlossene Anfrage wird 7 Jahre aufbewahrt. Eigentümer oder Administratoren des Unternehmens (bei einer Anfrage ohne Unternehmen die Person, die sie gesendet hat) können eine abgeschlossene Anfrage früher löschen; die unterschriebenen Kopien werden dann über Nacht entfernt.
 
 ## Grenzen
 

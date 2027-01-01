@@ -191,7 +191,7 @@ A certified request has two signers: you and the person you sent it to. Each of 
 
 ## The certificate
 
-Every certified request has a certificate page. It shows the document, who each signer was by email address, whether each has signed, and the activity log: when the document was opened, what was added, which country the request came from, and a fingerprint of the document at each step. You can download the final signed PDF from it while the stored copy exists. A completed request is kept for 7 years.
+Every certified request has a certificate page. It shows the document, who each signer was by email address, whether each has signed, and the activity log: when the document was opened, what was added, which country the request came from, and a fingerprint of the document at each step. You can download the final signed PDF from it while the stored copy exists. A completed request is kept for 7 years. An owner or admin of the company (for a request with no company, the person who sent it) can delete a completed request sooner; its signed copies are then removed overnight.
 
 ## Limits
 

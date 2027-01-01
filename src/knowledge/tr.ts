@@ -191,7 +191,7 @@ Onaylı bir isteğin iki imzalayanı vardır: siz ve gönderdiğiniz kişi. Her 
 
 ## Sertifika
 
-Her onaylı isteğin bir sertifika sayfası vardır. Belgeyi, her imzalayanın e-posta adresini, her birinin imzalayıp imzalamadığını ve etkinlik kaydını gösterir: belgenin ne zaman açıldığı, neyin eklendiği, isteğin hangi ülkeden geldiği ve her adımda belgenin parmak izi. Saklanan kopya durduğu sürece son imzalı PDF’i oradan indirebilirsiniz. Tamamlanan bir istek 7 yıl saklanır.
+Her onaylı isteğin bir sertifika sayfası vardır. Belgeyi, her imzalayanın e-posta adresini, her birinin imzalayıp imzalamadığını ve etkinlik kaydını gösterir: belgenin ne zaman açıldığı, neyin eklendiği, isteğin hangi ülkeden geldiği ve her adımda belgenin parmak izi. Saklanan kopya durduğu sürece son imzalı PDF’i oradan indirebilirsiniz. Tamamlanan bir istek 7 yıl saklanır. Şirketin sahibi veya yöneticisi (şirketi olmayan bir istekte, isteği gönderen kişi) tamamlanan bir isteği daha erken silebilir; imzalı kopyalar o zaman gece boyunca kaldırılır.
 
 ## Sınırlar
 

@@ -191,7 +191,7 @@ Una solicitud certificada tiene dos firmantes: tú y la persona a la que se la e
 
 ## El certificado
 
-Cada solicitud certificada tiene una página de certificado. Muestra el documento, la dirección de correo de cada firmante, si cada uno ha firmado y el registro de actividad: cuándo se abrió el documento, qué se añadió, desde qué país llegó la solicitud y una huella del documento en cada paso. Puedes descargar desde ella el PDF firmado final mientras exista la copia guardada. Una solicitud completada se conserva 7 años.
+Cada solicitud certificada tiene una página de certificado. Muestra el documento, la dirección de correo de cada firmante, si cada uno ha firmado y el registro de actividad: cuándo se abrió el documento, qué se añadió, desde qué país llegó la solicitud y una huella del documento en cada paso. Puedes descargar desde ella el PDF firmado final mientras exista la copia guardada. Una solicitud completada se conserva 7 años. Un propietario o administrador de la empresa (en una solicitud sin empresa, quien la envió) puede eliminar antes una solicitud completada; sus copias firmadas se eliminan entonces durante la noche.
 
 ## Límites
 

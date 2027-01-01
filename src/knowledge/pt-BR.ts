@@ -191,7 +191,7 @@ Uma solicitação certificada tem dois signatários: você e a pessoa a quem env
 
 ## O certificado
 
-Toda solicitação certificada tem uma página de certificado. Ela mostra o documento, o e-mail de cada signatário, se cada um assinou e o registro de atividade: quando o documento foi aberto, o que foi adicionado, de que país veio a solicitação e uma impressão digital do documento em cada etapa. Você pode baixar ali o PDF assinado final enquanto a cópia guardada existir. Uma solicitação concluída é mantida por 7 anos.
+Toda solicitação certificada tem uma página de certificado. Ela mostra o documento, o e-mail de cada signatário, se cada um assinou e o registro de atividade: quando o documento foi aberto, o que foi adicionado, de que país veio a solicitação e uma impressão digital do documento em cada etapa. Você pode baixar ali o PDF assinado final enquanto a cópia guardada existir. Uma solicitação concluída é mantida por 7 anos. Um proprietário ou administrador da empresa (em uma solicitação sem empresa, quem a enviou) pode excluir antes uma solicitação concluída; as cópias assinadas são então removidas durante a noite.
 
 ## Limites
 

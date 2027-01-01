@@ -191,7 +191,7 @@ Um pedido certificado tem dois signatários: o utilizador e a pessoa a quem o en
 
 ## O certificado
 
-Cada pedido certificado tem uma página de certificado. Mostra o documento, o endereço de email de cada signatário, se cada um assinou e o registo de atividade: quando o documento foi aberto, o que foi acrescentado, de que país veio o pedido e uma impressão digital do documento em cada passo. Pode transferir dali o PDF assinado final enquanto a cópia guardada existir. Um pedido concluído é guardado durante 7 anos.
+Cada pedido certificado tem uma página de certificado. Mostra o documento, o endereço de email de cada signatário, se cada um assinou e o registo de atividade: quando o documento foi aberto, o que foi acrescentado, de que país veio o pedido e uma impressão digital do documento em cada passo. Pode transferir dali o PDF assinado final enquanto a cópia guardada existir. Um pedido concluído é guardado durante 7 anos. Um proprietário ou administrador da empresa (num pedido sem empresa, quem o enviou) pode eliminar mais cedo um pedido concluído; as cópias assinadas são então removidas durante a noite.
 
 ## Limites
 

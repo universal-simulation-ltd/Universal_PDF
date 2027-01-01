@@ -191,7 +191,7 @@ Una richiesta certificata ha due firmatari: tu e la persona a cui l’hai inviat
 
 ## Il certificato
 
-Ogni richiesta certificata ha una pagina di certificato. Mostra il documento, l’indirizzo email di ogni firmatario, se ognuno ha firmato e il registro delle attività: quando il documento è stato aperto, cosa è stato aggiunto, da quale paese è arrivata la richiesta e un’impronta del documento a ogni passaggio. Da lì puoi scaricare il PDF firmato finale finché esiste la copia archiviata. Una richiesta completata viene conservata per 7 anni.
+Ogni richiesta certificata ha una pagina di certificato. Mostra il documento, l’indirizzo email di ogni firmatario, se ognuno ha firmato e il registro delle attività: quando il documento è stato aperto, cosa è stato aggiunto, da quale paese è arrivata la richiesta e un’impronta del documento a ogni passaggio. Da lì puoi scaricare il PDF firmato finale finché esiste la copia archiviata. Una richiesta completata viene conservata per 7 anni. Un proprietario o un amministratore dell’azienda (per una richiesta senza azienda, chi l’ha inviata) può eliminare prima una richiesta completata; le copie firmate vengono allora rimosse durante la notte.
 
 ## Limiti
 
