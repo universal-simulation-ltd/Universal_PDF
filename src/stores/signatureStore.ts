@@ -65,6 +65,9 @@ interface SignatureState {
   // Cert id of a Universal ID main signature the user removed from this
   // library — not re-added unless the main signature changes.
   dismissedMainCert: string | null
+  // The account the mirrored main signature came from (null = made before this
+  // was kept, or none). MainSignatureSync takes it away for any other account.
+  mainFor: string | null
   // Text pieces (name/date) waiting to be click-placed after a separate
   // signature is dropped. Transient — not persisted.
   pendingExtras: PendingExtra[]
@@ -90,7 +93,7 @@ interface SignatureState {
   add: (sig: Omit<Signature, 'id' | 'createdAt'>) => string
   remove: (id: string) => void
   // Mirror the Universal ID's main signature (null = signed out / none).
-  syncUniversalIdSignature: (main: UniversalIdSignature | null) => void
+  syncUniversalIdSignature: (main: UniversalIdSignature | null, userId?: string) => void
   setActive: (id: string | null) => void
   setPendingExtras: (items: PendingExtra[]) => void
   consumePendingExtra: () => void
@@ -115,6 +118,7 @@ export const useSignatureStore = create<SignatureState>()(
       signatures: [],
       activeId: null,
       dismissedMainCert: null,
+      mainFor: null,
       pendingExtras: [],
       padOpen: false,
       importOpen: false,
@@ -141,7 +145,8 @@ export const useSignatureStore = create<SignatureState>()(
             ? id.slice(UID_MAIN_PREFIX.length)
             : s.dismissedMainCert
         })),
-      syncUniversalIdSignature: (main) =>
+      syncUniversalIdSignature: (main, userId) => {
+        set({ mainFor: main && userId ? userId : null })
         set((s) => {
           const existing = s.signatures.find((x) => x.id.startsWith(UID_MAIN_PREFIX))
           const rest = s.signatures.filter((x) => !x.id.startsWith(UID_MAIN_PREFIX))
@@ -169,7 +174,8 @@ export const useSignatureStore = create<SignatureState>()(
           }
           // First in the list: it is the one most people will reach for.
           return { signatures: [entry, ...rest], activeId: dropActive(id) }
-        }),
+        })
+      },
       // Switching the active signature abandons any half-finished placement.
       setActive: (activeId) => set({ activeId, pendingExtras: [] }),
       setPendingExtras: (pendingExtras) => set({ pendingExtras }),
@@ -197,7 +203,7 @@ export const useSignatureStore = create<SignatureState>()(
       // Plain localStorage, unless the phone app's "Lock saved signatures" is
       // on: then sealed with a Face ID / fingerprint key (lib/signatureVault.ts).
       storage: createJSONStorage(() => signatureStorage),
-      partialize: (s) => ({ signatures: s.signatures, activeId: s.activeId, dismissedMainCert: s.dismissedMainCert, stampColor: s.stampColor })
+      partialize: (s) => ({ signatures: s.signatures, activeId: s.activeId, dismissedMainCert: s.dismissedMainCert, mainFor: s.mainFor, stampColor: s.stampColor })
     }
   )
 )

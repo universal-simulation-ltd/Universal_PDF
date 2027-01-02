@@ -41,6 +41,10 @@ export default function MainSignatureSync() {
     if (noAccounts) { sync(null); return }
     if (loading) return
     if (!userId) { sync(null); return }
+    // Another account's (they switched, or signed in as somebody else): gone
+    // now, not once this account's own has been read.
+    const { mainFor } = useSignatureStore.getState()
+    if (mainFor && mainFor !== userId) sync(null)
     if (twoStep !== 'clear') return // unknown ≠ none, as below
     // The offline mock client has no real tables to read.
     if (typeof (supabase as { from?: unknown }).from !== 'function') return
@@ -58,7 +62,7 @@ export default function MainSignatureSync() {
         const img = new Image()
         img.onload = () => {
           if (cancelled) return
-          sync({ certId: row.cert_id, name, dataUrl: row.image_data, width: img.naturalWidth, height: img.naturalHeight })
+          sync({ certId: row.cert_id, name, dataUrl: row.image_data, width: img.naturalWidth, height: img.naturalHeight }, userId)
         }
         img.src = row.image_data
       })
