@@ -465,9 +465,14 @@ export default function App() {
   // the content process is jettisoned, say), and silently blocking THAT is the
   // failure mode, not the protection. In-app exits are covered by `requestExit`
   // above on every platform, which is where the real three-button popup lives.
+  //
+  // The SDK's account switcher asks the same question with an event of its own
+  // (not a trusted one) before it reloads the page, and that is answered
+  // everywhere.
   useEffect(() => {
-    if (window.desktop || isNativeShell()) return
+    const installed = !!window.desktop || isNativeShell()
     function onBeforeUnload(e: BeforeUnloadEvent) {
+      if (installed && e.isTrusted) return
       if (!anyDocumentAmended()) return
       e.preventDefault()
       // Chromium still wants the legacy assignment to raise the prompt.
