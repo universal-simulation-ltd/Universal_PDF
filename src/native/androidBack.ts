@@ -7,11 +7,13 @@
 // (the open document, a page and a sheet are one each), and with none left the app
 // goes to the background.
 
-import { Capacitor } from '@capacitor/core'
 import { closeTopOverlay } from '@unisim/sdk'
 
 export function installAndroidBack(): void {
-  if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') return
+  // Read off `window`, as lib/nativeOpen.ts does: importing @capacitor/core here
+  // would put it in the website's first load.
+  const cap = (window as unknown as { Capacitor?: { getPlatform?: () => string } }).Capacitor
+  if (cap?.getPlatform?.() !== 'android') return
   void import('@capacitor/app').then(({ App }) =>
     App.addListener('backButton', ({ canGoBack }) => {
       if (closeTopOverlay()) return
