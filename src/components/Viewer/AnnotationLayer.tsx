@@ -5269,10 +5269,8 @@ export default function AnnotationLayer({ pageIndex, width, height, scale }: Pro
               title={t('annotate.sig_pill.align_title', { align: alignLabel })}
               aria-label={t('annotate.sig_pill.align_aria', { align: alignLabel })}
               onClick={(e) => { e.stopPropagation(); cycleAlign() }}
-              // The edge dots lay themselves along the bottom of an SDK chip,
-              // inset by its slant and leaning with it. This round button has
-              // no slant: `[--_s:0px]` and no lean, or they sit 4px off centre.
-              className="relative [--_s:0px] [&_.u-cycle-dots]:![transform:none] [&_.u-cycle-dots>span]:![transform:none] w-8 h-8 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center"
+              // `relative`: the edge dots are placed on this button.
+              className="relative w-8 h-8 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center"
             >
               <svg viewBox="0 0 20 14" width="18" height="14" aria-hidden="true">
                 {rowW.map((w, i) => {
