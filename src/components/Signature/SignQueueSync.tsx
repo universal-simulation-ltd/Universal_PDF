@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useUniversal } from '@unisim/sdk'
 import { queueSubmitter } from '../../lib/signRequestClient'
 import { listQueued, syncQueue } from '../../lib/signQueue'
+import { onDeviceOwner } from '../../lib/deviceOwner'
 import { useT } from '../../i18n'
 
 /**
@@ -35,7 +36,12 @@ export default function SignQueueSync() {
     }
     void run()
     window.addEventListener('online', run)
-    return () => window.removeEventListener('online', run)
+    // Somebody signed in, or came back: what they signed can go now.
+    const off = onDeviceOwner(() => void run())
+    return () => {
+      window.removeEventListener('online', run)
+      off()
+    }
   }, [supabase])
 
   useEffect(() => {

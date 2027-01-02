@@ -19,6 +19,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import { installPauseAnimationsOnBlur } from './lib/pauseAnimationsOnBlur'
 import { isNativeShell } from './lib/nativeOpen'
 import { accountsOff } from './lib/accounts'
+import { useDeviceOwner } from './hooks/useDeviceOwner'
 import { usePdfStore } from './stores/pdfStore'
 import { useAnnotationStore } from './stores/annotationStore'
 import { useSignatureStore } from './stores/signatureStore'
@@ -143,10 +144,18 @@ installThemeColour((c) => {
 
 installAndroidBack()
 
+// Whose recent files, signatures and waiting copies are shown: on every page,
+// the signing page included.
+function DeviceOwner() {
+  useDeviceOwner()
+  return null
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>
       <UniversalProvider config={universalConfig}>
+        <DeviceOwner />
         <I18nRoot>
           {/* Website and desktop only: the phone apps and the extension send
               nothing, even when they recognise a session (James,

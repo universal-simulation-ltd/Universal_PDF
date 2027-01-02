@@ -29,8 +29,12 @@ of that file, and everything after that happens on your machine:
 
 **Recent files stay on your device.** The app remembers what you had open using
 IndexedDB, which is storage inside your own browser — see
-[`src/lib/recents.ts`](src/lib/recents.ts). Clearing your browser data deletes
-it. Nobody else can read it, including us.
+[`src/lib/recents.ts`](src/lib/recents.ts). On the website and the desktop app,
+a file you work on while signed in is listed only while that account is signed
+in, and the same goes for signatures you save and for signed copies waiting to
+go back ([`src/lib/deviceOwner.ts`](src/lib/deviceOwner.ts)); what you did
+signed out is listed for everybody who uses the browser. Clearing your browser
+data deletes it all. Nobody else can read your recent files, including us.
 
 ---
 

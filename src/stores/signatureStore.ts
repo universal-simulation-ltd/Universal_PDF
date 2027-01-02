@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { signatureStorage } from '../lib/signatureVault'
+import { SIGNATURES_KEY, signatureStorage } from '../lib/signatureVault'
+import { deviceOwner, onDeviceOwner } from '../lib/deviceOwner'
 import type { SignatureData } from '../types/annotations'
 
 // Name/date the user chose to place as SEPARATE text (next to the signature)
@@ -33,6 +34,9 @@ export interface Signature {
   // (double-tap / size+alignment pill) without re-drawing the strokes. `dataUrl`
   // stays the composite used for the library thumbnail + ghost preview.
   sig?: SignatureData
+  // The account that saved it (lib/deviceOwner.ts). Absent = saved signed out,
+  // or before this was kept: everybody's. See `ownKey` below.
+  owner?: string
 }
 
 // Queue of extra text pieces awaiting placement after a "separate" signature is
@@ -94,6 +98,8 @@ interface SignatureState {
   remove: (id: string) => void
   // Mirror the Universal ID's main signature (null = signed out / none).
   syncUniversalIdSignature: (main: UniversalIdSignature | null, userId?: string) => void
+  // Somebody signed in, signed out or changed: show what is theirs.
+  followOwner: (uid: string | null) => void
   setActive: (id: string | null) => void
   setPendingExtras: (items: PendingExtra[]) => void
   consumePendingExtra: () => void
@@ -111,6 +117,24 @@ interface SignatureState {
   closeStampPicker: () => void
   setStampColor: (c: string | null) => void
 }
+
+// An account's signatures are kept in a record of their own, so what is loaded
+// (and what an older copy of this page, still open in a tab, writes back) is
+// only ever the unstamped ones and this account's. Another account's are not
+// read at all, and are there when it comes back.
+const ownKey = (uid: string) => `${SIGNATURES_KEY}:${uid}`
+
+function readOwn(uid: string): { signatures: Signature[]; activeId: string | null } {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ownKey(uid)) ?? 'null') as { signatures?: Signature[]; activeId?: string | null } | null
+    if (Array.isArray(saved?.signatures)) return { signatures: saved.signatures, activeId: saved.activeId ?? null }
+  } catch { /* nothing readable */ }
+  return { signatures: [], activeId: null }
+}
+
+// The account whose record is in the store now; nothing is written before its
+// own has been read.
+let loadedFor: string | null = null
 
 export const useSignatureStore = create<SignatureState>()(
   persist(
@@ -132,7 +156,7 @@ export const useSignatureStore = create<SignatureState>()(
       add: (sig) => {
         const id = crypto.randomUUID()
         set((s) => ({
-          signatures: [...s.signatures, { ...sig, id, createdAt: Date.now() }],
+          signatures: [...s.signatures, { ...sig, id, createdAt: Date.now(), ...(loadedFor ? { owner: loadedFor } : {}) }],
           activeId: id
         }))
         return id
@@ -176,6 +200,21 @@ export const useSignatureStore = create<SignatureState>()(
           return { signatures: [entry, ...rest], activeId: dropActive(id) }
         })
       },
+      followOwner: (uid) => {
+        loadedFor = null
+        const own = uid ? readOwn(uid) : null
+        set((s) => {
+          const shared = s.signatures.filter((x) => !x.owner)
+          const main = shared.filter((x) => x.id.startsWith(UID_MAIN_PREFIX))
+          const rest = [...shared.filter((x) => !x.id.startsWith(UID_MAIN_PREFIX)), ...(own?.signatures ?? [])]
+            .sort((a, b) => a.createdAt - b.createdAt)
+          const signatures = [...main, ...rest]
+          const wanted = own?.activeId ?? s.activeId
+          const activeId = signatures.some((x) => x.id === wanted) ? wanted : null
+          return { signatures, activeId, pendingExtras: activeId === s.activeId ? s.pendingExtras : [] }
+        })
+        loadedFor = uid
+      },
       // Switching the active signature abandons any half-finished placement.
       setActive: (activeId) => set({ activeId, pendingExtras: [] }),
       setPendingExtras: (pendingExtras) => set({ pendingExtras }),
@@ -203,7 +242,26 @@ export const useSignatureStore = create<SignatureState>()(
       // Plain localStorage, unless the phone app's "Lock saved signatures" is
       // on: then sealed with a Face ID / fingerprint key (lib/signatureVault.ts).
       storage: createJSONStorage(() => signatureStorage),
-      partialize: (s) => ({ signatures: s.signatures, activeId: s.activeId, dismissedMainCert: s.dismissedMainCert, mainFor: s.mainFor, stampColor: s.stampColor })
+      partialize: (s) => ({ signatures: s.signatures.filter((x) => !x.owner), activeId: s.signatures.find((x) => x.id === s.activeId)?.owner ? null : s.activeId, dismissedMainCert: s.dismissedMainCert, mainFor: s.mainFor, stampColor: s.stampColor })
     }
   )
 )
+
+useSignatureStore.subscribe((s, prev) => {
+  if (!loadedFor || (s.signatures === prev.signatures && s.activeId === prev.activeId)) return
+  const signatures = s.signatures.filter((x) => x.owner === loadedFor)
+  const activeId = signatures.some((x) => x.id === s.activeId) ? s.activeId : null
+  try {
+    if (signatures.length) localStorage.setItem(ownKey(loadedFor), JSON.stringify({ signatures, activeId }))
+    else localStorage.removeItem(ownKey(loadedFor))
+  } catch (e) {
+    console.warn('Could not keep the signature on this device', e)
+  }
+})
+
+const follow = () => {
+  const uid = deviceOwner()
+  if (uid !== undefined) useSignatureStore.getState().followOwner(uid)
+}
+onDeviceOwner(follow)
+follow()

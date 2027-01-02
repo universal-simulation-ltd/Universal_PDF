@@ -305,9 +305,9 @@ const FIRST_PAINT_GRACE_MS = 1200
  * ⚠️ A document opened from a locked file is NEVER written — see the note in
  * `loadFile` for why, and `openedLocked` for how that used to leak.
  */
-function saveToRecents(fileName: string, bytes: ArrayBuffer) {
+function saveToRecents(fileName: string, bytes: ArrayBuffer, opened = false) {
   if (usePdfStore.getState().openedLocked) return
-  saveRecent(fileName, bytes)
+  saveRecent(fileName, bytes, opened)
     .then((slug) => {
       if (slug) setHashSlug(slug)
       return usePdfStore.getState().refreshRecents()
@@ -579,7 +579,7 @@ export const usePdfStore = create<PdfState>((set, get) => ({
         // Persist to recents in the background — never blocks loading.
         // The returned slug becomes the URL hash so a refresh reloads the
         // same PDF straight from IndexedDB.
-        saveToRecents(file.name, buf)
+        saveToRecents(file.name, buf, true)
       }
     } catch (e) {
       set({ loading: false })
@@ -813,7 +813,7 @@ export async function openDocumentOffscreen(
   } catch {
     // Best-effort, as in loadFile.
   }
-  const slug = saveRecent(file.name, buf)
+  const slug = saveRecent(file.name, buf, true)
     .then(async (s) => {
       await usePdfStore.getState().refreshRecents()
       return s

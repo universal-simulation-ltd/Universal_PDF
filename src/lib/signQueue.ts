@@ -25,6 +25,12 @@
 // submission that needs verification waits, marked, until the signer opens
 // the link and verifies by hand.
 
+// A copy signed by somebody signed in is theirs (lib/deviceOwner.ts): it is
+// neither shown nor sent while another account is here, and goes when they are
+// back. One signed with nobody signed in goes whoever is here.
+
+import { deviceOwnerKnown, isOurs } from './deviceOwner'
+
 const DB_NAME = 'universal-pdf-signing'
 const VERSION = 1
 /** A cached document is dropped after this long unused. */
@@ -52,7 +58,13 @@ export interface QueuedSubmission {
   queuedAt: number
   state: QueueState
   lastError?: string
+  /** The account that signed it. Set by `enqueueSubmission`. */
+  owner?: string
+  /** What it is stored under, when that is not its token: another account's copy of the same link had it. */
+  key?: string
 }
+
+const keyOf = (item: QueuedSubmission) => item.key ?? item.token
 
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -126,39 +138,61 @@ export async function forgetSignDoc(token: string): Promise<void> {
 
 // ── The queue ────────────────────────────────────────────────────────────────
 
+// The store is keyed by `token`, so a row under another key keeps its token in `link`.
+type Row = QueuedSubmission & { link?: string }
+const toRow = (item: QueuedSubmission): Row => (item.key ? { ...item, token: item.key, link: item.token } : item)
+const fromRow = ({ link, ...row }: Row): QueuedSubmission => (link ? { ...row, token: link, key: row.token } : row)
+
+async function allQueued(): Promise<QueuedSubmission[]> {
+  return ((await tx<Row[]>('queue', 'readonly', (s) => s.getAll())) ?? []).map(fromRow)
+}
+
 export async function enqueueSubmission(item: QueuedSubmission): Promise<void> {
+  const owner = (await deviceOwnerKnown()) ?? undefined
+  const held = (await allQueued()).filter((q) => q.token === item.token)
+  const mine = held.find((q) => q.owner === owner) ?? held.find((q) => isOurs(q.owner))
+  // Never written over another account's copy.
+  const key = mine ? mine.key : held.length ? `${item.token}#${owner ?? 'nobody'}` : undefined
   await tx('queue', 'readwrite', (s) => {
-    s.put(item)
+    s.put(toRow({ ...item, ...(owner ? { owner } : {}), ...(key ? { key } : {}) }))
   })
   notify()
 }
 
 export async function getQueued(token: string): Promise<QueuedSubmission | null> {
   try {
-    return (await tx<QueuedSubmission>('queue', 'readonly', (s) => s.get(token))) ?? null
+    await deviceOwnerKnown()
+    const ours = (await allQueued()).filter((q) => q.token === token && isOurs(q.owner))
+    return ours.find((q) => q.owner) ?? ours[0] ?? null
   } catch {
     return null
   }
 }
 
+/** What is waiting, as the person here now sees it. */
 export async function listQueued(): Promise<QueuedSubmission[]> {
   try {
-    return (await tx<QueuedSubmission[]>('queue', 'readonly', (s) => s.getAll())) ?? []
+    return (await allQueued()).filter((q) => isOurs(q.owner))
   } catch {
     return []
   }
 }
 
 export async function removeQueued(token: string): Promise<void> {
+  const item = await getQueued(token)
+  if (item) await dropQueued(item)
+}
+
+async function dropQueued(item: QueuedSubmission): Promise<void> {
   await tx('queue', 'readwrite', (s) => {
-    s.delete(token)
+    s.delete(keyOf(item))
   })
   notify()
 }
 
 async function markQueued(item: QueuedSubmission, state: QueueState, lastError?: string) {
   await tx('queue', 'readwrite', (s) => {
-    s.put({ ...item, state, lastError })
+    s.put(toRow({ ...item, state, lastError }))
   })
   notify()
 }
@@ -203,13 +237,13 @@ export async function sendQueued(item: QueuedSubmission, submit: Submit, session
     return { ...base, result: 'offline', error: (e as Error).message }
   }
   if (res.ok) {
-    await removeQueued(item.token)
+    await dropQueued(item)
     await forgetSignDoc(item.token)
     return { ...base, result: 'sent', completed: !!res.completed, certId: res.cert_id ?? null }
   }
   if (res.network) return { ...base, result: 'offline', error: res.error }
   if (res.code === 'already_signed' || res.code === 'completed') {
-    await removeQueued(item.token)
+    await dropQueued(item)
     await forgetSignDoc(item.token)
     return { ...base, result: 'already' }
   }
@@ -232,10 +266,19 @@ export async function sendQueued(item: QueuedSubmission, submit: Submit, session
  * entries only. One at a time; stops at the first network failure (still
  * offline — the rest would fail the same way).
  */
-export async function syncQueue(submit: Submit): Promise<SyncOutcome[]> {
+export function syncQueue(submit: Submit): Promise<SyncOutcome[]> {
+  // One run after another: two at once would send the same copy twice.
+  const run = lastSync.then(() => sendWaiting(submit))
+  lastSync = run.catch(() => undefined)
+  return run
+}
+let lastSync: Promise<unknown> = Promise.resolve()
+
+async function sendWaiting(submit: Submit): Promise<SyncOutcome[]> {
   const out: SyncOutcome[] = []
   for (const item of await listQueued()) {
-    if (item.state !== 'queued') continue
+    // Asked again each time: they may have signed out while the last one went.
+    if (item.state !== 'queued' || !isOurs(item.owner)) continue
     const r = await sendQueued(item, submit)
     out.push(r)
     if (r.result === 'offline') break

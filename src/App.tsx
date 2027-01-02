@@ -65,6 +65,7 @@ import { isConvertibleName } from './lib/officeFiles'
 import DocumentTabs from './components/Tabs/DocumentTabs'
 import { isNativeShell, setStatusBarOverDarkChrome, subscribeNativeOpenPdf } from './lib/nativeOpen'
 import { accountsOff } from './lib/accounts'
+import { onDeviceOwner } from './lib/deviceOwner'
 import { installExternalLinkHandler } from './lib/externalLinks'
 import { getT, useT } from './i18n'
 import { notice } from './lib/notice'
@@ -224,7 +225,12 @@ export default function App() {
       loadFromCurrentUrl().catch(() => {})
     }
     window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    // Each account sees its own recent files.
+    const off = onDeviceOwner(() => void refreshRecents())
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      off()
+    }
   }, [refreshRecents, loadFromCurrentUrl])
 
   // Desktop (Electron) only — PDFs opened via the OS ("Open with → Universal
