@@ -401,8 +401,13 @@ await account.getByTestId('unisim-prefs-sign-out').click()
 await page.waitForTimeout(800)
 check('the session is gone from this device', (await page.evaluate(() => localStorage.getItem('universal-suite-auth'))) === null)
 check('and the hub was told', signedOut)
-if (await tune.isVisible()) await closeTune()
-await openTune()
+// The page starts again once the session has gone (SDK 0.338.0), so what they
+// had open goes with them: this is the guest's landing bar, with its cog.
+const cog = page.locator(`header button[aria-label="${APP_PREFS}"]`)
+await cog.waitFor({ timeout: 10000 })
+check('and the document they had open is closed', (await page.locator('[data-page-index="0"]').count()) === 0)
+await cog.click()
+await tune.waitFor({ timeout: 5000 })
 check(`${APP_PREFS} no longer shows "${ACCOUNT}" for them`, (await account.count()) === 0)
 await closeTune()
 
