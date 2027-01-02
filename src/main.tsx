@@ -8,6 +8,7 @@ import WebPrompts from './components/Prompts/WebPrompts'
 import { phoneScreens } from './native/shell'
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
+import { installAndroidBack } from './native/androidBack'
 import App from './App'
 import SignMobilePage from './components/Signature/SignMobilePage'
 import SignRequestPage from './components/Signature/SignRequestPage'
@@ -139,6 +140,8 @@ installThemeColour((c) => {
   // The home-screen icon too (iOS, 2026-12-11): AppIcon-red … AppIcon-pink from
   // scripts/app-icon.mjs; "each app's own" puts the cobalt icon back.
 }, { appIcon: true })
+
+installAndroidBack()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

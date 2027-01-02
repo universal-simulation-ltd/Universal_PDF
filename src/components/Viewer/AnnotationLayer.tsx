@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { FILL_WARNING_KEY } from '../../lib/resetDefaults'
 import { createPortal } from 'react-dom'
-import { CycleDots, GrowingTextarea } from '@unisim/sdk'
+import { CycleDots, GrowingTextarea, useBackCloses } from '@unisim/sdk'
 import {
   Stage,
   Layer,
@@ -1345,6 +1345,7 @@ export default function AnnotationLayer({ pageIndex, width, height, scale }: Pro
   // Id of the rect/ellipse awaiting confirmation before it gets filled — drives
   // the "text is still readable, redact instead?" warning dialog.
   const [fillWarnId, setFillWarnId] = useState<string | null>(null)
+  useBackCloses(() => setFillWarnId(null), fillWarnId !== null)
   const [fillWarnDontShow, setFillWarnDontShow] = useState(false)
   // Rubber-band selection rectangle. Held in unscaled page coordinates and
   // rendered as a dashed box while dragging. Started immediately by a
@@ -5395,6 +5396,7 @@ function SignatureOptionsModal({
   // right of it when there's room, else left, else the centred fallback.
   const cardRef = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null)
+  useBackCloses(onClose)
   useLayoutEffect(() => {
     const place = () => {
       const el = cardRef.current

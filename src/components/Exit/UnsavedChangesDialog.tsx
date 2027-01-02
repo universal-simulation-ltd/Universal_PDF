@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useBackCloses } from '@unisim/sdk'
 import { useAnnotationStore } from '../../stores/annotationStore'
 import { useExitGuard, type ExitIntent } from '../../stores/exitGuard'
 import { usePdfStore } from '../../stores/pdfStore'
@@ -62,6 +63,11 @@ export default function UnsavedChangesDialog() {
   useEffect(() => {
     if (!pending) setRedactConfirm('')
   }, [pending])
+
+  // Android's Back is Cancel too, by the same rule as Escape below.
+  useBackCloses(() => {
+    if (!useExitGuard.getState().saving) cancel()
+  }, !!pending)
 
   // Escape is Cancel, which is the safe answer. Deliberately NOT while a save
   // is in flight: the file is half-written and there is nothing to go back to

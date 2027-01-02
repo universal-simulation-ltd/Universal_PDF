@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { useBackCloses } from '@unisim/sdk'
 import type { PdfLinkVerdict, UrlWarning } from '../../lib/links'
 import { useT, type MessageKey } from '../../i18n'
 import { btnPrimary, btnSecondary } from '../buttons'
@@ -34,6 +35,7 @@ export default function LinkWarningDialog({
 }) {
   const t = useT()
   const cancelRef = useRef<HTMLButtonElement>(null)
+  useBackCloses(onClose)
 
   // The safe choice has the focus, so Enter on a keyboard never opens the link.
   useEffect(() => {
